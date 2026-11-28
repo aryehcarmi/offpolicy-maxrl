@@ -67,7 +67,7 @@ def projection(plan, pilot, hourly_usd, diagnostic_usd, replication_usd):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--configs", type=Path, default=Path("configs"))
-    parser.add_argument("--tune-trials", type=int, choices=(12, 16), default=12,
+    parser.add_argument("--tune-trials", type=int, choices=(12, 16, 20), default=12,
                         help="number of tuning runs to budget (default: 12)")
     parser.add_argument("--reduced-controls", action="store_true", help="budget scenario with two Fresh and one Uncorrected run")
     parser.add_argument("--pilot", type=Path)

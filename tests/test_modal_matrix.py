@@ -478,6 +478,43 @@ def test_tune_dispatches_planner_commands_for_owned_methods(cluster, tmp_path, c
     assert cluster.coordinator_id == coordinator and cluster.launched == expected
 
 
+def test_tune_adds_two_low_rate_trials_while_original_eight_run(cluster, capsys):
+    from maxrl.matrix import command
+
+    env = cluster.env
+    # Model the screen results already collected locally from the other Volume.
+    screen = SimpleNamespace(root=env.matrix, configs=env.repo / "configs",
+                             manifest=env.root / "data/manifest.json", **asdict(Runtime()))
+    populate(screen, "screen", overrides={"fresh-2": {16: .375}})
+    methods = ("count", "snis")
+    env.app._matrix_store().claim_matrix_methods(env.volume, methods, env.app.MATRIX_METHODS)
+    args = SimpleNamespace(configs=Path("configs"), manifest=Path("data/manifest.json"), **asdict(Runtime()))
+    original = {}
+    additions = []
+    for method in methods:
+        for i, rate in enumerate((1.5e-7, 3e-6 / 3, 3e-6, 3 * 3e-6)):
+            trial = f"tune/{method}-{i}"
+            line = command(args, "tune", method, rate, 17, Path("runs/matrix") / trial)
+            record = record_attempt(env, trial, status="running", method=method, rate=rate,
+                                    seed=17, planner_command=line)
+            cluster.live.add(record["function_call_id"])
+            original[trial] = record
+        additions.append(command(args, "tune", method, 3e-7, 17, Path(f"runs/matrix/tune/{method}-4")))
+
+    cluster.launch("tune", methods="count,snis", dry_run=True)
+    preview = capsys.readouterr().out
+    assert all(f"{trial}  skipped because running" in preview for trial in original)
+    assert preview.count("  would start  ") == 2
+    assert all(f"  would start  {line}" in preview for line in additions)
+    assert not cluster.launched
+
+    cluster.launch("tune", methods="count,snis")
+    assert cluster.launched == additions
+    states = collect(env, cluster.live.__contains__)
+    assert {trial: record for trial, (state, record) in states.items() if state == "running"} == original
+    assert {trial for trial, (state, _) in states.items() if state == "done"} == {"tune/count-4", "tune/snis-4"}
+
+
 def test_method_names_and_invalid_options(cluster):
     from maxrl.matrix import METHODS
 

@@ -43,7 +43,7 @@ def assert_tune_commands(stdout, expected_rates):
     assert len(commands) == len(METHODS) * len(expected_rates)
     for method in METHODS:
         method_commands = [c for c in commands if c[c.index("--method") + 1] == method]
-        assert [float(c[c.index("--lr") + 1]) for c in method_commands] == pytest.approx(expected_rates)
+        assert [c[c.index("--lr") + 1] for c in method_commands] == [repr(rate) for rate in expected_rates]
         for index, command in enumerate(method_commands):
             assert command[:3] == ["python", "-m", "maxrl.train"]
             assert Path(command[command.index("--out") + 1]).name == f"{method}-{index}"
@@ -100,6 +100,41 @@ def test_screen_at_one_micro_adds_lower_rate_for_every_method(args, capsys):
     args.stage = "tune"
     run(args)
     assert_tune_commands(capsys.readouterr().out, [1.5e-7, 1e-6 / 3, 1e-6, 3e-6])
+
+
+def test_highest_screen_winner_appends_fifth_rate_and_freezes_all_trials(args, capsys):
+    populate(args, "screen", overrides={"fresh-2": {16: .375}})
+    args.stage = "tune"
+    run(args)
+    rates = [1.5e-7, 1e-6, 3e-6, 9e-6, 3e-7]
+    assert_tune_commands(capsys.readouterr().out, rates)
+
+    populate(args, "tune", 3e-6, overrides={"count-4": {96: .5}})
+    args.stage = "freeze"
+    last_trial = args.root / "tune/uncorrected-4"
+    pending = args.root / "pending"
+    last_trial.rename(pending)
+    with pytest.raises(ValueError, match="missing"):
+        run(args)
+    path = args.root / "frozen.json"
+    assert not path.exists()
+    pending.rename(last_trial)
+
+    run(args)
+    frozen = json.loads(path.read_text())
+    assert frozen["eta0"] == 3e-6
+    assert [(row["method"], row["lr"]) for row in frozen["tune"]] == [
+        (method, rate) for method in METHODS for rate in rates]
+    assert frozen["rates"] == {method: 3e-7 if method == "count" else 1.5e-7 for method in METHODS}
+
+
+def test_tune_appends_fifth_rate_above_screen_threshold():
+    eta0 = 6e-6
+    assert list(trials("tune", eta0)) == [
+        (method, rate, Path("tune") / f"{method}-{index}")
+        for method in METHODS
+        for index, rate in enumerate((1.5e-7, eta0 / 3, eta0, 3 * eta0, 3e-7))
+    ]
 
 
 @pytest.mark.parametrize("numerical", [(), (0, 2), (0, 1, 2)], ids=["collapsed", "mixed", "numerical"])

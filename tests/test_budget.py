@@ -31,10 +31,11 @@ def test_frozen_workload_and_projection(tmp_path):
     assert unpriced["controlled_usd"] is None and unpriced["projected_core_usd"] is None
 
 
-def test_budget_expanded_tuning_grid(monkeypatch, capsys):
+@pytest.mark.parametrize(("trials", "responses"), [(16, 1_495_552), (20, 1_622_528)])
+def test_budget_expanded_tuning_grid(monkeypatch, capsys, trials, responses):
     directory = Path(__file__).resolve().parents[1] / "configs"
-    monkeypatch.setattr(sys, "argv", ["maxrl.budget", "--configs", str(directory), "--tune-trials", "16"])
+    monkeypatch.setattr(sys, "argv", ["maxrl.budget", "--configs", str(directory), "--tune-trials", str(trials)])
     main()
     plan = json.loads(capsys.readouterr().out)
-    assert [r["runs"] for r in plan["controlled"]] == [1, 3, 16, 16]
-    assert plan["total_responses"] == 1_495_552
+    assert [r["runs"] for r in plan["controlled"]] == [1, 3, trials, 16]
+    assert plan["total_responses"] == responses

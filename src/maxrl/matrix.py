@@ -27,6 +27,9 @@ def trials(stage, eta0=None):
     rates = SCREEN if stage == "screen" else (eta0 / 3, eta0, 3 * eta0)
     if stage == "tune" and eta0 >= 1e-6:
         rates = (REPLAY_RATE, *rates)
+    if stage == "tune" and eta0 >= 3e-6:
+        # Preserve the indices of the four rates already dispatched.
+        rates = (*rates, 3e-7)
     for method in methods:
         for index, rate in enumerate(rates):
             yield method, rate, Path(stage) / f"{method}-{index}"

@@ -15,7 +15,7 @@ The Fresh screen runs 32 updates at each of `3e-7`, `1e-6` and `3e-6` with seed 
 
 Use the best selectable screen rate as `eta0`. Its gain is its score minus its own step-0 pass@1. The margin is 0.02 (two percentage points), about twice the estimated sampling noise of 1.1 points at 8% pass@1 with 1,024 responses per evaluation. If the gain falls below the margin, tuning proceeds at the selected rate. If all three trials collapsed or failed numerically, tuning proceeds from the replay rate `eta0 = 1.5e-7`. A below-margin gain or fallback triggers a one-line notice on stderr. For `tune`, stdout contains one job command per line.
 
-All four methods tune for 96 updates at `eta0/3`, `eta0` and `3*eta0` (12 trials). When `eta0 >= 1e-6`, each method also tunes at `1.5e-7` (16 trials). Trial directory indices start at zero in ascending rate order within each method. The tuning score is mean validation pass@1 at steps 64, 80 and 96.
+All four methods tune for 96 updates at `eta0/3`, `eta0` and `3*eta0` (12 trials). When `eta0 >= 1e-6`, each method also tunes at `1.5e-7` (16 trials). When `eta0 >= 3e-6`, each method adds `3e-7` as its fifth rate (20 trials). For the selected `eta0 = 3e-6`, indices 0–3 are `1.5e-7`, `1e-6`, `3e-6` and `9e-6`. The planner appends `3e-7` at index 4, out of ascending rate order, to preserve the directories of the trials already started. The tuning score is mean validation pass@1 at steps 64, 80 and 96.
 
 `freeze` validates the recorded configurations, manifest fingerprint, panel size, validation steps and failure records. It writes the full grid, selected rates, matched seeds, main configuration and primary contrast to `runs/matrix/frozen.json`, including the records of collapsed and numerically failed trials. Its `screen_outcome` records `gain`, `margin`, `met_margin` and `fallback_used`. If the fallback was used, the gain is null and `met_margin` is false. A selected gain at or above the margin sets `met_margin` to true. Missing, incomplete, invalid or operationally failed trials stop the planner. Complete or correct those trials before continuing. Keep failed attempts in a separate directory before rerunning a job at its original path. The trainer has no automatic resume option; an interrupted trajectory remains partial. In `failure.json`, `target_step` is the loop step before that iteration's update: a failure during `training_update` at `target_step: 0` means update 1 was attempted. Use `phase` and `last_saved_checkpoint_step` to identify the failure and the available checkpoint.
 
@@ -62,7 +62,7 @@ python -m maxrl.compare --root runs/matrix > runs/matrix/primary-result.json
 | Stage | `acarmi` (Fresh, Uncorrected) | `aryehcarmi` (Count, SNIS) | Projected hours per A10 trial |
 |---|---|---|---:|
 | `screen` | 3 Fresh learning rates | — | 3.9 |
-| `tune` | 6 or 8 trials | 6 or 8 trials | 10.9 |
+| `tune` | 6, 8 or 10 trials | 6, 8 or 10 trials | 10.9 |
 | `main` | 6 training runs | 10 training runs | 14.5 |
 | `test` | Up to 6 final checkpoints | Up to 10 final checkpoints | 1.4 |
 
@@ -70,7 +70,7 @@ Each workspace has its own `countdown-maxrl` Volume and sees only its own trials
 
 The first real launch that specifies `--methods` writes the method set to `matrix/methods.json` on the Volume after the launch checks pass. Later launches use that record by default and refuse a different set. Without a record, omitting `--methods` selects all four methods and leaves the record absent. A dry run checks the same assignment and limit and leaves the ownership record untouched.
 
-Each launch runs one CPU preflight. The launcher fills missing files in local `data/` from the selected Volume, verifies the pinned manifest and all shards, collects trials and runs the planner. The remote CPU coordinator spawns one call per eligible command, then waits for their attempts. Each workspace’s matrix pool permits 10 A10 containers. The launcher refuses a stage if running matrix trials plus the trials it would start exceed 10. The coordinator and each worker have a 24-hour timeout. Two consecutive 14.5-hour main runs would exceed the coordinator’s lifetime. Run no other GPU jobs on `aryehcarmi` during `main`, when Count and SNIS use all 10 GPUs.
+Each launch runs one CPU preflight. The launcher fills missing files in local `data/` from the selected Volume, verifies the pinned manifest and all shards, collects trials and runs the planner. The remote CPU coordinator spawns one call per eligible command, then waits for their attempts. Each workspace’s matrix pool permits 10 A10 containers. The launcher refuses a stage if running matrix trials plus the trials it would start exceed 10. The coordinator and each worker have a 24-hour timeout. Two consecutive 14.5-hour main runs would exceed the coordinator’s lifetime. When tuning runs 10 trials per account, keep both workspaces free of other GPU jobs. Run no other GPU jobs on `aryehcarmi` during `main`, when Count and SNIS use all 10 GPUs.
 
 In the disconnect check, the client was interrupted once after all three Fresh screen trials printed `started`. Modal reported “The detached App will keep running”. Two minutes later, `collect` on `acarmi` showed all three trials `running`. A disconnect during local preparation requires repeating the launch. [Screen app](https://modal.com/apps/acarmi/main/ap-sJTTuDEolyqsepsJ2OM7qh) · [Modal 1.6.4 detach behavior](https://github.com/modal-labs/modal-client/blob/cf154c11126e5f184c5a1a11d8c3604887247674/py/modal/cli/run.py#L363-L367) · [SDK invocation behavior](https://github.com/modal-labs/modal-client/blob/cf154c11126e5f184c5a1a11d8c3604887247674/py/modal/_functions.py#L2258-L2271)
 
@@ -114,11 +114,12 @@ Under the normal-difference assumption, five independent seed pairs give 80% pow
 
 ## Budget
 
-With 12 tuning trials the full plan schedules **1,368,576 responses**, including the pilot and both full diagnostic panels. With 16 tuning trials it schedules **1,495,552 responses**. The separate initial controlled evaluation adds 1,024 responses to either total.
+With 12 tuning trials the full plan schedules **1,368,576 responses**, including the pilot and both full diagnostic panels. With 16 tuning trials it schedules **1,495,552 responses**. With 20 it schedules **1,622,528 responses**. The separate initial controlled evaluation adds 1,024 responses to each total.
 
 ```sh
 python -m maxrl.budget
 python -m maxrl.budget --tune-trials 16
+python -m maxrl.budget --tune-trials 20
 python -m maxrl.budget --pilot runs/pilot
 ```
 
@@ -137,7 +138,7 @@ This scenario retains all five Count/SNIS pairs, two Fresh trajectories for disc
 
 Use local storage for checkpoints, response files and gradient scratch. Response publication uses hard links to avoid overwriting an existing shard; some cloud-drive and network mounts do not support them. Copy completed files to shared storage after the process exits.
 
-Completed controlled runs save 2 pilot checkpoints, 6 screen checkpoints (steps 16 and 32 for each rate), 12 or 16 tuning checkpoints and 80 main checkpoints. That totals 100 or 104 checkpoints. At roughly 2.4 GB per FP32 checkpoint, the two plans need about 240 GB or 250 GB for checkpoint files, plus space for model downloads, response files, data and replication outputs. The upstream replication saves extra training state and is not included in that estimate.
+Completed controlled runs save 2 pilot checkpoints, 6 screen checkpoints (steps 16 and 32 for each rate), 12, 16 or 20 tuning checkpoints and 80 main checkpoints. That totals 100, 104 or 108 checkpoints. At roughly 2.4 GB per FP32 checkpoint, the three plans need about 240 GB, 250 GB or 260 GB, respectively, for checkpoint files, plus space for model downloads, response files, data and replication outputs. The upstream replication saves extra training state and is not included in that estimate.
 
 A full-model diagnostic holds seven temporary FP32 gradient vectors at midpoint and 56 for a larger panel: approximately 17 GB or 135 GB for 0.6B parameters. Point `full --scratch` to a local volume with enough free space. Temporary vectors are removed on normal exit and ordinary Python exceptions; forced termination can leave files behind. See the diagnostic guide for the command.
 
