@@ -53,7 +53,80 @@ Sampler and target are the same model, so every true multiplier is 1. Importance
 - Each `old_rate` and `candidate` draw $i$ of puzzle $x$ is kept when $u_i<t_x$, with $u$ from the mask stream for (panel, pool, puzzle). A dropped draw is a failure. A kept success has importance weight $1/t_x$. `target_rate` and `reference` are used as sampled.
 - The assignment is fully determined by the seed and the pinned manifest. `python -m maxrl.mechanism assignment --manifest data/manifest.json` prints it, and the runner freezes it to `runs/mechanism/assignment.json` before the first response. Analysis refuses shards whose assignment differs from that file.
 
-**The $t_x$ table itself.** The dataset host was not reachable from the machine that wrote this file, so the table is not listed here yet. Paste the output of the command above into this section in a commit before the first shard runs. It does not depend on any response.
+**The $t_x$ table itself.** Output of `python -m maxrl.mechanism assignment --manifest data/manifest.json` on manifest `abdb27fb`, committed before any response.
+
+```json
+{
+  "discovery": {
+    "40-54-84=70": 0.5,
+    "26-57-83-89=89": 0.5,
+    "4-17-32-89=44": 1.0,
+    "10-19-73-88=44": 0.5,
+    "35-37-48-52=41": 0.5,
+    "9-63-70-82=45": 1.0,
+    "56-70-88=74": 1.0,
+    "12-48-62=98": 0.25,
+    "1-2-45=43": 1.0,
+    "4-24-40-67=81": 0.5,
+    "10-26-31-40=53": 0.25,
+    "8-32-51-92=65": 0.25,
+    "18-30-45=93": 1.0,
+    "8-10-19-37=74": 1.0,
+    "48-54-66-95=99": 1.0,
+    "24-58-89-91=80": 1.0,
+    "12-18-64=34": 0.5,
+    "28-43-58-79=81": 0.25,
+    "18-29-86=75": 1.0,
+    "5-36-59=90": 0.5,
+    "19-34-35-69=19": 1.0,
+    "17-45-52=24": 0.25,
+    "7-35-93=65": 0.25,
+    "10-48-57=19": 0.5,
+    "17-26-27-53=70": 0.5,
+    "55-74-77=96": 0.25,
+    "7-10-51-89=55": 0.25,
+    "25-45-78=58": 1.0,
+    "9-25-45-92=72": 0.25,
+    "5-25-40=85": 0.25,
+    "9-33-37-39=29": 0.25,
+    "30-59-64-90=64": 0.5
+  },
+  "confirmation": {
+    "4-47-88=25": 1.0,
+    "16-17-46=46": 0.25,
+    "3-32-42-70=72": 0.5,
+    "1-45-59-68=82": 1.0,
+    "19-31-42=92": 0.25,
+    "14-25-77=66": 0.25,
+    "14-20-68-77=100": 1.0,
+    "17-19-32-74=78": 0.25,
+    "24-30-32=12": 0.25,
+    "6-33-35-40=43": 1.0,
+    "4-91-93-95=93": 1.0,
+    "4-33-41-67=65": 0.5,
+    "5-28-75=42": 0.5,
+    "36-43-79-89=17": 0.25,
+    "26-43-57-87=99": 0.5,
+    "43-45-50=48": 1.0,
+    "3-27-54-89=62": 0.25,
+    "20-20-92=93": 1.0,
+    "6-50-53-56=28": 0.25,
+    "24-38-83-90=86": 0.25,
+    "43-56-74-77=16": 0.5,
+    "20-22-37=39": 1.0,
+    "6-13-68-92=43": 1.0,
+    "45-67-94-98=80": 0.25,
+    "6-31-35-58=34": 1.0,
+    "9-66-72=58": 0.5,
+    "2-8-20=36": 0.5,
+    "26-54-76=48": 0.5,
+    "64-64-90=91": 0.25,
+    "8-52-57-69=56": 0.5,
+    "49-57-96=88": 1.0,
+    "6-8-69-73=56": 0.5
+  }
+}
+```
 
 ## Analysis
 
