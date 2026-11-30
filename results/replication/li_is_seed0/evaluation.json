@@ -1,0 +1,21 @@
+{
+  "n_prompts": 64,
+  "n_completions": 512,
+  "mean_accuracy": 0.2734375,
+  "mean_completion_len": 318.7578125,
+  "frac_answer_tag": 0.341796875,
+  "frac_truncated": 0.66015625,
+  "published_fraction": 0.209,
+  "difference_percentage_points": 6.4437500000000005,
+  "elapsed_seconds": 94.62600072500004,
+  "evaluation_settings": {
+    "n_prompts": 64,
+    "n_samples": 8,
+    "seed": 0
+  },
+  "checkpoint": "/tmp/li-training-lk9byxb7/li_is_seed0/ckpt/global_step_40/actor/huggingface",
+  "method": "is",
+  "training_seed": 0,
+  "upstream_commit": "98e8f9fa15200f294c9395626969f745771ee460",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+}

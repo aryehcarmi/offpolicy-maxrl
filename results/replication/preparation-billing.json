@@ -1,0 +1,68 @@
+{
+  "collected_utc": "2026-11-30T07:35:52.201452+00:00",
+  "command": [
+    ".venv/bin/modal",
+    "billing",
+    "report",
+    "--start",
+    "2026-11-30",
+    "--end",
+    "2026-12-01",
+    "--resolution",
+    "h",
+    "--show-resources",
+    "--json"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "rows": [
+    {
+      "object_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Memory",
+      "cost": "0.03150109"
+    },
+    {
+      "object_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00018648"
+    },
+    {
+      "object_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "CPU",
+      "cost": "0.02448159"
+    },
+    {
+      "object_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Memory",
+      "cost": "0.00789050"
+    },
+    {
+      "object_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00005548"
+    },
+    {
+      "object_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "CPU",
+      "cost": "0.00587475"
+    }
+  ]
+}
