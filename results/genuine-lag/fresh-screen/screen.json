@@ -1,0 +1,109 @@
+{
+  "trajectory": "fresh",
+  "target_checkpoint_id": "e8cbee04b8374a78932eb5597297b7fb/step-000064",
+  "panel": "discovery",
+  "max_abs_self_log_weight": 0.00030460420043709746,
+  "lags": [
+    {
+      "lag": 1,
+      "max_within_puzzle_all_weight_share": 0.03171048921997819,
+      "max_pooled_all_weight_share": 0.000990511330240825,
+      "sampler_pass1": 0.492919921875,
+      "target_pass1": 0.4918212890625,
+      "drift_covariance": -0.0019316272830872865,
+      "drift_null95": 0.0023249133672078115,
+      "drift_pass": false,
+      "k0_puzzles": 7,
+      "usable_puzzles": 23,
+      "covered_target_groups": 694,
+      "nonempty_target_groups": 700,
+      "covered_fraction": 0.9914285714285714,
+      "weighted_minus_direct": -0.003747108894793271,
+      "overlap_ci95": [
+        -0.014325420794625792,
+        0.007090580912749845
+      ],
+      "overlap_pass": true,
+      "max_within_puzzle_success_weight_share": 1.0,
+      "max_pooled_success_weight_share": 0.0009002991218542035,
+      "mean_r_w_minus_one": -0.004845741707293273,
+      "direct_pass1_change": -0.0010986328125
+    },
+    {
+      "lag": 4,
+      "max_within_puzzle_all_weight_share": 0.06188146067083814,
+      "max_pooled_all_weight_share": 0.001929008823348132,
+      "sampler_pass1": 0.489990234375,
+      "target_pass1": 0.4918212890625,
+      "drift_covariance": -0.0003619869388208008,
+      "drift_null95": 0.0024467096116916743,
+      "drift_pass": false,
+      "k0_puzzles": 5,
+      "usable_puzzles": 21,
+      "covered_target_groups": 665,
+      "nonempty_target_groups": 700,
+      "covered_fraction": 0.95,
+      "weighted_minus_direct": -6.552283667445057e-05,
+      "overlap_ci95": [
+        -0.016376407239319234,
+        0.017048228775091063
+      ],
+      "overlap_pass": true,
+      "max_within_puzzle_success_weight_share": 1.0,
+      "max_pooled_success_weight_share": 0.003223626192951006,
+      "mean_r_w_minus_one": 0.0017655318508255535,
+      "direct_pass1_change": 0.0018310546875
+    },
+    {
+      "lag": 16,
+      "max_within_puzzle_all_weight_share": 0.3779560183502243,
+      "max_pooled_all_weight_share": 0.016147583792022482,
+      "sampler_pass1": 0.46630859375,
+      "target_pass1": 0.4918212890625,
+      "drift_covariance": -0.0014891234028879315,
+      "drift_null95": 0.002248798109160482,
+      "drift_pass": false,
+      "k0_puzzles": 6,
+      "usable_puzzles": 0,
+      "covered_target_groups": 0,
+      "nonempty_target_groups": 700,
+      "covered_fraction": 0.0,
+      "weighted_minus_direct": -0.04179096734686026,
+      "overlap_ci95": [
+        -0.08028045457203868,
+        0.0014865016261305806
+      ],
+      "overlap_pass": false,
+      "max_within_puzzle_success_weight_share": 1.0,
+      "max_pooled_success_weight_share": 0.015861540667348652,
+      "mean_r_w_minus_one": -0.016278272034360265,
+      "direct_pass1_change": 0.0255126953125
+    },
+    {
+      "lag": 64,
+      "max_within_puzzle_all_weight_share": 0.9979071377805978,
+      "max_pooled_all_weight_share": 0.35034894699541275,
+      "sampler_pass1": 0.126953125,
+      "target_pass1": 0.4918212890625,
+      "drift_covariance": 0.3261706345591635,
+      "drift_null95": 0.0037727960679905083,
+      "drift_pass": true,
+      "k0_puzzles": 7,
+      "usable_puzzles": 0,
+      "covered_target_groups": 0,
+      "nonempty_target_groups": 700,
+      "covered_fraction": 0.0,
+      "weighted_minus_direct": -0.4904731562447169,
+      "overlap_ci95": [
+        -0.497521903704494,
+        -0.4835435018402962
+      ],
+      "overlap_pass": false,
+      "max_within_puzzle_success_weight_share": 1.0,
+      "max_pooled_success_weight_share": 0.7375016199774967,
+      "mean_r_w_minus_one": -0.12560499218221685,
+      "direct_pass1_change": 0.3648681640625
+    }
+  ],
+  "selected_lag": null
+}

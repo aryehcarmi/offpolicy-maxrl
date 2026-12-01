@@ -73,7 +73,11 @@ def lag_statistics(old, new, log_w, puzzle_ids):
     interval = overlap_interval(rw, new)
     overlap_pass = coverage is not None and coverage >= .8 and interval[0] >= -.03 and interval[1] <= .03
     gap = rw.mean(1) - new.mean(1)
-    point = dict(sampler_pass1=float(old.mean()), target_pass1=float(new.mean()),
+    all_relative = np.exp(log_w - log_w.max(axis=1, keepdims=True))
+    within_all_share = 1 / all_relative.sum(1)
+    pooled_all_share = 1 / np.exp(log_w - log_w.max()).sum()
+    point = dict(max_within_puzzle_all_weight_share=float(within_all_share.max()),
+                 max_pooled_all_weight_share=float(pooled_all_share), sampler_pass1=float(old.mean()), target_pass1=float(new.mean()),
                  drift_covariance=covariance, drift_null95=null95, drift_pass=drift_pass,
                  k0_puzzles=int((k == 0).sum()), usable_puzzles=int(usable.sum()),
                  covered_target_groups=int(groups[usable].sum()), nonempty_target_groups=int(groups.sum()),
@@ -87,6 +91,7 @@ def lag_statistics(old, new, log_w, puzzle_ids):
                  target_pass1=float(new[x].mean()), weighted_stale_rate=float(rw[x].mean()),
                  weighted_minus_direct=float(gap[x]), ess=float(ess[x]), ess_over_k=float(frac[x]),
                  largest_success_weight_share=float(largest[x]) if k[x] else None,
+                 largest_all_weight_share=float(within_all_share[x]),
                  target_nonempty_groups=int(groups[x]), usable=bool(usable[x]))
             for x, pid in enumerate(puzzle_ids)]
     return point, rows
@@ -154,7 +159,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / 'screen.json').write_text(json.dumps(summary, indent=2, allow_nan=False)+'\n')
     with (args.out / 'screen-by-puzzle.csv').open('w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
