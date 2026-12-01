@@ -3,6 +3,7 @@
 MODAL_PROFILE=second-modal modal run -m scripts.modal_count_trajectory
 """
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from datetime import datetime, timedelta, timezone
 import hashlib
 import io
 import json
@@ -110,7 +111,8 @@ def check_imports(vol, expected_hashes):
 
 
 def metered(profile):
-    data = subprocess.check_output(['modal','billing','report','--profile',profile,'--start',BILLING_START,
+    end = (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()
+    data = subprocess.check_output(['modal','billing','report','--profile',profile,'--start',BILLING_START, '--end', end,
                                     '--resolution','h','--tag-names','study','--json'], text=True)
     total = 0
     for row in json.loads(data):
