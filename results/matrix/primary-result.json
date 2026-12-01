@@ -1,0 +1,107 @@
+{
+  "primary_contrast": "final test pass@1, SNIS minus Count within each matched training seed",
+  "units": "probability",
+  "per_seed": [
+    {
+      "seed": 101,
+      "count": {
+        "checkpoint_id": "448d078420934eb7ba7adaa2cfd2ef81/step-000128",
+        "pass@1": 0.294677734375,
+        "pass@8": 0.5652374101592852
+      },
+      "snis": {
+        "checkpoint_id": "8d110e5c08ad4f58bf43031c709534a7/step-000128",
+        "pass@1": 0.26416015625,
+        "pass@8": 0.552770796911422
+      },
+      "snis_minus_count_pass@1": -0.030517578125
+    },
+    {
+      "seed": 102,
+      "count": {
+        "checkpoint_id": "a7f4dbb1dc7e4c4c898a7d3a13845b85/step-000128",
+        "pass@1": 0.300537109375,
+        "pass@8": 0.5724019036519037
+      },
+      "snis": {
+        "checkpoint_id": "79372c1833d140098b3ca1e51e7e87f5/step-000128",
+        "pass@1": 0.309326171875,
+        "pass@8": 0.5659348897630148
+      },
+      "snis_minus_count_pass@1": 0.0087890625
+    },
+    {
+      "seed": 103,
+      "count": {
+        "checkpoint_id": "45850f18597c4ff09a3125d3f64e8d68/step-000128",
+        "pass@1": 0.317626953125,
+        "pass@8": 0.5531978438228438
+      },
+      "snis": {
+        "checkpoint_id": "bdd2f534eab94fd5a2644f826baf0486/step-000128",
+        "pass@1": 0.305419921875,
+        "pass@8": 0.5462958916083915
+      },
+      "snis_minus_count_pass@1": -0.01220703125
+    },
+    {
+      "seed": 104,
+      "count": {
+        "checkpoint_id": "a4890ef24ab94bb1aa8b5a86f521c37c/step-000128",
+        "pass@1": 0.295166015625,
+        "pass@8": 0.5621840399184149
+      },
+      "snis": {
+        "checkpoint_id": "5448c2a766c3490383227e3ffaa38da7/step-000128",
+        "pass@1": 0.257080078125,
+        "pass@8": 0.5386934246309246
+      },
+      "snis_minus_count_pass@1": -0.0380859375
+    },
+    {
+      "seed": 105,
+      "count": {
+        "checkpoint_id": "2648930bacb74ffe9a36cdf13ba055cb/step-000128",
+        "pass@1": 0.2763671875,
+        "pass@8": 0.5462509712509713
+      },
+      "snis": {
+        "checkpoint_id": "7feb2c1f936b4bda9a38e1a82c253603/step-000128",
+        "pass@1": 0.28173828125,
+        "pass@8": 0.5661273188616939
+      },
+      "snis_minus_count_pass@1": 0.00537109375
+    }
+  ],
+  "numerical_runtime": {
+    "dtype": "float32",
+    "generation_batch": 8,
+    "score_batch": 1
+  },
+  "prompt": {
+    "id": "li-countdown-v1",
+    "sha256": "4f5d43804538532d4534aae9d1b9df74f95b2b64605bff1092c93c066e9a17da",
+    "source": "https://github.com/Skylanding/Training-Inference-Mismatch/blob/98e8f9fa15200f294c9395626969f745771ee460/tim/tasks/countdown.py",
+    "chat_template": {
+      "tokenize": true,
+      "add_generation_prompt": true,
+      "enable_thinking": false
+    }
+  },
+  "test_puzzles": 256,
+  "responses_per_puzzle": 16,
+  "initial_checkpoint_id": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "manifest_sha256": "abdb27fbeeefdae2c9f6cce441811af401e07937f9b6bd4693f8a5cabb556186",
+  "freeze_sha256": "10a11a6799bc42fceebfc80d412b9e1ec9ee0d5c003d1158746ed79aa4f6a2ab",
+  "bootstrap_repeats": 10000,
+  "bootstrap_seed": 10623,
+  "mean_snis_minus_count": -0.013330078125,
+  "paired_training_seed_t_ci95": [
+    -0.03929031627004863,
+    0.012630160020048629
+  ],
+  "paired_puzzle_bootstrap_ci95": [
+    -0.020899658203125,
+    -0.006054687499999999
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "version": 3,
+  "prompt": {
+    "id": "li-countdown-v1",
+    "sha256": "4f5d43804538532d4534aae9d1b9df74f95b2b64605bff1092c93c066e9a17da",
+    "source": "https://github.com/Skylanding/Training-Inference-Mismatch/blob/98e8f9fa15200f294c9395626969f745771ee460/tim/tasks/countdown.py",
+    "chat_template": {
+      "tokenize": true,
+      "add_generation_prompt": true,
+      "enable_thinking": false
+    }
+  },
+  "primary_contrast": "final test pass@1, SNIS minus Count within each matched training seed",
+  "manifest_sha256": "abdb27fbeeefdae2c9f6cce441811af401e07937f9b6bd4693f8a5cabb556186",
+  "screen": [
+    {
+      "method": "fresh",
+      "lr": 3e-07,
+      "directory": "runs/matrix/screen/fresh-0",
+      "validation": {
+        "0": 0.083984375,
+        "16": 0.0908203125,
+        "32": 0.1142578125
+      },
+      "status": "valid",
+      "score": 0.1025390625
+    },
+    {
+      "method": "fresh",
+      "lr": 1e-06,
+      "directory": "runs/matrix/screen/fresh-1",
+      "validation": {
+        "0": 0.083984375,
+        "16": 0.125,
+        "32": 0.1513671875
+      },
+      "status": "valid",
+      "score": 0.13818359375
+    },
+    {
+      "method": "fresh",
+      "lr": 3e-06,
+      "directory": "runs/matrix/screen/fresh-2",
+      "validation": {
+        "0": 0.083984375,
+        "16": 0.1630859375,
+        "32": 0.2109375
+      },
+      "status": "valid",
+      "score": 0.18701171875
+    }
+  ],
+  "eta0": 3e-06,
+  "screen_outcome": {
+    "gain": 0.10302734375,
+    "margin": 0.02,
+    "met_margin": true,
+    "fallback_used": false
+  },
+  "tune": [
+    {
+      "method": "count",
+      "lr": 1.5e-07,
+      "directory": "runs/matrix/tune/count-0",
+      "validation": {
+        "64": 0.1123046875,
+        "80": 0.109375,
+        "96": 0.109375
+      },
+      "status": "valid",
+      "score": 0.1103515625
+    },
+    {
+      "method": "count",
+      "lr": 1e-06,
+      "directory": "runs/matrix/tune/count-1",
+      "validation": {
+        "64": 0.1796875,
+        "80": 0.2001953125,
+        "96": 0.2197265625
+      },
+      "status": "valid",
+      "score": 0.19986979166666666
+    },
+    {
+      "method": "count",
+      "lr": 3e-06,
+      "directory": "runs/matrix/tune/count-2",
+      "validation": {
+        "64": 0.0078125,
+        "80": 0.0322265625,
+        "96": 0.041015625
+      },
+      "status": "valid",
+      "score": 0.027018229166666668
+    },
+    {
+      "method": "count",
+      "lr": 9e-06,
+      "directory": "runs/matrix/tune/count-3",
+      "validation": {
+        "64": 0.1015625,
+        "80": 0.15625,
+        "96": 0.1689453125
+      },
+      "status": "valid",
+      "score": 0.14225260416666666
+    },
+    {
+      "method": "count",
+      "lr": 3e-07,
+      "directory": "runs/matrix/tune/count-4",
+      "validation": {
+        "64": 0.1318359375,
+        "80": 0.1298828125,
+        "96": 0.154296875
+      },
+      "status": "valid",
+      "score": 0.138671875
+    },
+    {
+      "method": "snis",
+      "lr": 1.5e-07,
+      "directory": "runs/matrix/tune/snis-0",
+      "validation": {
+        "64": 0.095703125,
+        "80": 0.1044921875,
+        "96": 0.11328125
+      },
+      "status": "valid",
+      "score": 0.1044921875
+    },
+    {
+      "method": "snis",
+      "lr": 1e-06,
+      "directory": "runs/matrix/tune/snis-1",
+      "validation": {
+        "64": 0.1259765625,
+        "80": 0.138671875,
+        "96": 0.171875
+      },
+      "status": "valid",
+      "score": 0.1455078125
+    },
+    {
+      "method": "snis",
+      "lr": 3e-06,
+      "directory": "runs/matrix/tune/snis-2",
+      "validation": {
+        "64": 0.1455078125,
+        "80": 0.2060546875,
+        "96": 0.203125
+      },
+      "status": "valid",
+      "score": 0.18489583333333334
+    },
+    {
+      "method": "snis",
+      "lr": 9e-06,
+      "directory": "runs/matrix/tune/snis-3",
+      "validation": {
+        "64": 0.177734375,
+        "80": 0.2060546875,
+        "96": 0.2353515625
+      },
+      "status": "valid",
+      "score": 0.20638020833333334
+    },
+    {
+      "method": "snis",
+      "lr": 3e-07,
+      "directory": "runs/matrix/tune/snis-4",
+      "validation": {
+        "64": 0.1240234375,
+        "80": 0.11328125,
+        "96": 0.125
+      },
+      "status": "valid",
+      "score": 0.12076822916666667
+    },
+    {
+      "method": "fresh",
+      "lr": 1.5e-07,
+      "directory": "runs/matrix/tune/fresh-0",
+      "validation": {
+        "64": 0.1083984375,
+        "80": 0.10546875,
+        "96": 0.107421875
+      },
+      "status": "valid",
+      "score": 0.10709635416666667
+    },
+    {
+      "method": "fresh",
+      "lr": 1e-06,
+      "directory": "runs/matrix/tune/fresh-1",
+      "validation": {
+        "64": 0.193359375,
+        "80": 0.201171875,
+        "96": 0.232421875
+      },
+      "status": "valid",
+      "score": 0.208984375
+    },
+    {
+      "method": "fresh",
+      "lr": 3e-06,
+      "directory": "runs/matrix/tune/fresh-2",
+      "validation": {
+        "64": 0.26953125,
+        "80": 0.27734375,
+        "96": 0.2734375
+      },
+      "status": "valid",
+      "score": 0.2734375
+    },
+    {
+      "method": "fresh",
+      "lr": 9e-06,
+      "directory": "runs/matrix/tune/fresh-3",
+      "validation": {
+        "64": 0.353515625,
+        "80": 0.3388671875,
+        "96": 0.3544921875
+      },
+      "status": "valid",
+      "score": 0.3489583333333333
+    },
+    {
+      "method": "fresh",
+      "lr": 3e-07,
+      "directory": "runs/matrix/tune/fresh-4",
+      "validation": {
+        "64": 0.130859375,
+        "80": 0.130859375,
+        "96": 0.1298828125
+      },
+      "status": "valid",
+      "score": 0.13053385416666666
+    },
+    {
+      "method": "uncorrected",
+      "lr": 1.5e-07,
+      "directory": "runs/matrix/tune/uncorrected-0",
+      "validation": {
+        "64": 0.0927734375,
+        "80": 0.099609375,
+        "96": 0.111328125
+      },
+      "status": "valid",
+      "score": 0.10123697916666667
+    },
+    {
+      "method": "uncorrected",
+      "lr": 1e-06,
+      "directory": "runs/matrix/tune/uncorrected-1",
+      "validation": {
+        "64": 0.12109375,
+        "80": 0.138671875,
+        "96": 0.1650390625
+      },
+      "status": "valid",
+      "score": 0.1416015625
+    },
+    {
+      "method": "uncorrected",
+      "lr": 3e-06,
+      "directory": "runs/matrix/tune/uncorrected-2",
+      "validation": {
+        "64": 0.1328125,
+        "80": 0.1572265625,
+        "96": 0.16796875
+      },
+      "status": "valid",
+      "score": 0.15266927083333334
+    },
+    {
+      "method": "uncorrected",
+      "lr": 9e-06,
+      "directory": "runs/matrix/tune/uncorrected-3",
+      "validation": {
+        "64": 0.1474609375,
+        "80": 0.1748046875,
+        "96": 0.177734375
+      },
+      "status": "valid",
+      "score": 0.16666666666666666
+    },
+    {
+      "method": "uncorrected",
+      "lr": 3e-07,
+      "directory": "runs/matrix/tune/uncorrected-4",
+      "validation": {
+        "64": 0.099609375,
+        "80": 0.109375,
+        "96": 0.1123046875
+      },
+      "status": "valid",
+      "score": 0.10709635416666667
+    }
+  ],
+  "rates": {
+    "count": 1e-06,
+    "snis": 9e-06,
+    "fresh": 9e-06,
+    "uncorrected": 9e-06
+  },
+  "main_seeds": {
+    "count": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "snis": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "fresh": [
+      101,
+      102,
+      103
+    ],
+    "uncorrected": [
+      101,
+      102,
+      103
+    ]
+  },
+  "main_config": {
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "method": "count",
+    "seed": 101,
+    "lr": null,
+    "updates": 128,
+    "prompts_per_step": 32,
+    "responses_per_prompt": 8,
+    "refresh_every": 64,
+    "eval_every": 16,
+    "validation_samples": 8,
+    "test_samples": 16,
+    "max_new_tokens": 377,
+    "checkpoint_steps": [
+      48,
+      60,
+      63,
+      64
+    ]
+  },
+  "runtime": {
+    "dtype": "float32",
+    "generation_batch": 8,
+    "score_batch": 1
+  }
+}
