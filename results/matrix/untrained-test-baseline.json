@@ -1,0 +1,93 @@
+{
+  "description": "Descriptive held-out test baseline for the pinned untrained Countdown model",
+  "code_commit": "997314d180b24fc12c14236e2107175162cb3510",
+  "checkpoint_id": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "evaluation_seed": 101,
+  "panel": "test",
+  "manifest_sha256": "abdb27fbeeefdae2c9f6cce441811af401e07937f9b6bd4693f8a5cabb556186",
+  "test_panel_sha256": "8e483a87c5548467a813a37ef4cd4f70ce910423b067635975c32149d7a635ff",
+  "prompt": {
+    "id": "li-countdown-v1",
+    "sha256": "4f5d43804538532d4534aae9d1b9df74f95b2b64605bff1092c93c066e9a17da",
+    "source": "https://github.com/Skylanding/Training-Inference-Mismatch/blob/98e8f9fa15200f294c9395626969f745771ee460/tim/tasks/countdown.py",
+    "chat_template": {
+      "tokenize": true,
+      "add_generation_prompt": true,
+      "enable_thinking": false
+    }
+  },
+  "max_new_tokens": 377,
+  "responses_per_puzzle": 16,
+  "runtime": {
+    "device": "cuda",
+    "dtype": "float32",
+    "generation_batch": 8,
+    "score_batch": 1,
+    "hourly_usd": 1.3226
+  },
+  "hardware": {
+    "python": "3.12.3",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+    "device": "cuda",
+    "gpu": "NVIDIA A10",
+    "cuda": "12.8",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "numpy": "2.2.6",
+    "runtime": {
+      "device": "cuda",
+      "dtype": "float32",
+      "generation_batch": 8,
+      "score_batch": 1,
+      "hourly_usd": 1.3226
+    }
+  },
+  "correct_responses": 481,
+  "metrics": {
+    "prompts": 256,
+    "responses": 4096,
+    "generated_tokens": 678719,
+    "zero_success_frequency": 0.4765625,
+    "one_success_frequency": 0.10546875,
+    "success_counts": {
+      "0": 122,
+      "1": 27,
+      "2": 32,
+      "3": 15,
+      "4": 17,
+      "5": 18,
+      "6": 9,
+      "7": 6,
+      "8": 3,
+      "9": 3,
+      "10": 4
+    },
+    "pass@1": 0.117431640625,
+    "pass@8": 0.4320813301282051,
+    "seconds": 4740.095860795
+  },
+  "cost": {
+    "hourly_usd": 1.3226,
+    "worker_seconds": 4762.906318067,
+    "estimated_worker_usd": 1.749838860076504,
+    "evaluator_seconds": 4743.815158064,
+    "estimated_evaluator_usd": 1.7428249800154016
+  },
+  "started_utc": "2026-12-01T01:43:12.179652+00:00",
+  "finished_utc": "2026-12-01T03:02:35.055232+00:00",
+  "source": {
+    "workspace": "acarmi",
+    "volume": "countdown-maxrl",
+    "directory": "genuine-lag/descriptive-baseline/untrained-test-seed-101",
+    "app_id": "ap-ebGkShv8Qp8tOkIjAH2YFB",
+    "function_call_id": "fc-01M8QMA6TWSEWB6AREKGQAXTQ3",
+    "sha256": {
+      "output/run.json": "70cdd9981611d05ae5a761bd1e977e5077115a53f4f5f09eb6a3934298fdb530",
+      "output/responses.jsonl": "9c4ed52e27dbb8dcf8c58d8f5340171c9ba203b39e382bb1a48bc1e5abd6ce4d",
+      "output/metrics.json": "6dc6d9c2d546d5d0efa52337ad396dff724881f9f4ab04045725289d38b6b95f",
+      "output/resources.csv": "78678e069dd18a2e1a9fc7cb2d6ef9f4efc560d6d693ff0b335c0eb321114509"
+    },
+    "attempt_sha256": "8779b97d5b72179188cbad46cc183c11ae768df4168cd506b2fb8a7b927c8649"
+  },
+  "verification": "All 4,096 response IDs matched the test-panel order and derived sampling seeds. The pinned tokenizer reproduced every prompt and the verifier reproduced every reward. Recalculation from the saved draws matched all accuracy metrics."
+}
