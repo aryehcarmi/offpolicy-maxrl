@@ -48,3 +48,55 @@ c823549ca44ce0504bc880dce8f308c0867d420ed1b25692ce00ddc210c18e0b
 a67c8d7fa6ee5e6a746364b84f72109fd7f3cb3ac07ec778bd2a5b3ed6d6f69b
 0086c012f21eca22e3c1e4b2321e0ad297c564c267493822fdf51503f90ad1b2
 ```
+
+## All 16 main runs at step 0
+
+The worker-reported GPU name agreed between the launch record and the training record on every run. The table uses the device name reported by the worker. The launcher classified all 16 devices as A10. Correct responses were counted directly from the step-0 validation shards and agreed with the recorded pass@1 numerators. [Matrix metrics](metrics.csv)
+
+| Seed | Method | Recorded GPU | Correct / 1,024 | Volume workspace | Attempt |
+| ---: | --- | --- | ---: | --- | --- |
+| 101 | Fresh | NVIDIA A10 | 98 | acarmi | `matrix-20261129T140026580790Z-5218129e03f4` |
+| 101 | Count | NVIDIA A10 | 98 | aryehcarmi | `matrix-20261129T140441362018Z-35f59ab55ba8` |
+| 101 | SNIS | NVIDIA A10 | 98 | aryehcarmi | `matrix-20261129T140459071177Z-7e69272f9434` |
+| 101 | Uncorrected | NVIDIA A10 | 98 | acarmi | `matrix-20261129T140034027337Z-7c0cab072b94` |
+| 102 | Fresh | NVIDIA A10 | 93 | acarmi | `matrix-20261129T140028709863Z-6d40c7b79415` |
+| 102 | Count | NVIDIA A10 | 93 | aryehcarmi | `matrix-20261129T140444730503Z-f991b6764c00` |
+| 102 | SNIS | NVIDIA A10 | 93 | aryehcarmi | `matrix-20261129T140502547620Z-9f4beef4cb3c` |
+| 102 | Uncorrected | NVIDIA A10 | 93 | acarmi | `matrix-20261129T140036896880Z-0b9bdf29c90c` |
+| 103 | Fresh | NVIDIA A10G | 95 | acarmi | `matrix-20261129T140031445767Z-2beb237ce6cd` |
+| 103 | Count | NVIDIA A10 | 77 | aryehcarmi | `matrix-20261129T140448159074Z-203804a33d20` |
+| 103 | SNIS | NVIDIA A10 | 77 | aryehcarmi | `matrix-20261129T140506344866Z-84c10115d485` |
+| 103 | Uncorrected | NVIDIA A10 | 77 | acarmi | `matrix-20261129T140039386041Z-085616ec1ad0` |
+| 104 | Count | NVIDIA A10 | 79 | aryehcarmi | `matrix-20261129T140451712943Z-b792eb77f1c4` |
+| 104 | SNIS | NVIDIA A10 | 79 | aryehcarmi | `matrix-20261129T140510318158Z-eea39720872c` |
+| 105 | Count | NVIDIA A10 | 94 | aryehcarmi | `matrix-20261129T140455338370Z-63ba6a2a77b6` |
+| 105 | SNIS | NVIDIA A10G | 95 | aryehcarmi | `matrix-20261129T140514329725Z-d5c6d7e93b8a` |
+
+Each comparison below aligns all 1,024 draws by validation puzzle ID and within-puzzle draw index. A match requires the complete generated token sequence, including any sampled EOS, to agree. Each run used the same pinned initial checkpoint, prompt, software versions and numerical runtime listed above. All aligned draws shared prompt tokens and per-puzzle sampling seeds. All 16 run records and all 16 validation response shards matched the SHA-256 values in their respective attempt inventories.
+
+All 16 within-seed pairs with the same reported GPU name (A10 / A10) matched on all 1,024 draws. All four A10 / A10G pairs included differing sequences. Across the 20 run pairs, 16,887 of 20,480 paired sequences matched and 3,593 differed. The three seed-103 cross-device comparisons reuse the same Fresh run and three A10 runs with identical responses.
+
+Only Fresh-103 and SNIS-105 recorded an A10G, so the matrix contains no same-seed A10G / A10G comparison. The frozen design has one run per method and seed, with only Count and SNIS at seeds 104 and 105. A repeat of the same method and seed on both device types is unavailable. The observed association with the recorded GPU name leaves its causal role unresolved. [Frozen run assignments](frozen.json)
+
+| Seed | Run pair | Recorded GPU names | Identical token sequences | Different token sequences |
+| ---: | --- | --- | ---: | ---: |
+| 101 | Fresh / Count | A10 / A10 | 1,024 | 0 |
+| 101 | Fresh / SNIS | A10 / A10 | 1,024 | 0 |
+| 101 | Fresh / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 101 | Count / SNIS | A10 / A10 | 1,024 | 0 |
+| 101 | Count / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 101 | SNIS / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 102 | Fresh / Count | A10 / A10 | 1,024 | 0 |
+| 102 | Fresh / SNIS | A10 / A10 | 1,024 | 0 |
+| 102 | Fresh / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 102 | Count / SNIS | A10 / A10 | 1,024 | 0 |
+| 102 | Count / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 102 | SNIS / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 103 | Fresh / Count | A10G / A10 | 125 | 899 |
+| 103 | Fresh / SNIS | A10G / A10 | 125 | 899 |
+| 103 | Fresh / Uncorrected | A10G / A10 | 125 | 899 |
+| 103 | Count / SNIS | A10 / A10 | 1,024 | 0 |
+| 103 | Count / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 103 | SNIS / Uncorrected | A10 / A10 | 1,024 | 0 |
+| 104 | Count / SNIS | A10 / A10 | 1,024 | 0 |
+| 105 | Count / SNIS | A10 / A10G | 128 | 896 |
