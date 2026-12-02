@@ -1,0 +1,224 @@
+"""Render the preregistered full-model check from its verified panel summaries."""
+import argparse
+import json
+import math
+import os
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / 'results/mechanism/full-model'
+SETS = {'final_rmsnorm': 'Final RMSNorm gain', 'all': 'All parameters',
+        'attention': 'Attention', 'mlp': 'MLP'}
+METHODS = {'count': 'Count', 'snis': 'SNIS', 'uncorrected': 'Uncorrected',
+           'assigned': 'Count × estimated multiplier', 'shuffled': 'Shuffled multipliers',
+           'difficulty': 'Difficulty only', 'known_t': 'Known t (benchmark)'}
+METRICS = {'raw_batch_error': 'Raw batch error', 'scaled_batch_error': 'Batch error with the frozen scalar',
+           'raw_over_uncorrected': 'Raw batch error divided by Uncorrected’s',
+           'cosine_of_mean': 'Cosine between the mean batch update and the reference'}
+BATCHES = [0, 9, 18, 27, 36, 45, 54, 63]
+
+
+EXTENSION_LABEL = 'all 64 batches, extension of the registered check'
+
+
+def panel_dir(panel, extension):
+    return (RESULTS / 'extension' if extension else RESULTS) / panel
+
+
+def read_panel(panel, extension):
+    summary = json.loads((panel_dir(panel, extension) / 'summary.json').read_bytes())
+    batches = list(range(64)) if extension else BATCHES
+    if summary['panel'] != panel or summary['batches'] != batches:
+        raise ValueError(f'Unexpected batch selection in {panel}')
+    if extension and summary['protocol'] != EXTENSION_LABEL:
+        raise ValueError('Extension requires a distinct protocol label')
+    validation = summary['rms_validation']
+    if (validation['tolerance'] != 1e-3 or validation['batches_checked'] != batches
+            or validation['pairs_checked'] != len(batches)*561
+            or not 0 <= validation['max_scaled_error'] <= validation['tolerance']):
+        raise ValueError(f'RMSNorm inner-product verification failed for {panel}')
+    for name in SETS:
+        subset = summary['sets'][name]
+        for method in METHODS:
+            row = subset['methods'][method]
+            for metric in METRICS:
+                if not math.isfinite(row[metric]):
+                    raise ValueError(f'Undefined {panel} {name} {method} {metric}')
+    return summary
+
+
+def section(summary, extension):
+    subsets = [summary['sets'][name] for name in SETS]
+    table = ['| Method | ' + ' | '.join(SETS.values()) + ' |', '|---|---:|---:|---:|---:|']
+    lines = []
+    for metric, title in METRICS.items():
+        lines.extend([f'### {title}', '', *table])
+        for method, label in METHODS.items():
+            values = []
+            for subset in subsets:
+                cell = subset['methods'][method]
+                formatted = f'{cell[metric]:.7g}'
+                if extension:
+                    low, high = cell['ci95'][metric]
+                    if not all(map(math.isfinite, [low, high])) or low > high:
+                        raise ValueError(f'Invalid interval for {method} {metric}')
+                    formatted += f' [{low:.7g}, {high:.7g}]'
+                values.append(formatted)
+            lines.append('| ' + ' | '.join([label, *values]) + ' |')
+        lines.append('')
+    lines.extend(['### Reference split-half cosine', '', table[0].replace('Method', 'Comparison'), table[1],
+                  f"| {'Even vs odd groups' if extension else 'Alternating four-batch means'} | " + ' | '.join(
+                      f"{s['reference_split_half_cosine']:.7g}" for s in subsets) + ' |'])
+    return lines
+
+
+def panel_readme(summary, extension):
+    panel = summary['panel']
+    dest = panel_dir(panel, extension)
+    def link(target):
+        return os.path.relpath(ROOT / target, dest)
+    name = EXTENSION_LABEL if extension else 'Eight registered batches'
+    description = ('All candidate batches from 0 through 63 enter the comparison. The reference averages the '
+                   '64 unmasked reference groups. Its halves are the even and odd reference batches.' if extension else
+                   'Candidate batches are groups 0, 9, 18, 27, 36, 45, 54 and 63. The reference averages the '
+                   'same eight unmasked reference groups. Its halves use {0, 18, 36, 54} and {9, 27, 45, 63}.')
+    validation = summary['rms_validation']
+    worst = validation['worst_pair']
+    uncertainty = (f"Brackets give 95% percentile intervals from {summary['bootstrap']['replicates']:,} paired "
+                   f"resamples of the candidate batches (seed `{summary['bootstrap']['seed']}`). Each resample "
+                   'holds the reference, puzzle panel, multipliers and scalars fixed. The reference split-half '
+                   'cosine is constant under this resampling.' if extension else
+                   'The registered eight-batch results are descriptive point estimates.')
+    lines = [f'# Full-model check on the {panel} panel', '', name, '',
+             f'Column 2 uses induced drift at the pinned, untrained Qwen3-0.6B checkpoint. {description} '
+             'Each batch uses eight consecutive draws from each of 32 puzzles. '
+             f"[Registered check]({link('results/mechanism/predictions.md')}) · [Study protocol]({link('docs/mechanism-study.md')})", '',
+             'Raw error is the mean squared Euclidean distance to the reference across candidate batches. '
+             'Scaled error applies the method’s scalar fitted to final-RMSNorm gradients on discovery. The shuffled '
+             'control carries each of 20 fixed permutations across all batches, computes its error or cosine, then '
+             f"averages these 20 values. [Frozen scales and difficulty ratio]({link('results/mechanism/discovery/frozen.json')})", '',
+             'All parameters includes each distinct tensor once, including the shared embedding and output weights. '
+             'Attention includes its projections and query/key normalization gains. MLP includes the feedforward '
+             f'projections. The final RMSNorm column uses its gain alone. {uncertainty} [Full precision and per-batch checks](summary.json)', '',
+             f"The largest norm-scaled RMSNorm error was **{validation['max_scaled_error']:.7g}** across "
+             f"{validation['pairs_checked']:,} unordered pairs, including self-products (limit 0.001). "
+             f"It occurred in batch {worst['batch']} for `{worst['a']}` and `{worst['b']}`. Each difference is scaled "
+             'by the product of the two archived vector norms. A zero product requires exact agreement. '
+             f"[Tiny-model direct-gradient check]({link('tests/test_full_model_vectors.py')}) · [Compute receipt](compute.json)",
+             '', *section(summary, extension), '',
+             f"[Report and figure generator]({link('scripts/report_full_model.py')})", '']
+    (dest / 'README.md').write_text('\n'.join(lines))
+
+
+def research_log(panel, summary, extension):
+    folder = panel_dir(panel, extension)
+    receipt = json.loads((folder / 'compute.json').read_bytes())
+    day = datetime.fromisoformat(receipt['worker_ended_utc']).astimezone(ZoneInfo('America/New_York')).date()
+    log = ROOT / 'docs/research-log.md'
+    relative = os.path.relpath(folder, log.parent)
+    name = EXTENSION_LABEL if extension else 'eight registered batches'
+    heading = f'## Full-model check, {panel}, {name}, {day}'
+    ratios = [summary['sets'][s]['methods']['count']['raw_over_uncorrected'] for s in SETS]
+    ref_cos = [summary['sets'][s]['reference_split_half_cosine'] for s in SETS]
+    values = lambda seq: ', '.join(f'{v:.5g}' for v in seq)
+    validation = summary['rms_validation']
+    text = (f'{heading}\n\nColumn 2 used {len(summary["batches"])} candidate batches and the mean of the same '
+            'reference batches. In order of final RMSNorm, all parameters, attention and MLP, the ratios '
+            f'of Count to Uncorrected raw batch error were {values(ratios)}. The reference split-half cosines '
+            f'were {values(ref_cos)}. The largest norm-scaled replay difference was '
+            f'{validation["max_scaled_error"]:.6g} across {validation["pairs_checked"]:,} archived pairs '
+            f'(limit 0.001). The {receipt["gpu"]} worker ran for {receipt["worker_seconds"]:.0f} seconds, '
+            f'with an estimated worker cost of ${receipt["worker_usd"]:.2f}. '
+            f'[Methods and tables]({relative}/README.md) · [Full precision]({relative}/summary.json) · '
+            f'[Worker receipt]({relative}/compute.json)')
+    existing = log.read_text()
+    if heading in existing:
+        if text not in existing:
+            raise ValueError(f'{heading} already exists with different values')
+    else:
+        log.write_text(existing.rstrip() + '\n\n' + text + '\n')
+
+
+def poster_numbers(panel, summary, extension):
+    path = ROOT / 'results/poster/numbers.md'
+    title = f"## Full-model check · {panel.capitalize()} · {EXTENSION_LABEL if extension else 'eight registered batches'}"
+    text = path.read_text()
+    source = os.path.relpath(panel_dir(panel, extension), path.parent)
+    interval = (' Brackets give 95% candidate-batch bootstrap intervals with the reference held fixed.'
+                if extension else '')
+    amount = '\n'.join([title, '', f'Column 2, {len(summary["batches"])} batches per panel, scalars fitted on the final RMSNorm layer.'
+                        f'{interval} [Per-batch statistics]({source}/summary.json) · '
+                        f'[Method and subset definitions]({source}/README.md)', '', *section(summary, extension), ''])
+    if title in text:
+        if amount.rstrip() not in text:
+            raise ValueError(f'{title} is already present with different values')
+    else:
+        path.write_text(text.rstrip() + '\n\n' + amount)
+
+
+def figure(extension):
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import MaxNLocator, ScalarFormatter
+
+    panels = [read_panel('discovery', extension), read_panel('confirmation', extension)]
+    from matplotlib.patches import Patch
+
+    colors = ('#2b67a0', '#007568')
+    fig, axes = plt.subplots(2, 2, figsize=(17, 11.2))
+    fig.subplots_adjust(left=.148, right=.98, bottom=.10, top=.817, hspace=.51, wspace=.40)
+    title_note = f"{len(panels[0]['batches'])} batches per panel, scalars fitted on the final RMSNorm layer"
+    fig.text(.035, .95, 'Raw gradient batch error under induced drift', fontsize=27, weight='bold', color='#172a39')
+    fig.text(.035, .912, EXTENSION_LABEL if extension else title_note, fontsize=14, color='#435964')
+    fig.legend([Patch(color=c) for c in colors], ['Discovery', 'Confirmation'], frameon=False,
+               loc='upper right', bbox_to_anchor=(.98,.973), ncols=2, prop={'size': 14})
+    for ax, (key, label) in zip(axes.flat, SETS.items(), strict=True):
+        for i, panel in enumerate(panels):
+            metrics = panel['sets'][key]['methods']
+            values = [metrics[m]['raw_batch_error'] for m in METHODS]
+            positions = [j + (i-.5)*.34 for j in range(len(METHODS))]
+            ax.barh(positions, values, height=.30, color=colors[i], zorder=3)
+            if extension:
+                intervals = [metrics[m]['ci95']['raw_batch_error'] for m in METHODS]
+                ax.hlines(positions, [p[0] for p in intervals], [p[1] for p in intervals],
+                          color='#172a39', lw=1.4, zorder=4)
+        ax.set_yticks(range(len(METHODS)), list(METHODS.values()), fontsize=11)
+        ax.set_ylim(len(METHODS)-.43, -.63)
+        ax.set_xlim(left=0)
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=5, min_n_ticks=3))
+        fmt = ScalarFormatter(useMathText=True)
+        fmt.set_powerlimits((-3,4))
+        ax.xaxis.set_major_formatter(fmt)
+        ax.set_axisbelow(True)
+        ax.grid(axis='x', color='#dbe3e6')
+        ax.tick_params(axis='both', length=0, pad=5)
+        for side in ('left', 'top', 'right'):
+            ax.spines[side].set_visible(False)
+        ax.spines['bottom'].set_color('#bbc8cb')
+        ax.text(0, 1.17, label, transform=ax.transAxes, fontsize=18, weight='bold', color='#172a39')
+        ax.set_title(title_note, loc='left', fontsize=11.7, pad=8, color='#435964')
+    note = 'Bars show mean squared distance to the reference. Horizontal scales differ by parameter set.'
+    if extension:
+        note += ' Whiskers show 95% candidate-batch bootstrap intervals.'
+    fig.text(.035, .035, note,
+             fontsize=13, color='#435964')
+    dest = ROOT / 'results/poster' / ('full-model-extension' if extension else 'full-model-check')
+    fig.savefig(dest.with_suffix('.png'), dpi=300)
+    fig.savefig(dest.with_suffix('.pdf'), metadata={'CreationDate': None, 'ModDate': None})
+    plt.close(fig)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('panel', choices=('discovery', 'confirmation'))
+    parser.add_argument('--extension', action='store_true')
+    args = parser.parse_args()
+    record = read_panel(args.panel, args.extension)
+    panel_readme(record, args.extension)
+    poster_numbers(args.panel, record, args.extension)
+    research_log(args.panel, record, args.extension)
+    if args.panel == 'confirmation':
+        figure(args.extension)
