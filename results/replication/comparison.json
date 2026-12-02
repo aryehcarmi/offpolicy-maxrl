@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-30",
+  "workspace": "changxig",
+  "implementation_commit": "3417041ecbc06c763855d4100bca29fc523252e1",
+  "runs": [
+    {
+      "method": "is",
+      "seed": 0,
+      "accuracy_fraction": 0.2734375,
+      "correct_completions": 140,
+      "total_completions": 512,
+      "authors_accuracy_fraction": 0.169921875,
+      "difference_from_authors_percentage_points": 10.3515625,
+      "worker_wall_seconds": 1719.992805855,
+      "worker_estimated_cost_usd": 2.1903152831004618,
+      "app_metered_cost_usd": "2.20311443",
+      "app_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "run_id": "li-training-is-seed0-20261130T073827971209Z-c4de00b2ba8b",
+      "evaluation_record": "li_is_seed0/evaluation.json",
+      "attempt_record": "li_is_seed0/attempt.json",
+      "checkpoint_manifest": "li_is_seed0/checkpoint-manifest.json"
+    },
+    {
+      "method": "is",
+      "seed": 1,
+      "accuracy_fraction": 0.21875,
+      "correct_completions": 112,
+      "total_completions": 512,
+      "authors_accuracy_fraction": 0.251953125,
+      "difference_from_authors_percentage_points": -3.3203125,
+      "worker_wall_seconds": 2188.735903182,
+      "worker_estimated_cost_usd": 2.7872335762632114,
+      "app_metered_cost_usd": "2.80931103",
+      "app_id": "ap-LOTCNNcOFlLmKXgH12qDJu",
+      "run_id": "li-training-is-seed1-20261130T081341320491Z-85c1db0e197b",
+      "evaluation_record": "li_is_seed1/evaluation.json",
+      "attempt_record": "li_is_seed1/attempt.json",
+      "checkpoint_manifest": "li_is_seed1/checkpoint-manifest.json"
+    },
+    {
+      "method": "is",
+      "seed": 2,
+      "accuracy_fraction": 0.1796875,
+      "correct_completions": 92,
+      "total_completions": 512,
+      "authors_accuracy_fraction": 0.20703125,
+      "difference_from_authors_percentage_points": -2.734375,
+      "worker_wall_seconds": 1769.4084911710002,
+      "worker_estimated_cost_usd": 2.253243413034537,
+      "app_metered_cost_usd": "2.27153318",
+      "app_id": "ap-aJl1hMJcNUY9orzWasrnWy",
+      "run_id": "li-training-is-seed2-20261130T081339773425Z-22f1d47dcb02",
+      "evaluation_record": "li_is_seed2/evaluation.json",
+      "attempt_record": "li_is_seed2/attempt.json",
+      "checkpoint_manifest": "li_is_seed2/checkpoint-manifest.json"
+    },
+    {
+      "method": "is_sc",
+      "seed": 0,
+      "accuracy_fraction": 0.326171875,
+      "correct_completions": 167,
+      "total_completions": 512,
+      "authors_accuracy_fraction": 0.302734375,
+      "difference_from_authors_percentage_points": 2.34375,
+      "worker_wall_seconds": 1960.2335507770001,
+      "worker_estimated_cost_usd": 2.4962485250505777,
+      "app_metered_cost_usd": "2.51484753",
+      "app_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "run_id": "li-training-is_sc-seed0-20261130T073815055758Z-7f847847518e",
+      "evaluation_record": "li_is_sc_seed0/evaluation.json",
+      "attempt_record": "li_is_sc_seed0/attempt.json",
+      "checkpoint_manifest": "li_is_sc_seed0/checkpoint-manifest.json"
+    },
+    {
+      "method": "is_sc",
+      "seed": 1,
+      "accuracy_fraction": 0.328125,
+      "correct_completions": 168,
+      "total_completions": 512,
+      "authors_accuracy_fraction": 0.337890625,
+      "difference_from_authors_percentage_points": -0.9765625,
+      "worker_wall_seconds": 1731.85443692,
+      "worker_estimated_cost_usd": 2.2054204112822355,
+      "app_metered_cost_usd": "2.22017796",
+      "app_id": "ap-OPav29e5hsBSTaf8iUsAeD",
+      "run_id": "li-training-is_sc-seed1-20261130T081327304564Z-7dd1af79ed48",
+      "evaluation_record": "li_is_sc_seed1/evaluation.json",
+      "attempt_record": "li_is_sc_seed1/attempt.json",
+      "checkpoint_manifest": "li_is_sc_seed1/checkpoint-manifest.json"
+    },
+    {
+      "method": "is_sc",
+      "seed": 2,
+      "accuracy_fraction": 0.29296875,
+      "correct_completions": 150,
+      "total_completions": 512,
+      "authors_accuracy_fraction": 0.322265625,
+      "difference_from_authors_percentage_points": -2.9296875,
+      "worker_wall_seconds": 1750.5046092720002,
+      "worker_estimated_cost_usd": 2.229170369651822,
+      "app_metered_cost_usd": "2.24556623",
+      "app_id": "ap-opAYzl32jtm9UNdnG9UpRg",
+      "run_id": "li-training-is_sc-seed2-20261130T081337811323Z-a158f5fec2ee",
+      "evaluation_record": "li_is_sc_seed2/evaluation.json",
+      "attempt_record": "li_is_sc_seed2/attempt.json",
+      "checkpoint_manifest": "li_is_sc_seed2/checkpoint-manifest.json"
+    }
+  ],
+  "methods": {
+    "is": {
+      "mean_accuracy_fraction": 0.22395833333333334,
+      "sample_sd_accuracy_fraction": 0.047091513854232096,
+      "published_accuracy_fraction": 0.209,
+      "difference_percentage_points": 1.4958333333333351,
+      "agreement_band_percentage_points": 5.5,
+      "inside_agreement_band": true,
+      "worker_wall_seconds_sum": 5678.137200208001,
+      "worker_estimated_cost_usd_sum": 7.23079227239821,
+      "app_metered_cost_usd_sum": "7.28395864",
+      "seed_t_interval_95": [
+        0.10697652786052939,
+        0.34094013880613727
+      ]
+    },
+    "is_sc": {
+      "mean_accuracy_fraction": 0.3157552083333333,
+      "sample_sd_accuracy_fraction": 0.019757800658194685,
+      "published_accuracy_fraction": 0.32,
+      "difference_percentage_points": -0.4244791666666692,
+      "agreement_band_percentage_points": 5.5,
+      "inside_agreement_band": true,
+      "worker_wall_seconds_sum": 5442.592596969,
+      "worker_estimated_cost_usd_sum": 6.930839305984636,
+      "app_metered_cost_usd_sum": "6.98059172",
+      "seed_t_interval_95": [
+        0.2666741106153492,
+        0.36483630605131745
+      ]
+    }
+  },
+  "costs": {
+    "currency": "USD",
+    "billing_collected_utc": "2026-11-30T08:53:33.365147+00:00",
+    "gpu_worker_estimate_total": 14.161631578382845,
+    "gpu_app_metered_total": "14.26455036",
+    "cpu_preparation_metered_total": "0.06998989",
+    "all_eight_apps_metered_total": "14.33454025",
+    "scope": "App-attributed metered CPU/GPU/memory/egress costs before credits and allowances, as reported at collection time. Data can lag; not an invoice or a continuing-storage estimate."
+  },
+  "timing": {
+    "gpu_worker_seconds_sum": 11120.729797177,
+    "note": "Sum of six workers, including kernel check, training, checkpoint copy, and evaluation. Jobs ran concurrently; this is not calendar elapsed time."
+  },
+  "preemptions_or_training_retries_observed": 0,
+  "all_owned_apps_stopped_zero_containers": true
+}

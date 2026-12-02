@@ -1,0 +1,31 @@
+{
+  "numerical_protocol_changes": [],
+  "setup_and_orchestration_differences": [
+    {
+      "item": "Upstream project metadata rename",
+      "detail": "The published setup guide requires the guarded tim-verl-env to verl-main-cu129-env rename so the original uv sync --frozen works. Upstream source/configuration otherwise remains pinned."
+    },
+    {
+      "item": "FA3 compiler and compilation resources",
+      "detail": "First CPU FA3 build failed because PyTorch detected clang++ version 0.0.0. The one permitted fix set CC=/usr/bin/gcc, CXX=/usr/bin/g++, and CUDAHOSTCXX=/usr/bin/g++ (GCC 13.3.0). Same upstream FA3 source and build flags; MAX_JOBS=8 rather than its default 32, NVCC_THREADS=2, CPU build requests 8 cores and 64 GiB."
+    },
+    {
+      "item": "Modal runtime and hardware",
+      "detail": "Each job requested exactly one H100 with automatic upgrade disabled (H100!), 8 CPU cores, 32 GiB, 7200-second timeout, 2-second idle window. Driver versions are recorded per attempt. The upstream environment README documents H100/B200 nodes and a tested driver 535.129; exact hardware/driver for each published seed is not provided."
+    },
+    {
+      "item": "Run names and storage",
+      "detail": "The supplied wrapper uses li_<method>_seed<seed> rather than the authors s2_stale64_tis[_sc]_seed<seed> names. Training and all scheduled checkpoints are written to local worker scratch; the complete step-40 tree is copied, byte-hashed, verified, and committed to li-replication. Earlier checkpoints are not retained on the Volume."
+    },
+    {
+      "item": "Evaluator process cleanup",
+      "detail": "The new driver executes the unchanged wrapper and explicitly closes only its cached vLLM engine after the evaluator returns, preventing the previously observed idle-engine exit wait. Sampling, refit, rewards, and evaluator settings are unchanged."
+    }
+  ],
+  "observed_nonfatal_warnings": [
+    "Existing Li test assertions emit four Modal deprecation warnings; the pre-existing tests were not edited.",
+    "The locked environment logs optional NUMA-affinity and Numba import warnings (Numba requires NumPy <=2.4, lock contains NumPy 2.5). Required FA3 checks and selected TRITON_ATTN inference continue; frozen dependencies were not changed.",
+    "The is_sc seed-2 local CLI timed out waiting for final app log drainage after its verified Volume download. It exited zero; the worker completed and its exact app was checked stopped with zero containers. No completed run was repeated."
+  ],
+  "interpretation": "Report outcomes against the fixed 5.5-percentage-point mean agreement band. No tuning or completed-run repetition is allowed. No causal explanation for per-seed differences has been established."
+}

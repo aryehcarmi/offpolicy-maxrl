@@ -1,0 +1,16 @@
+{
+  "collected_utc": "2026-11-30T08:53:33.984448+00:00",
+  "source_command": ".venv/bin/modal billing rates --json",
+  "rates": {
+    "gpu_hour_cost_h100": "3.95000",
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800"
+  },
+  "worker_resources": {
+    "gpu_count": 1,
+    "gpu": "H100!",
+    "cpu_cores": 8,
+    "memory_gib": 32
+  },
+  "worker_hourly_usd": 4.5844000000000005
+}

@@ -1,0 +1,324 @@
+{
+  "collected_utc": "2026-11-30T08:53:33.365147+00:00",
+  "command": [
+    ".venv/bin/modal",
+    "billing",
+    "report",
+    "--start",
+    "2026-11-30",
+    "--end",
+    "2026-12-01",
+    "--resolution",
+    "h",
+    "--show-resources",
+    "--json"
+  ],
+  "workspace": "changxig",
+  "rows": [
+    {
+      "object_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "CPU",
+      "cost": "0.02448159"
+    },
+    {
+      "object_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00018648"
+    },
+    {
+      "object_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Memory",
+      "cost": "0.03150109"
+    },
+    {
+      "object_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "CPU",
+      "cost": "0.00587475"
+    },
+    {
+      "object_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00005548"
+    },
+    {
+      "object_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+      "description": "li-training-build-preflight",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Memory",
+      "cost": "0.00789050"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "CPU",
+      "cost": "0.13712675"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "H100",
+      "cost": "1.41980588"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00130135"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Memory",
+      "cost": "0.09211374"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "CPU",
+      "cost": "0.13867833"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "H100",
+      "cost": "1.43631234"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00012733"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T07:00:00",
+      "resource": "Memory",
+      "cost": "0.09647530"
+    },
+    {
+      "object_id": "ap-LOTCNNcOFlLmKXgH12qDJu",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "CPU",
+      "cost": "0.23221503"
+    },
+    {
+      "object_id": "ap-LOTCNNcOFlLmKXgH12qDJu",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "H100",
+      "cost": "2.41118593"
+    },
+    {
+      "object_id": "ap-LOTCNNcOFlLmKXgH12qDJu",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00081582"
+    },
+    {
+      "object_id": "ap-LOTCNNcOFlLmKXgH12qDJu",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Memory",
+      "cost": "0.16509425"
+    },
+    {
+      "object_id": "ap-OPav29e5hsBSTaf8iUsAeD",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "CPU",
+      "cost": "0.18335898"
+    },
+    {
+      "object_id": "ap-OPav29e5hsBSTaf8iUsAeD",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "H100",
+      "cost": "1.90697202"
+    },
+    {
+      "object_id": "ap-OPav29e5hsBSTaf8iUsAeD",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00115477"
+    },
+    {
+      "object_id": "ap-OPav29e5hsBSTaf8iUsAeD",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Memory",
+      "cost": "0.12869219"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "CPU",
+      "cost": "0.04562289"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "H100",
+      "cost": "0.47624321"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Network Egress",
+      "cost": "2.0E-7"
+    },
+    {
+      "object_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Memory",
+      "cost": "0.03090041"
+    },
+    {
+      "object_id": "ap-aJl1hMJcNUY9orzWasrnWy",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "CPU",
+      "cost": "0.18807128"
+    },
+    {
+      "object_id": "ap-aJl1hMJcNUY9orzWasrnWy",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "H100",
+      "cost": "1.95244279"
+    },
+    {
+      "object_id": "ap-aJl1hMJcNUY9orzWasrnWy",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00122204"
+    },
+    {
+      "object_id": "ap-aJl1hMJcNUY9orzWasrnWy",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Memory",
+      "cost": "0.12979707"
+    },
+    {
+      "object_id": "ap-opAYzl32jtm9UNdnG9UpRg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "CPU",
+      "cost": "0.18577003"
+    },
+    {
+      "object_id": "ap-opAYzl32jtm9UNdnG9UpRg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "H100",
+      "cost": "1.93035277"
+    },
+    {
+      "object_id": "ap-opAYzl32jtm9UNdnG9UpRg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00015877"
+    },
+    {
+      "object_id": "ap-opAYzl32jtm9UNdnG9UpRg",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Memory",
+      "cost": "0.12928466"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "CPU",
+      "cost": "0.06953220"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "H100",
+      "cost": "0.72468355"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Network Egress",
+      "cost": "2.0E-7"
+    },
+    {
+      "object_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "description": "li-training-replication",
+      "environment": "main",
+      "interval_start": "2026-11-30T08:00:00",
+      "resource": "Memory",
+      "cost": "0.04903828"
+    }
+  ],
+  "note": "App-attributed metered CPU/GPU/memory/egress costs before credits and allowances, as reported at collection time. Data can lag; not an invoice or a continuing-storage estimate."
+}

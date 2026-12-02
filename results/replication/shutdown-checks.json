@@ -1,0 +1,295 @@
+[
+  {
+    "app_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+    "label": "cpu-build-preflight",
+    "method": null,
+    "seed": null,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:20.751943+00:00",
+    "checked_local": "2026-11-30T03:53:20.751943-05:00",
+    "app_info": {
+      "description": "li-training-build-preflight",
+      "app_id": "ap-QU2TZHs3O0mpp2SaFdy6wM",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 02:27:28-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 02:28:49-05:00",
+        "stopped_by": null
+      },
+      "functions": {},
+      "servers": {}
+    },
+    "containers": []
+  },
+  {
+    "app_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+    "label": "cpu-build-preflight-retry",
+    "method": null,
+    "seed": null,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:22.682306+00:00",
+    "checked_local": "2026-11-30T03:53:22.682306-05:00",
+    "app_info": {
+      "description": "li-training-build-preflight",
+      "app_id": "ap-MrhxqgApQVaQXXiTooqUFI",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 02:30:28-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 02:34:51-05:00",
+        "stopped_by": null
+      },
+      "functions": {
+        "build_preflight": {
+          "id": "fu-M2JBZ0OMulONH7sqcYvPx2",
+          "summary": {}
+        }
+      },
+      "servers": {}
+    },
+    "containers": []
+  },
+  {
+    "app_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+    "label": "training",
+    "method": "is",
+    "seed": 0,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:24.364653+00:00",
+    "checked_local": "2026-11-30T03:53:24.364653-05:00",
+    "app_info": {
+      "description": "li-training-replication",
+      "app_id": "ap-RSY9hJnSA1P1bOeKVxXzgg",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 02:37:51-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 03:07:14-05:00",
+        "stopped_by": null
+      },
+      "functions": {
+        "train_evaluate": {
+          "id": "fu-O5rpWwWUAotJuCtcHQST37",
+          "summary": {
+            "gpu_config": [
+              {
+                "count": 1,
+                "gpu_type": "H100!"
+              }
+            ]
+          }
+        }
+      },
+      "servers": {}
+    },
+    "containers": []
+  },
+  {
+    "app_id": "ap-skqh21dQb9kn59xLMGms7k",
+    "label": "training",
+    "method": "is_sc",
+    "seed": 0,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:26.057605+00:00",
+    "checked_local": "2026-11-30T03:53:26.057605-05:00",
+    "app_info": {
+      "description": "li-training-replication",
+      "app_id": "ap-skqh21dQb9kn59xLMGms7k",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 02:37:51-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 03:11:01-05:00",
+        "stopped_by": null
+      },
+      "functions": {
+        "train_evaluate": {
+          "id": "fu-dIGlzvg87rWxhKrUijsIRd",
+          "summary": {
+            "gpu_config": [
+              {
+                "count": 1,
+                "gpu_type": "H100!"
+              }
+            ]
+          }
+        }
+      },
+      "servers": {}
+    },
+    "containers": []
+  },
+  {
+    "app_id": "ap-LOTCNNcOFlLmKXgH12qDJu",
+    "label": "training",
+    "method": "is",
+    "seed": 1,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:27.620677+00:00",
+    "checked_local": "2026-11-30T03:53:27.620677-05:00",
+    "app_info": {
+      "description": "li-training-replication",
+      "app_id": "ap-LOTCNNcOFlLmKXgH12qDJu",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 03:13:16-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 03:50:17-05:00",
+        "stopped_by": null
+      },
+      "functions": {
+        "train_evaluate": {
+          "id": "fu-pOwvAyEO6wq5nxNMPx21iu",
+          "summary": {
+            "gpu_config": [
+              {
+                "count": 1,
+                "gpu_type": "H100!"
+              }
+            ]
+          }
+        }
+      },
+      "servers": {}
+    },
+    "containers": []
+  },
+  {
+    "app_id": "ap-aJl1hMJcNUY9orzWasrnWy",
+    "label": "training",
+    "method": "is",
+    "seed": 2,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:29.441609+00:00",
+    "checked_local": "2026-11-30T03:53:29.441609-05:00",
+    "app_info": {
+      "description": "li-training-replication",
+      "app_id": "ap-aJl1hMJcNUY9orzWasrnWy",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 03:13:16-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 03:43:19-05:00",
+        "stopped_by": null
+      },
+      "functions": {
+        "train_evaluate": {
+          "id": "fu-OFknNghQCspzIEeRhRRsJU",
+          "summary": {
+            "gpu_config": [
+              {
+                "count": 1,
+                "gpu_type": "H100!"
+              }
+            ]
+          }
+        }
+      },
+      "servers": {}
+    },
+    "containers": []
+  },
+  {
+    "app_id": "ap-OPav29e5hsBSTaf8iUsAeD",
+    "label": "training",
+    "method": "is_sc",
+    "seed": 1,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:31.016251+00:00",
+    "checked_local": "2026-11-30T03:53:31.016251-05:00",
+    "app_info": {
+      "description": "li-training-replication",
+      "app_id": "ap-OPav29e5hsBSTaf8iUsAeD",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 03:13:16-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 03:42:25-05:00",
+        "stopped_by": null
+      },
+      "functions": {
+        "train_evaluate": {
+          "id": "fu-jQOAZFOMnAREujvaxn4Mc3",
+          "summary": {
+            "gpu_config": [
+              {
+                "count": 1,
+                "gpu_type": "H100!"
+              }
+            ]
+          }
+        }
+      },
+      "servers": {}
+    },
+    "containers": []
+  },
+  {
+    "app_id": "ap-opAYzl32jtm9UNdnG9UpRg",
+    "label": "training",
+    "method": "is_sc",
+    "seed": 2,
+    "state": "stopped",
+    "live_containers": 0,
+    "checked_utc": "2026-11-30T08:53:32.392315+00:00",
+    "checked_local": "2026-11-30T03:53:32.392315-05:00",
+    "app_info": {
+      "description": "li-training-replication",
+      "app_id": "ap-opAYzl32jtm9UNdnG9UpRg",
+      "lifecycle": {
+        "state": "stopped",
+        "created_at": "2026-11-30 03:13:16-05:00",
+        "created_by": "changxig",
+        "deployed_at": null,
+        "deployed_by": null,
+        "version": null,
+        "stopped_at": "2026-11-30 03:43:01-05:00",
+        "stopped_by": null
+      },
+      "functions": {
+        "train_evaluate": {
+          "id": "fu-Ol1Du24yLIMS2tgFC6SqdG",
+          "summary": {
+            "gpu_config": [
+              {
+                "count": 1,
+                "gpu_type": "H100!"
+              }
+            ]
+          }
+        }
+      },
+      "servers": {}
+    },
+    "containers": []
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "actor/extra_state_world_size_1_rank_0.pt": {
+    "bytes": 15205,
+    "sha256": "8ce02fa44b59a5febe2ee8a9c33c3922f63571cd0fb6e96854afbc2838cab7a3"
+  },
+  "actor/fsdp_config.json": {
+    "bytes": 46,
+    "sha256": "a9f7e97dba5fe2553928a5bd7802ec2e301d1560aa4460753d881dc86d8c154f"
+  },
+  "actor/huggingface/chat_template.jinja": {
+    "bytes": 4168,
+    "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+  },
+  "actor/huggingface/config.json": {
+    "bytes": 1485,
+    "sha256": "1d5b0c59dd91c0bdc4e3f4c7ad88e0e05c75e2de41f33d345f12257cea0bf0f7"
+  },
+  "actor/huggingface/generation_config.json": {
+    "bytes": 214,
+    "sha256": "535ef5c50ad97889d648321c63a3b88349a3a2046bbf6e2fe430e7656fb13ba5"
+  },
+  "actor/huggingface/model.safetensors": {
+    "bytes": 2384234968,
+    "sha256": "970b5a72137c1f70bd09d13bf1a37e43191486bee784b9cf1efa8c658e7c8851"
+  },
+  "actor/huggingface/tokenizer.json": {
+    "bytes": 11422650,
+    "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+  },
+  "actor/huggingface/tokenizer_config.json": {
+    "bytes": 693,
+    "sha256": "2e3bd3cb5055f7a903a54e7062b2fd14d21b70f4174c3ffcd9fc81ec50a25631"
+  },
+  "actor/model_world_size_1_rank_0.pt": {
+    "bytes": 2384367195,
+    "sha256": "fbd65bfb436e7ca62aba0328be3c66076007f500ea35461672b9809d7e39b2fc"
+  },
+  "actor/optim_world_size_1_rank_0.pt": {
+    "bytes": 2329,
+    "sha256": "59aad3b2dfd37372b0860509ca46b2278c47e68434e4e0d2debcd115eb452649"
+  },
+  "data.pt": {
+    "bytes": 1499,
+    "sha256": "54ba9be0d9de1668d82ddbbcc76e2b2ba8a9f14744482e96701259840dc4a989"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "source_url": "https://raw.githubusercontent.com/Skylanding/Training-Inference-Mismatch/98e8f9fa15200f294c9395626969f745771ee460/results/deviation_0.6b/steps.csv",
+  "upstream_commit": "98e8f9fa15200f294c9395626969f745771ee460",
+  "source_csv_sha256": "21940b8a9fb23661c865fe7d40187a9fcee3ada29433786c056dd3de7328b357",
+  "column": "acc_run",
+  "step": 40,
+  "by_method": {
+    "is": [
+      {
+        "seed": 0,
+        "run": "s2_stale64_tis_seed0",
+        "step": 40,
+        "acc_run": 0.169921875
+      },
+      {
+        "seed": 1,
+        "run": "s2_stale64_tis_seed1",
+        "step": 40,
+        "acc_run": 0.251953125
+      },
+      {
+        "seed": 2,
+        "run": "s2_stale64_tis_seed2",
+        "step": 40,
+        "acc_run": 0.20703125
+      }
+    ],
+    "is_sc": [
+      {
+        "seed": 0,
+        "run": "s2_stale64_tis_sc_seed0",
+        "step": 40,
+        "acc_run": 0.302734375
+      },
+      {
+        "seed": 1,
+        "run": "s2_stale64_tis_sc_seed1",
+        "step": 40,
+        "acc_run": 0.337890625
+      },
+      {
+        "seed": 2,
+        "run": "s2_stale64_tis_sc_seed2",
+        "step": 40,
+        "acc_run": 0.322265625
+      }
+    ]
+  }
+}
