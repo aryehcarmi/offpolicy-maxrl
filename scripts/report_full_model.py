@@ -124,12 +124,22 @@ def research_log(panel, summary, extension):
     ref_cos = [summary['sets'][s]['reference_split_half_cosine'] for s in SETS]
     values = lambda seq: ', '.join(f'{v:.5g}' for v in seq)
     validation = summary['rms_validation']
+    if 'gpus' in receipt:
+        devices = receipt['gpus']
+        if set(devices) != {'NVIDIA A10'}:
+            raise ValueError('Unexpected GPU in extension receipt')
+        groups = receipt['plan']['batch_groups']
+        if len(groups) != len(devices) or sorted(b for group in groups for b in group) != list(range(64)):
+            raise ValueError('Incomplete coverage of the extension batches')
+        worker = f'{len(devices)}-A10 worker ({", ".join(str(len(g)) for g in groups)} batches per device)'
+    else:
+        worker = f'{receipt["gpu"]} worker'
     text = (f'{heading}\n\nColumn 2 used {len(summary["batches"])} candidate batches and the mean of the same '
             'reference batches. In order of final RMSNorm, all parameters, attention and MLP, the ratios '
             f'of Count to Uncorrected raw batch error were {values(ratios)}. The reference split-half cosines '
             f'were {values(ref_cos)}. The largest norm-scaled replay difference was '
             f'{validation["max_scaled_error"]:.6g} across {validation["pairs_checked"]:,} archived pairs '
-            f'(limit 0.001). The {receipt["gpu"]} worker ran for {receipt["worker_seconds"]:.0f} seconds, '
+            f'(limit 0.001). The {worker} ran for {receipt["worker_seconds"]:.0f} seconds, '
             f'with an estimated worker cost of ${receipt["worker_usd"]:.2f}. '
             f'[Methods and tables]({relative}/README.md) · [Full precision]({relative}/summary.json) · '
             f'[Worker receipt]({relative}/compute.json)')
