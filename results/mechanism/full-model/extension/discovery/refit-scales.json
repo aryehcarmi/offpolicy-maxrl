@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "label": "scale refit on each parameter set, exploratory",
+  "panel": "discovery",
+  "discovery_summary_sha256": "34bd2dd1ceaba41fb4db7f28b723b569fe13c916b19a74248342cb3f2d1b71e8",
+  "source_protocol": "all 64 batches, extension of the registered check",
+  "candidate_batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "fit_function": "maxrl.mechanism.fit_scalar",
+  "scales": {
+    "final_rmsnorm": {
+      "count": 0.01961753796941074,
+      "snis": 0.052882529982212274,
+      "uncorrected": 0.052882529982212274,
+      "assigned": 0.029872478043087958,
+      "shuffled": 0.021581075220693677,
+      "difficulty": 0.022401946258016225,
+      "known_t": 0.0314370482997663
+    },
+    "all": {
+      "count": 0.050172266385695226,
+      "snis": 0.15011086737659543,
+      "uncorrected": 0.15011086737659543,
+      "assigned": 0.0819551806375268,
+      "shuffled": 0.05550829211425166,
+      "difficulty": 0.058519284091478434,
+      "known_t": 0.08701375706729987
+    },
+    "attention": {
+      "count": 0.05193084987218012,
+      "snis": 0.15579277603047248,
+      "uncorrected": 0.15579277603047248,
+      "assigned": 0.08487343233315421,
+      "shuffled": 0.0574718801694791,
+      "difficulty": 0.06055327860028579,
+      "known_t": 0.09007421470095815
+    },
+    "mlp": {
+      "count": 0.050801410389773725,
+      "snis": 0.15157988811150028,
+      "uncorrected": 0.15157988811150028,
+      "assigned": 0.08301645931811934,
+      "shuffled": 0.05619181798307396,
+      "difficulty": 0.05931207215728361,
+      "known_t": 0.08810733663467353
+    }
+  },
+  "discovery_fit": {
+    "final_rmsnorm": {
+      "count": {
+        "mean_gradient_norm2": 0.5548835021550546,
+        "mean_gradient_dot_reference": 0.010885448172126392,
+        "reference_norm2": 0.008953049477615792,
+        "scaled_error": 0.008739503784785049
+      },
+      "snis": {
+        "mean_gradient_norm2": 0.11195040397007774,
+        "mean_gradient_dot_reference": 0.005920220594468412,
+        "reference_norm2": 0.008953049477615792,
+        "scaled_error": 0.008639973234527504
+      },
+      "uncorrected": {
+        "mean_gradient_norm2": 0.11195040397007774,
+        "mean_gradient_dot_reference": 0.005920220594468412,
+        "reference_norm2": 0.008953049477615792,
+        "scaled_error": 0.008639973234527504
+      },
+      "assigned": {
+        "mean_gradient_norm2": 0.28231715086475717,
+        "mean_gradient_dot_reference": 0.008433512890394606,
+        "reference_norm2": 0.008953049477615792,
+        "scaled_error": 0.008701119548971379
+      },
+      "shuffled": {
+        "mean_gradient_norm2": 0.4490995898829005,
+        "mean_gradient_dot_reference": 0.009692052030845555,
+        "reference_norm2": 0.008953049477615792,
+        "scaled_error": 0.008743884573695236
+      },
+      "difficulty": {
+        "mean_gradient_norm2": 0.4017346654531754,
+        "mean_gradient_dot_reference": 0.008999638385464163,
+        "reference_norm2": 0.008953049477615792,
+        "scaled_error": 0.008751440062163041
+      },
+      "known_t": {
+        "mean_gradient_norm2": 0.25815728923686626,
+        "mean_gradient_dot_reference": 0.008115703170676104,
+        "reference_norm2": 0.008953049477615792,
+        "scaled_error": 0.00869791572505268
+      }
+    },
+    "all": {
+      "count": {
+        "mean_gradient_norm2": 365119.3889041214,
+        "mean_gradient_dot_reference": 18318.86724267983,
+        "reference_norm2": 15531.934690024395,
+        "scaled_error": 14612.835602840478
+      },
+      "snis": {
+        "mean_gradient_norm2": 70716.68440403981,
+        "mean_gradient_dot_reference": 10615.342833887375,
+        "reference_norm2": 15531.934690024395,
+        "scaled_error": 13938.456369729636
+      },
+      "uncorrected": {
+        "mean_gradient_norm2": 70716.68440403981,
+        "mean_gradient_dot_reference": 10615.342833887375,
+        "reference_norm2": 15531.934690024395,
+        "scaled_error": 13938.456369729636
+      },
+      "assigned": {
+        "mean_gradient_norm2": 185941.09493222117,
+        "mean_gradient_dot_reference": 15238.8360231097,
+        "reference_norm2": 15531.934690024395,
+        "scaled_error": 14283.03313104479
+      },
+      "shuffled": {
+        "mean_gradient_norm2": 295321.8955717033,
+        "mean_gradient_dot_reference": 16392.814047128628,
+        "reference_norm2": 15531.934690024395,
+        "scaled_error": 14621.997579321773
+      },
+      "difficulty": {
+        "mean_gradient_norm2": 263859.0818573522,
+        "mean_gradient_dot_reference": 15440.84457132706,
+        "reference_norm2": 15531.934690024395,
+        "scaled_error": 14628.347519942545
+      },
+      "known_t": {
+        "mean_gradient_norm2": 169418.7944995698,
+        "mean_gradient_dot_reference": 14741.765827220366,
+        "reference_norm2": 15531.934690024395,
+        "scaled_error": 14249.198259591622
+      }
+    },
+    "attention": {
+      "count": {
+        "mean_gradient_norm2": 156650.3966781118,
+        "mean_gradient_dot_reference": 8134.988232308484,
+        "reference_norm2": 6944.88545809763,
+        "scaled_error": 6522.428605493667
+      },
+      "snis": {
+        "mean_gradient_norm2": 30423.364490253465,
+        "mean_gradient_dot_reference": 4739.740410123489,
+        "reference_norm2": 6944.88545809763,
+        "scaled_error": 6206.468141940683
+      },
+      "uncorrected": {
+        "mean_gradient_norm2": 30423.364490253465,
+        "mean_gradient_dot_reference": 4739.740410123489,
+        "reference_norm2": 6944.88545809763,
+        "scaled_error": 6206.468141940683
+      },
+      "assigned": {
+        "mean_gradient_norm2": 79981.14544405673,
+        "mean_gradient_dot_reference": 6788.274335774314,
+        "reference_norm2": 6944.88545809763,
+        "scaled_error": 6368.741315601403
+      },
+      "shuffled": {
+        "mean_gradient_norm2": 126704.26842444463,
+        "mean_gradient_dot_reference": 7281.932531851198,
+        "reference_norm2": 6944.88545809763,
+        "scaled_error": 6526.379104224849
+      },
+      "difficulty": {
+        "mean_gradient_norm2": 113249.36202293824,
+        "mean_gradient_dot_reference": 6857.620169879605,
+        "reference_norm2": 6944.88545809763,
+        "scaled_error": 6529.634073415973
+      },
+      "known_t": {
+        "mean_gradient_norm2": 72918.99575817234,
+        "mean_gradient_dot_reference": 6568.121279699872,
+        "reference_norm2": 6944.88545809763,
+        "scaled_error": 6353.267091768013
+      }
+    },
+    "mlp": {
+      "count": {
+        "mean_gradient_norm2": 190195.81868692097,
+        "mean_gradient_dot_reference": 9662.21583953327,
+        "reference_norm2": 8115.722919685856,
+        "scaled_error": 7624.868727547155
+      },
+      "snis": {
+        "mean_gradient_norm2": 36732.68948615379,
+        "mean_gradient_dot_reference": 5567.936962345677,
+        "reference_norm2": 8115.722919685856,
+        "scaled_error": 7271.73565792161
+      },
+      "uncorrected": {
+        "mean_gradient_norm2": 36732.68948615379,
+        "mean_gradient_dot_reference": 5567.936962345677,
+        "reference_norm2": 8115.722919685856,
+        "scaled_error": 7271.73565792161
+      },
+      "assigned": {
+        "mean_gradient_norm2": 96652.83226398547,
+        "mean_gradient_dot_reference": 8023.775917624161,
+        "reference_norm2": 8115.722919685856,
+        "scaled_error": 7449.617452642704
+      },
+      "shuffled": {
+        "mean_gradient_norm2": 153830.83016889592,
+        "mean_gradient_dot_reference": 8644.03400903576,
+        "reference_norm2": 8115.722919685856,
+        "scaled_error": 7629.998934010617
+      },
+      "difficulty": {
+        "mean_gradient_norm2": 137391.15841793225,
+        "mean_gradient_dot_reference": 8148.954301857182,
+        "reference_norm2": 8115.722919685856,
+        "scaled_error": 7632.391554127696
+      },
+      "known_t": {
+        "mean_gradient_norm2": 88066.07088435852,
+        "mean_gradient_dot_reference": 7759.2669535011955,
+        "reference_norm2": 8115.722919685856,
+        "scaled_error": 7432.074574175428
+      }
+    }
+  }
+}

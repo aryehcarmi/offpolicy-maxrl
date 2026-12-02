@@ -21,6 +21,7 @@ BATCHES = [0, 9, 18, 27, 36, 45, 54, 63]
 
 
 EXTENSION_LABEL = 'all 64 batches, extension of the registered check'
+REFIT_LABEL = 'scale refit on each parameter set, exploratory'
 
 
 def panel_dir(panel, extension):
@@ -74,6 +75,42 @@ def section(summary, extension):
     return lines
 
 
+def refit_table(directory):
+    folder = panel_dir('confirmation', True)
+    refit = json.loads((folder / 'refit-summary.json').read_bytes())
+    if refit['label'] != REFIT_LABEL or refit['panel'] != 'confirmation':
+        raise ValueError('Expected the exploratory confirmation refit record')
+    subsets = [refit['parameter_sets'][key] for key in SETS]
+    scales = os.path.relpath(folder.parent / 'discovery/refit-scales.json', directory)
+    estimates = os.path.relpath(folder / 'refit-summary.json', directory)
+    lines = [f'### {REFIT_LABEL}', '',
+             'Each method cell gives its scale fitted on the 64 discovery batches, followed by its scaled '
+             'batch error on confirmation and the 95% interval. The discovery batch squared norms and '
+             'inner products with the reference determine the nonnegative least-squares fit in '
+             '`maxrl.mechanism.fit_scalar`. The last two rows subtract errors within '
+             'the same confirmation batch. All intervals use the same 1,000 paired candidate-batch resamples '
+             'with the fitted scales and reference held fixed. The shuffled method uses one scale across '
+             f'all 20 permutations. [Discovery scales]({scales}) · [Confirmation estimates]({estimates})', '',
+             '| Method or paired difference | ' + ' | '.join(SETS.values()) + ' |',
+             '|---|---:|---:|---:|---:|']
+    for key, label in METHODS.items():
+        cells = []
+        for subset in subsets:
+            row = subset['methods'][key]
+            low, high = row['ci95']
+            cells.append(f's = {row["scale"]:.6g}<br>{row["scaled_error"]:.7g} [{low:.7g}, {high:.7g}]')
+        lines.append('| ' + ' | '.join([label, *cells]) + ' |')
+    for key, label in [('count_minus_assigned', 'Count minus assigned'),
+                       ('shuffled_minus_assigned', 'Shuffled minus assigned')]:
+        cells = []
+        for subset in subsets:
+            row = subset['contrasts'][key]
+            low, high = row['ci95']
+            cells.append(f'{row["difference"]:+.7g} [{low:+.7g}, {high:+.7g}]')
+        lines.append('| ' + ' | '.join([label, *cells]) + ' |')
+    return lines
+
+
 def panel_readme(summary, extension):
     panel = summary['panel']
     dest = panel_dir(panel, extension)
@@ -109,6 +146,23 @@ def panel_readme(summary, extension):
              f"[Tiny-model direct-gradient check]({link('tests/test_full_model_vectors.py')}) · [Compute receipt](compute.json)",
              '', *section(summary, extension), '',
              f"[Report and figure generator]({link('scripts/report_full_model.py')})", '']
+    if extension:
+        receipt = json.loads((dest / 'compute.json').read_bytes())
+        models = receipt['gpus']
+        assignments = receipt['plan']['batch_groups']
+        if len(models) != len(assignments) or any(m not in {'NVIDIA A10', 'NVIDIA A10G'} for m in models):
+            raise ValueError('Missing or unexpected extension hardware')
+        workers = ', '.join(f'worker {i} used {model} for {len(batches)} batches'
+                            for i, (model, batches) in enumerate(zip(models, assignments, strict=True)))
+        lines[4:4] = [f'For this panel, {workers}. [GPU records and batch assignments](compute.json)', '']
+        if panel == 'confirmation':
+            lines[-2:-2] = [*refit_table(dest), '',
+                            f"[Poster figure (PDF)]({link('results/poster/full-model-extension.pdf')}) · "
+                            f"[300 dpi PNG]({link('results/poster/full-model-extension.png')})", '']
+        else:
+            lines[-2:-2] = [
+                'For the exploratory confirmation table, each parameter set also has seven scales fitted '
+                'on these discovery batches. [Discovery refit scales and source hash](refit-scales.json)', '']
     (dest / 'README.md').write_text('\n'.join(lines))
 
 
@@ -126,23 +180,44 @@ def research_log(panel, summary, extension):
     validation = summary['rms_validation']
     if 'gpus' in receipt:
         devices = receipt['gpus']
-        if set(devices) != {'NVIDIA A10'}:
+        if not devices or not set(devices) <= {'NVIDIA A10', 'NVIDIA A10G'}:
             raise ValueError('Unexpected GPU in extension receipt')
         groups = receipt['plan']['batch_groups']
         if len(groups) != len(devices) or sorted(b for group in groups for b in group) != list(range(64)):
             raise ValueError('Incomplete coverage of the extension batches')
-        worker = f'{len(devices)}-A10 worker ({", ".join(str(len(g)) for g in groups)} batches per device)'
+        device_label = (f'{len(devices)} GPUs ({", ".join(devices)} in worker order, '
+                        f'{", ".join(str(len(g)) for g in groups)} batches per device)')
+        compute_text = (f'The replay used {device_label} for {receipt["worker_seconds"]:.0f} seconds, '
+                        f'with an estimated compute cost of ${receipt["worker_usd"]:.2f}.')
     else:
-        worker = f'{receipt["gpu"]} worker'
+        compute_text = (f'The {receipt["gpu"]} worker ran for {receipt["worker_seconds"]:.0f} seconds, '
+                        f'with an estimated worker cost of ${receipt["worker_usd"]:.2f}.')
+    storage = (f' The five-day upper bound for temporary exchange storage was ${receipt["storage_liability_usd"]:.2f}.'
+               if receipt.get('storage_liability_usd') else '')
     text = (f'{heading}\n\nColumn 2 used {len(summary["batches"])} candidate batches and the mean of the same '
             'reference batches. In order of final RMSNorm, all parameters, attention and MLP, the ratios '
             f'of Count to Uncorrected raw batch error were {values(ratios)}. The reference split-half cosines '
             f'were {values(ref_cos)}. The largest norm-scaled replay difference was '
             f'{validation["max_scaled_error"]:.6g} across {validation["pairs_checked"]:,} archived pairs '
-            f'(limit 0.001). The {worker} ran for {receipt["worker_seconds"]:.0f} seconds, '
-            f'with an estimated worker cost of ${receipt["worker_usd"]:.2f}. '
+            f'(limit 0.001). {compute_text}{storage} '
             f'[Methods and tables]({relative}/README.md) · [Full precision]({relative}/summary.json) · '
             f'[Worker receipt]({relative}/compute.json)')
+    if extension and panel == 'discovery':
+        text += (' The extension accepted NVIDIA A10 and A10G cards under the same 0.001 replay limit. '
+                 'The exploratory analysis fitted one scale per method on each parameter set using all 64 '
+                 f'discovery batches. [Hardware check](../scripts/modal_full_model_batches.py) · '
+                 f'[Discovery refit scales]({relative}/refit-scales.json)')
+    elif extension:
+        refit = json.loads((folder / 'refit-summary.json').read_bytes())
+        gaps = refit['parameter_sets']['all']['contrasts']
+        def gap(name):
+            v = gaps[name]
+            lo, hi = v['ci95']
+            return f'{v["difference"]:+.6g} [{lo:+.6g}, {hi:+.6g}]'
+        text += (f' With the exploratory full-model discovery scales, confirmation gave '
+                 f'{gap("count_minus_assigned")} for Count minus assigned and '
+                 f'{gap("shuffled_minus_assigned")} for shuffled minus assigned. '
+                 f'[Paired estimates and intervals]({relative}/refit-summary.json)')
     existing = log.read_text()
     if heading in existing:
         if text not in existing:
@@ -158,9 +233,10 @@ def poster_numbers(panel, summary, extension):
     source = os.path.relpath(panel_dir(panel, extension), path.parent)
     interval = (' Brackets give 95% candidate-batch bootstrap intervals with the reference held fixed.'
                 if extension else '')
+    extra = ['', *refit_table(path.parent)] if extension and panel == 'confirmation' else []
     amount = '\n'.join([title, '', f'Column 2, {len(summary["batches"])} batches per panel, scalars fitted on the final RMSNorm layer.'
                         f'{interval} [Per-batch statistics]({source}/summary.json) · '
-                        f'[Method and subset definitions]({source}/README.md)', '', *section(summary, extension), ''])
+                        f'[Method and subset definitions]({source}/README.md)', '', *section(summary, extension), *extra, ''])
     if title in text:
         if amount.rstrip() not in text:
             raise ValueError(f'{title} is already present with different values')

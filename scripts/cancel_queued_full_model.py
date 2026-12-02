@@ -34,15 +34,25 @@ def accepted_call(log, call_id):
     return matches[0]
 
 
-def input_status(call, call_id):
+def input_status(call, call_id, reservation):
     graph = call.get_call_graph()
-    if (len(graph) != 1 or graph[0].function_call_id != call_id or graph[0].children or
-            graph[0].function_name.split('.')[-1] != 'run_panel'):
+    if len(graph) != 1 or graph[0].function_call_id != call_id or graph[0].children:
         raise RuntimeError('Expected exactly one full-model worker input')
-    return graph[0]
+    info = graph[0]
+    qualified = f"{getattr(info,'module_name','')}.{info.function_name}"
+    if reservation.get('phase') == 'extension':
+        module = 'modal_full_model_batches' if reservation.get('devices',1) > 1 else 'modal_full_model_extension'
+        matches = reservation['namespace'].startswith('extension/') and qualified.endswith(f'.{module}.worker')
+    else:
+        matches = qualified.endswith('.run_panel')
+    if not matches:
+        raise RuntimeError('Input function does not match this reservation')
+    return info
 
 
-def settle(log, call_id, cancel):
+def settle(log, call_id, cancel, min_age=MIN_AGE):
+    if min_age < MIN_AGE:
+        raise ValueError(f'Minimum wait is {MIN_AGE}s')
     if modal.Workspace.from_context().hydrate().name != 'acarmi':
         raise RuntimeError('Expected the acarmi workspace')
     reservation = accepted_call(log, call_id)
@@ -54,7 +64,7 @@ def settle(log, call_id, cancel):
         return dict(call_id=call_id, status=existing['status'], settled=True)
     call = modal.FunctionCall.from_id(call_id)
     owner = runner.record(ns,'owner.json')
-    info = input_status(call, call_id)
+    info = input_status(call, call_id, reservation)
     age = time.time() - reservation['submitted_epoch']
     observation = dict(call_id=call_id, provider_status=info.status.name, task_id=info.task_id,
                        owner=owner, age_seconds=age, settled=False)
@@ -65,9 +75,9 @@ def settle(log, call_id, cancel):
             raise RuntimeError('Worker already owns this attempt. Cancellation refused.')
     else:
         if info.task_id or (info.status not in TERMINAL and
-                (info.status != InputStatus.PENDING or age < MIN_AGE)):
-            raise RuntimeError('Expected an unassigned terminated call or a pending call aged >= 240s')
-        # Atomic server-side create-only upload. run_panel claims the very same name
+                (info.status != InputStatus.PENDING or age < min_age)):
+            raise RuntimeError(f'Expected an unassigned terminal call or a pending call aged >= {min_age}s')
+        # Atomic server-side create-only upload. The worker claims the very same name
         # ahead of its try/finally and all model work. Only one side can win this race.
         runner.put_json(ns, 'owner.json', dict(fence='cancel-before-worker', call_id=call_id,
                         input_id=info.input_id, fenced_utc=runner.utc()))
@@ -75,7 +85,7 @@ def settle(log, call_id, cancel):
         call.cancel(terminate_containers=True)
     end = time.monotonic()+60
     while True:
-        info = input_status(call, call_id)
+        info = input_status(call, call_id, reservation)
         if info.status in TERMINAL:
             break
         if info.status != InputStatus.PENDING or time.monotonic() >= end:
@@ -103,5 +113,6 @@ if __name__ == '__main__':
     parser.add_argument('--call-id', required=True)
     parser.add_argument('--launch-log', type=Path, required=True)
     parser.add_argument('--cancel', action='store_true')
+    parser.add_argument('--min-age-seconds', type=int, default=MIN_AGE)
     args = parser.parse_args()
-    print(json.dumps(settle(args.launch_log, args.call_id, args.cancel), indent=2))
+    print(json.dumps(settle(args.launch_log, args.call_id, args.cancel, args.min_age_seconds), indent=2))

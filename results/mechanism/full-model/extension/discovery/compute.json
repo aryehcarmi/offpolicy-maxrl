@@ -1,0 +1,314 @@
+{
+  "panel": "discovery",
+  "namespace": "extension/discovery/attempts/unpinned-four",
+  "phase": "extension",
+  "app_id": "ap-QEQwuC8nr866olQcLDOpP1",
+  "registered_publication": "22cbb9c62b15ec632cbb358fe247ed5ef0ba27f2",
+  "submitted_epoch": 1796180471.9231098,
+  "submitted_utc": "2026-12-02T03:01:11.923156+00:00",
+  "deadline": 1796202280.9231098,
+  "timeout_seconds": 21809,
+  "prior_usd": 4.859959585382471,
+  "hourly_usd": 6.6815999999999995,
+  "cap_usd": 50.0,
+  "input_sha256": {
+    "pack.json": "ce09d427965e4d91e273db2072e1f2c581d306ffdb7c6e1c713b1e4af684281c",
+    "rms.npz": "bbad49d1b18602723a30a5e81307e9a10563839bd84f41c62d72dfcbef1d2b8e",
+    "successes.jsonl": "fb52a77d8060136c7a0a3444f9fbed9c9de6542f0802dde451f75d96ad02ae6e"
+  },
+  "source_sha256": {
+    "src/maxrl/__init__.py": "f7f8034b6d952fa384738b436393d593083d24e1794356e9eb10ec093c53f57c",
+    "src/maxrl/audit_solvability.py": "5aefa7df7c695355f33ffa1e89f7a690c727496aadfc0b2e6cb312072d05e870",
+    "src/maxrl/budget.py": "b44e285a9763bdd704d5dd4217348a8fea02a5f713b2a1d48001aa9eb04b4a26",
+    "src/maxrl/compare.py": "6283e4bb6160e092f61b006d09ac93780b56a758e7db178d026d710deeee2678",
+    "src/maxrl/config.py": "b5f5380695d659ec3adaaa0273cfcf0f79a15ff18c973b026346f9a817633ba0",
+    "src/maxrl/data.py": "7e151dfde3c820760a2e9654f4ba8d845b741ea6d3ecee302ffe97122b40213c",
+    "src/maxrl/diagnostics.py": "e4fb59225158cd378f73d2f5909ddfcc189883bc22f122e1cc615a9b5f2991c7",
+    "src/maxrl/estimators.py": "8ac6da1c2d67acaacad29ae9845e740bd4ae539634feb1922900ff2e449f70ba",
+    "src/maxrl/evaluate.py": "dd589fc12b863786dc51e4e785eb99ded0c5f5e8b2925345d6366402c12307eb",
+    "src/maxrl/full_gradients.py": "666ae1458dec4990a22bd5caf1859b413451ecf4419c23b10748e1138fd3f3bc",
+    "src/maxrl/full_model_cost.py": "252ba38bd3961e73da1b61fbeff564db532da72d768b42204363b4530d9a1be3",
+    "src/maxrl/full_model_diagnostic.py": "85eea67e486b7f1d7e7980cad221cb35efac413ac94ce6514c1c938a83705b02",
+    "src/maxrl/full_model_panel.py": "9e8cacd8bd3125b870e169e20279bfad3db62bcaad5ff51de2760a2acb7cc1f1",
+    "src/maxrl/full_model_vectors.py": "4de11f83f8d0ecde9b92bcecafed3a7a16e01ed739a3b81e05d24b7ad53f038f",
+    "src/maxrl/genuine_lag_collect.py": "0c9e0474b0c10ebeba993dc125e68b93d569e5d3886ddace67095b03da212376",
+    "src/maxrl/genuine_lag_screen.py": "fcb180b43968b6ba4ad801f5e7a263312cb814761b1029b2a59b77237a140072",
+    "src/maxrl/gradient_metrics.py": "b3933f0689ab8cd37b7a5d6e396a714a752a417b2fdc1207191f0f3637f78fe0",
+    "src/maxrl/matrix.py": "93ee748b4fe401ed1ce730b4dd2be8955ee287a865037dd044fe0dc0e62b9191",
+    "src/maxrl/mechanism.py": "430689355346546f67d4648890b7454cca58460e70c4021005764870a362c3cb",
+    "src/maxrl/mechanism_collect.py": "7ae06ef896ab9f177b7a70de99a8308da78f2e1736ab62dd5b727fb61c0f7433",
+    "src/maxrl/mechanism_runner.py": "4d46f6cddb1ab5faa8f8a5584cc8394d84015b180b684e3c9d6252e533fb5ff1",
+    "src/maxrl/metrics.py": "76c18658d329c4d159bcc9517cb04f9c7bdd12ab6c7696763d338d09fca1c52c",
+    "src/maxrl/midpoint_numbers.py": "23c272f287ce3c831f833fe237233a9c2f0c13db29366554bb8b50539d1d1e68",
+    "src/maxrl/model.py": "85b76ff46a1272f5b62ba688ac660ddbb2b362d4e3eec6f39d2f6634d8119446",
+    "src/maxrl/prompts.py": "676eb54ee832ec81030c2ab4f66b80e1a232c8e28927886007632ebfca436e3f",
+    "src/maxrl/replay.py": "01e9735e605f735f36fdb1df9e58db752024aa6cb4e876441b6d9419c32a1dc3",
+    "src/maxrl/report.py": "07e7624535f608749d53a3d6a48c84ba53a716885b0a4d2ab81cf5b56158ded8",
+    "src/maxrl/report_numbers.py": "d1ed292ab6f56925fd2ff16a1be4a1a3cceac017c76770025107d1fb7181b2a7",
+    "src/maxrl/report_probes.py": "9a9db6ea2a0e04e6fd24f67f7e6cdb40c60e69741588148ed5a4976eeee3a36e",
+    "src/maxrl/rollout.py": "45f3ee7ea441b56379bae2efbb67d21fcbc8c30e40d769eb0405840c13ed4592",
+    "src/maxrl/saved_trajectory.py": "e8345db1223603f86717e0cb2fba219a113b150c96598273af568abcd0c7dfbe",
+    "src/maxrl/schema.py": "d88b38563920923a543880201df74e1c379b1971f44820b15aba8ffe31e7a778",
+    "src/maxrl/solvability.py": "5063680aa9cd3d99340f11b774bfccf5e0608c9f74934c0c0b4cc704afcd5396",
+    "src/maxrl/toy.py": "92e225ae5bf9c86f7dde1d5fa3ca34f92bef711d05a389b8fa488b2242e081d8",
+    "src/maxrl/toy_plots.py": "d7550d76c03e34d03655cd429b65e94ae1bb917bead6f0c12b2b356c8400fffc",
+    "src/maxrl/train.py": "d859f166fb56c269b41581f4f767266599680cacaa8b0d6fdfbcff0777a95b01",
+    "src/maxrl/trajectory_probes.py": "be846cceef6d71883ddce2a5ee25ea6906a32d16932f92569255ebd1e380b804",
+    "src/maxrl/verifier.py": "fc8d97a1d8f44d03337f1291dcd8ea9d7cf68e79d8f460dfc391f3a4aa5bb4d0",
+    "scripts/modal_countdown.py": "812d6812da22c8d60937e62f2d95f8f62bcd81caadbd584097b8f73eb10f966a",
+    "scripts/modal_full_model.py": "0027f10d704d4930249526bfe0e2d057b77a9fe113c10d88cacee9445a03e3e4",
+    "pyproject.toml": "adbb48bd8de8102d4b005c0d93a0cd433826d40410c20d3b819ed43f12b1b00c",
+    "uv.lock": "4e4f09ce189d3b353cc6978c432e793b7efcede0c775ea762a5e31bb9a6b1c58",
+    "configs/pilot.json": "a235131d19326a148ece0a457dc9a6654ba1ab4b199bd2a2406a9fb4db15809c",
+    "configs/main.json": "0c67cdad929e343b2cea8d38f1c535b927ff4fa3cf77e3b3963ea27ab3492564",
+    "src/maxrl/full_model_extension.py": "0dc9f82984bc5c31aece6a2e4959b111cd3c33b06a3ead11313ca927b26b368f",
+    "src/maxrl/full_model_bootstrap.py": "bb53c5648c3a31385bc38d7708134639932d92d10191800f30cabf9678e0cd62",
+    "scripts/modal_full_model_extension.py": "e6be67eec8d5b691de2fb90ec8a80c45b3379d012e6f6b1aaf287a376b81d359",
+    "scripts/modal_full_model_batches.py": "8eed671977a8dd904476359568ee31894ef05f827fde7b7b1ea90fceba28662a",
+    "src/maxrl/full_model_extension_tiles.py": "5c35b4569b3b14fe2b037e574d700005225734f38ae931df4889f31715bcf028",
+    "src/maxrl/full_model_parallel_cost.py": "9724e2496d609220b6b6bcbe9e59baa3e1d0f2cfbe1b16943f2b1beaae188a52"
+  },
+  "plan": {
+    "devices": 4,
+    "cpu": 32,
+    "threads_per_lane": 8,
+    "memory_gib": 96,
+    "disk_gib": 1689,
+    "hourly_usd": 6.6815999999999995,
+    "batch_groups": [
+      [
+        3,
+        7,
+        9,
+        19,
+        20,
+        21,
+        25,
+        26,
+        27,
+        42,
+        43,
+        49,
+        54,
+        58,
+        59,
+        62
+      ],
+      [
+        1,
+        6,
+        10,
+        11,
+        13,
+        16,
+        17,
+        24,
+        30,
+        33,
+        35,
+        39,
+        50,
+        53,
+        57,
+        60
+      ],
+      [
+        0,
+        2,
+        4,
+        5,
+        12,
+        15,
+        23,
+        28,
+        31,
+        40,
+        44,
+        45,
+        46,
+        52,
+        55,
+        63
+      ],
+      [
+        8,
+        14,
+        18,
+        22,
+        29,
+        32,
+        34,
+        36,
+        37,
+        38,
+        41,
+        47,
+        48,
+        51,
+        56,
+        61
+      ]
+    ],
+    "coordinate_ranges": [
+      [
+        0,
+        148897792
+      ],
+      [
+        148897792,
+        298057728
+      ],
+      [
+        298057728,
+        446955520
+      ],
+      [
+        446955520,
+        596049920
+      ]
+    ],
+    "exchange_bytes": 1795302359040,
+    "peak_lane_backward_seconds": 604.4518276556402,
+    "peak_lane_gram_seconds": 407.56001168557304,
+    "load_seconds": 11.9386445895,
+    "cpu_reduce_seconds": 45.0,
+    "serial_projected_usd": 12.206727399008512,
+    "prelaunch_estimate": {
+      "read_bps": 8478836599.528228,
+      "write_bps": 5569892870.704115,
+      "map_seconds": 938.7130735437622,
+      "partial_seconds": 619.2992447709108,
+      "cpu_reduce_seconds": 45.0,
+      "expected_pipeline_seconds": 1603.012318314673,
+      "expected_worker_usd": 2.975190862792033,
+      "projected_worker_usd": 4.492828578490041
+    },
+    "panel_projected_usd": 4.492828578490041
+  },
+  "devices": 4,
+  "gpu_request": "A10:4",
+  "region": null,
+  "region_price_multiplier": 1.0,
+  "worker_reserved_usd": 41.139984,
+  "confirmation_proxy_usd": 4.000012487324898,
+  "projected_usd": 13.352800651197409,
+  "prior_attempts": {
+    "confirmation": 0.3573628020531071,
+    "discovery/attempts/a10-registered": 0.5063600749240187,
+    "discovery/attempts/a10g-canada": 0.5363831710444887,
+    "discovery/attempts/a10g-east": 0.16830933404068152,
+    "discovery/attempts/compact-europe": 0.1985014117008514,
+    "discovery/attempts/compact-pacific": 0.29352059106443656,
+    "discovery/attempts/compact-standard": 0.08596757590944237,
+    "discovery/attempts/full-reference-products": 0.21481930298140317,
+    "discovery/attempts/rms-diagnostic": 0.09185975115296577,
+    "discovery/attempts/sku-a10g": 0.11698029429859585,
+    "discovery/attempts/source-gpu-ap": 0.16223325942025713,
+    "discovery": 0.1606279029414389,
+    "extension/discovery/attempts/europe-two": 0.9385788159076692,
+    "extension/discovery": 1.0284552979431152
+  },
+  "call_id": "fc-01M8TB609TQDY1X2HKD598G98A",
+  "worker_started_utc": "2026-12-02T03:08:58.488098+00:00",
+  "worker_cloud": "CLOUD_PROVIDER_AWS",
+  "worker_region": "us-west",
+  "gpu_devices": [
+    {
+      "name": "NVIDIA A10G",
+      "uuid": "GPU-6d493ed5-2180-5454-5148-8363964535d9"
+    },
+    {
+      "name": "NVIDIA A10G",
+      "uuid": "GPU-036eaa7a-5cd5-6fcb-6e9c-2d3567dc10cd"
+    },
+    {
+      "name": "NVIDIA A10G",
+      "uuid": "GPU-fe1b35a9-07c8-2396-00be-8143dc159b65"
+    },
+    {
+      "name": "NVIDIA A10G",
+      "uuid": "GPU-be879b49-e2ba-96de-b464-1d83c8e443be"
+    }
+  ],
+  "gpus": [
+    "NVIDIA A10G",
+    "NVIDIA A10G",
+    "NVIDIA A10G",
+    "NVIDIA A10G"
+  ],
+  "free_ssd_bytes": 1813544517632,
+  "parallel_calibration": {
+    "lanes": 4,
+    "row_bytes": 1048576,
+    "bulk_read_bytes": 8388608,
+    "sha256_per_row": true,
+    "aggregate_read_bytes_per_second": 4119803722.499976,
+    "aggregate_write_bytes_per_second": 4122797934.9415255,
+    "measurements": [
+      {
+        "lanes": 2,
+        "bytes_per_lane": 67108864,
+        "write_seconds": 0.06356012999999994,
+        "read_seconds": 0.0620975829999999,
+        "cold_read_advice_all_lanes": true,
+        "write_bytes_per_second": 2111665410.375972,
+        "read_bytes_per_second": 2161400194.9158025
+      },
+      {
+        "lanes": 2,
+        "bytes_per_lane": 134217728,
+        "write_seconds": 0.1240706230000006,
+        "read_seconds": 0.11571346800000004,
+        "cold_read_advice_all_lanes": true,
+        "write_bytes_per_second": 2163569824.2604833,
+        "read_bytes_per_second": 2319828976.1741467
+      },
+      {
+        "lanes": 4,
+        "bytes_per_lane": 67108864,
+        "write_seconds": 0.06511001999999966,
+        "read_seconds": 0.06515734099999992,
+        "cold_read_advice_all_lanes": true,
+        "write_bytes_per_second": 4122797934.9415255,
+        "read_bytes_per_second": 4119803722.499976
+      },
+      {
+        "lanes": 4,
+        "bytes_per_lane": 134217728,
+        "write_seconds": 0.12562188399999918,
+        "read_seconds": 0.11373882400000035,
+        "cold_read_advice_all_lanes": true,
+        "write_bytes_per_second": 4273705304.4038367,
+        "read_bytes_per_second": 4720208044.352546
+      }
+    ]
+  },
+  "projection": {
+    "projected_usd": 13.516626128014462,
+    "proceed": true,
+    "elapsed_seconds": 1281.6162202358246,
+    "estimated_remaining_seconds": 888.3337717885364,
+    "forecast": {
+      "read_bps": 4119803722.499976,
+      "write_bps": 4122797934.9415255,
+      "map_seconds": 1051.8477484372277,
+      "partial_seconds": 843.3337717885364,
+      "cpu_reduce_seconds": 45.0,
+      "expected_pipeline_seconds": 1940.181520225764,
+      "expected_worker_usd": 3.600976901539018,
+      "projected_worker_usd": 5.275061126923772
+    },
+    "cap_usd": 50.0
+  },
+  "map_seconds": 808.577608321,
+  "partial_seconds": 1644.569536477,
+  "cpu_reduce_seconds": 1.805692648999866,
+  "status": "complete",
+  "outputs": {
+    "summary.json": "34bd2dd1ceaba41fb4db7f28b723b569fe13c916b19a74248342cb3f2d1b71e8"
+  },
+  "worker_seconds": 2466.873521122,
+  "worker_usd": 4.578517255202431,
+  "worker_ended_utc": "2026-12-02T03:50:05.361621+00:00",
+  "cost_upper_usd": 5.661501933303832
+}
