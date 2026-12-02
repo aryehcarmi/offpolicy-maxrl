@@ -55,13 +55,17 @@ def section(summary, extension):
     table = ['| Method | ' + ' | '.join(SETS.values()) + ' |', '|---|---:|---:|---:|---:|']
     lines = []
     for metric, title in METRICS.items():
-        lines.extend([f'### {title}', '', *table])
+        lines.extend([f'### {title}', ''])
+        if extension and metric == 'cosine_of_mean':
+            lines.extend(['We report point estimates because resampling batches adds noise to the mean '
+                          'update and tends to lower its cosine with the fixed reference.', ''])
+        lines.extend(table)
         for method, label in METHODS.items():
             values = []
             for subset in subsets:
                 cell = subset['methods'][method]
                 formatted = f'{cell[metric]:.7g}'
-                if extension:
+                if extension and metric != 'cosine_of_mean':
                     low, high = cell['ci95'][metric]
                     if not all(map(math.isfinite, [low, high])) or low > high:
                         raise ValueError(f'Invalid interval for {method} {metric}')
@@ -76,6 +80,8 @@ def section(summary, extension):
 
 
 def refit_table(directory):
+    from maxrl.full_model_refit_contrasts import uncorrected_contrasts
+
     folder = panel_dir('confirmation', True)
     refit = json.loads((folder / 'refit-summary.json').read_bytes())
     if refit['label'] != REFIT_LABEL or refit['panel'] != 'confirmation':
@@ -83,11 +89,14 @@ def refit_table(directory):
     subsets = [refit['parameter_sets'][key] for key in SETS]
     scales = os.path.relpath(folder.parent / 'discovery/refit-scales.json', directory)
     estimates = os.path.relpath(folder / 'refit-summary.json', directory)
+    moments = os.path.relpath(folder / 'summary.json', directory)
+    additional = uncorrected_contrasts(folder, refit)
+    contrasts = [refit['parameter_sets'][key]['contrasts'] | additional[key] for key in SETS]
     lines = [f'### {REFIT_LABEL}', '',
              'Each method cell gives its scale fitted on the 64 discovery batches, followed by its scaled '
              'batch error on confirmation and the 95% interval. The discovery batch squared norms and '
              'inner products with the reference determine the nonnegative least-squares fit in '
-             '`maxrl.mechanism.fit_scalar`. The last two rows subtract errors within '
+             '`maxrl.mechanism.fit_scalar`. The paired differences subtract errors within '
              'the same confirmation batch. All intervals use the same 1,000 paired candidate-batch resamples '
              'with the fitted scales and reference held fixed. The shuffled method uses one scale across '
              f'all 20 permutations. [Discovery scales]({scales}) · [Confirmation estimates]({estimates})', '',
@@ -101,13 +110,17 @@ def refit_table(directory):
             cells.append(f's = {row["scale"]:.6g}<br>{row["scaled_error"]:.7g} [{low:.7g}, {high:.7g}]')
         lines.append('| ' + ' | '.join([label, *cells]) + ' |')
     for key, label in [('count_minus_assigned', 'Count minus assigned'),
-                       ('shuffled_minus_assigned', 'Shuffled minus assigned')]:
+                       ('shuffled_minus_assigned', 'Shuffled minus assigned'),
+                       ('count_minus_uncorrected', 'Count minus Uncorrected'),
+                       ('assigned_minus_uncorrected', 'Assigned minus Uncorrected')]:
         cells = []
-        for subset in subsets:
-            row = subset['contrasts'][key]
+        for subset in contrasts:
+            row = subset[key]
             low, high = row['ci95']
             cells.append(f'{row["difference"]:+.7g} [{low:+.7g}, {high:+.7g}]')
         lines.append('| ' + ' | '.join([label, *cells]) + ' |')
+    lines.extend(['', 'The two comparisons with Uncorrected were added after the first version of this table '
+                  f'was read. [Confirmation batch moments]({moments})'])
     return lines
 
 
@@ -256,7 +269,7 @@ def figure(extension):
     colors = ('#2b67a0', '#007568')
     fig, axes = plt.subplots(2, 2, figsize=(17, 11.2))
     fig.subplots_adjust(left=.148, right=.98, bottom=.10, top=.817, hspace=.51, wspace=.40)
-    title_note = f"{len(panels[0]['batches'])} batches per panel, scalars fitted on the final RMSNorm layer"
+    title_note = f"{len(panels[0]['batches'])} batches per panel"
     fig.text(.035, .95, 'Raw gradient batch error under induced drift', fontsize=27, weight='bold', color='#172a39')
     fig.text(.035, .912, EXTENSION_LABEL if extension else title_note, fontsize=14, color='#435964')
     fig.legend([Patch(color=c) for c in colors], ['Discovery', 'Confirmation'], frameon=False,

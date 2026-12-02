@@ -50,15 +50,17 @@ The largest norm-scaled RMSNorm error was **1.12474e-06** across 35,904 unordere
 
 ### Cosine between the mean batch update and the reference
 
+We report point estimates because resampling batches adds noise to the mean update and tends to lower its cosine with the fixed reference.
+
 | Method | Final RMSNorm gain | All parameters | Attention | MLP |
 |---|---:|---:|---:|---:|
-| Count | 0.7822734 [0.3834548, 0.7416752] | 0.8800104 [0.7687209, 0.8542913] | 0.8880179 [0.7805204, 0.8645745] | 0.8809154 [0.7689548, 0.8552365] |
-| SNIS | 0.8174242 [0.3864518, 0.7912809] | 0.8963344 [0.8128158, 0.8753328] | 0.9022223 [0.8222855, 0.8816719] | 0.8973592 [0.8150512, 0.8770068] |
-| Uncorrected | 0.8174242 [0.3864518, 0.7912809] | 0.8963344 [0.8128158, 0.8753328] | 0.9022223 [0.8222855, 0.8816719] | 0.8973592 [0.8150512, 0.8770068] |
-| Count × estimated multiplier | 0.7909733 [0.3849746, 0.7485744] | 0.8810606 [0.7875334, 0.8591602] | 0.8882359 [0.7990252, 0.868805] | 0.8822771 [0.7886621, 0.8616061] |
-| Shuffled multipliers | 0.7780987 [0.3877444, 0.7357928] | 0.8768298 [0.7670845, 0.8510748] | 0.8848041 [0.7793704, 0.8609179] | 0.8777067 [0.7672696, 0.8522026] |
-| Difficulty only | 0.7725009 [0.3815893, 0.7312275] | 0.8756688 [0.7628332, 0.8500329] | 0.8838255 [0.7742807, 0.8599468] | 0.8767498 [0.7636826, 0.8514316] |
-| Known t (benchmark) | 0.7963033 [0.3882295, 0.7550203] | 0.8848367 [0.7911036, 0.8629907] | 0.8917359 [0.8042426, 0.8717125] | 0.8861198 [0.7920544, 0.8646193] |
+| Count | 0.7822734 | 0.8800104 | 0.8880179 | 0.8809154 |
+| SNIS | 0.8174242 | 0.8963344 | 0.9022223 | 0.8973592 |
+| Uncorrected | 0.8174242 | 0.8963344 | 0.9022223 | 0.8973592 |
+| Count × estimated multiplier | 0.7909733 | 0.8810606 | 0.8882359 | 0.8822771 |
+| Shuffled multipliers | 0.7780987 | 0.8768298 | 0.8848041 | 0.8777067 |
+| Difficulty only | 0.7725009 | 0.8756688 | 0.8838255 | 0.8767498 |
+| Known t (benchmark) | 0.7963033 | 0.8848367 | 0.8917359 | 0.8861198 |
 
 ### Reference split-half cosine
 
@@ -68,7 +70,7 @@ The largest norm-scaled RMSNorm error was **1.12474e-06** across 35,904 unordere
 
 ### scale refit on each parameter set, exploratory
 
-Each method cell gives its scale fitted on the 64 discovery batches, followed by its scaled batch error on confirmation and the 95% interval. The discovery batch squared norms and inner products with the reference determine the nonnegative least-squares fit in `maxrl.mechanism.fit_scalar`. The last two rows subtract errors within the same confirmation batch. All intervals use the same 1,000 paired candidate-batch resamples with the fitted scales and reference held fixed. The shuffled method uses one scale across all 20 permutations. [Discovery scales](../discovery/refit-scales.json) · [Confirmation estimates](refit-summary.json)
+Each method cell gives its scale fitted on the 64 discovery batches, followed by its scaled batch error on confirmation and the 95% interval. The discovery batch squared norms and inner products with the reference determine the nonnegative least-squares fit in `maxrl.mechanism.fit_scalar`. The paired differences subtract errors within the same confirmation batch. All intervals use the same 1,000 paired candidate-batch resamples with the fitted scales and reference held fixed. The shuffled method uses one scale across all 20 permutations. [Discovery scales](../discovery/refit-scales.json) · [Confirmation estimates](refit-summary.json)
 
 | Method or paired difference | Final RMSNorm gain | All parameters | Attention | MLP |
 |---|---:|---:|---:|---:|
@@ -81,6 +83,10 @@ Each method cell gives its scale fitted on the 64 discovery batches, followed by
 | Known t (benchmark) | s = 0.031437<br>0.005580726 [0.005453378, 0.005733196] | s = 0.0870138<br>8204.082 [7941.156, 8468.679] | s = 0.0900742<br>3635.919 [3511.708, 3760.667] | s = 0.0881073<br>4296.728 [4156.843, 4440.091] |
 | Count minus assigned | -7.692008e-06 [-4.42874e-05, +2.344259e-05] | +68.31122 [-4.616721, +139.8047] | +33.46872 [-0.528077, +67.28064] | +37.15033 [-2.008939, +76.26643] |
 | Shuffled minus assigned | -6.174826e-06 [-4.261581e-05, +2.546133e-05] | +67.8423 [-7.179158, +141.3544] | +33.32202 [-1.988007, +67.6326] | +36.63645 [-3.53774, +76.89488] |
+| Count minus Uncorrected | +2.126472e-05 [-4.811593e-05, +8.574772e-05] | +201.2738 [+65.14473, +339.6202] | +91.43159 [+27.49572, +156.7554] | +108.7094 [+37.07457, +183.5118] |
+| Assigned minus Uncorrected | +2.895673e-05 [-2.224918e-05, +8.147451e-05] | +132.9626 [+32.14337, +238.3714] | +57.96287 [+10.82102, +108.1801] | +71.55909 [+18.81354, +127.2331] |
+
+The two comparisons with Uncorrected were added after the first version of this table was read. [Confirmation batch moments](summary.json)
 
 [Poster figure (PDF)](../../../../poster/full-model-extension.pdf) · [300 dpi PNG](../../../../poster/full-model-extension.png)
 

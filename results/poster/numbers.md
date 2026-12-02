@@ -423,15 +423,17 @@ Column 2, 64 batches per panel, scalars fitted on the final RMSNorm layer. Brack
 
 ### Cosine between the mean batch update and the reference
 
+We report point estimates because resampling batches adds noise to the mean update and tends to lower its cosine with the fixed reference.
+
 | Method | Final RMSNorm gain | All parameters | Attention | MLP |
 |---|---:|---:|---:|---:|
-| Count | 0.7759727 [0.5346217, 0.7646037] | 0.8943307 [0.6981684, 0.8797387] | 0.895407 [0.7023029, 0.8839387] | 0.8991926 [0.7048258, 0.8837742] |
-| SNIS | 0.8614966 [0.6218283, 0.8267274] | 0.9281013 [0.8210383, 0.9121724] | 0.9297499 [0.8241478, 0.9155709] | 0.9308052 [0.822212, 0.9147242] |
-| Uncorrected | 0.8614966 [0.6218283, 0.8267274] | 0.9281013 [0.8210383, 0.9121724] | 0.9297499 [0.8241478, 0.9155709] | 0.9308052 [0.822212, 0.9147242] |
-| Count × estimated multiplier | 0.8271549 [0.5855054, 0.7928907] | 0.9183877 [0.7835657, 0.8990694] | 0.9193463 [0.7861097, 0.9023846] | 0.9224637 [0.7885416, 0.9028475] |
-| Shuffled multipliers | 0.7760894 [0.5389335, 0.759583] | 0.8926416 [0.6948434, 0.8774065] | 0.893787 [0.6994359, 0.8815405] | 0.8974215 [0.7012488, 0.8813796] |
-| Difficulty only | 0.771494 [0.518538, 0.7609238] | 0.8950747 [0.7010738, 0.8768214] | 0.8958204 [0.705831, 0.8808278] | 0.9003046 [0.7085154, 0.8809288] |
-| Known t (benchmark) | 0.8387372 [0.5923954, 0.7992156] | 0.9207431 [0.7890385, 0.9010522] | 0.9216504 [0.7919538, 0.9038622] | 0.9246974 [0.7936851, 0.904714] |
+| Count | 0.7759727 | 0.8943307 | 0.895407 | 0.8991926 |
+| SNIS | 0.8614966 | 0.9281013 | 0.9297499 | 0.9308052 |
+| Uncorrected | 0.8614966 | 0.9281013 | 0.9297499 | 0.9308052 |
+| Count × estimated multiplier | 0.8271549 | 0.9183877 | 0.9193463 | 0.9224637 |
+| Shuffled multipliers | 0.7760894 | 0.8926416 | 0.893787 | 0.8974215 |
+| Difficulty only | 0.771494 | 0.8950747 | 0.8958204 | 0.9003046 |
+| Known t (benchmark) | 0.8387372 | 0.9207431 | 0.9216504 | 0.9246974 |
 
 ### Reference split-half cosine
 
@@ -481,15 +483,17 @@ Column 2, 64 batches per panel, scalars fitted on the final RMSNorm layer. Brack
 
 ### Cosine between the mean batch update and the reference
 
+We report point estimates because resampling batches adds noise to the mean update and tends to lower its cosine with the fixed reference.
+
 | Method | Final RMSNorm gain | All parameters | Attention | MLP |
 |---|---:|---:|---:|---:|
-| Count | 0.7822734 [0.3834548, 0.7416752] | 0.8800104 [0.7687209, 0.8542913] | 0.8880179 [0.7805204, 0.8645745] | 0.8809154 [0.7689548, 0.8552365] |
-| SNIS | 0.8174242 [0.3864518, 0.7912809] | 0.8963344 [0.8128158, 0.8753328] | 0.9022223 [0.8222855, 0.8816719] | 0.8973592 [0.8150512, 0.8770068] |
-| Uncorrected | 0.8174242 [0.3864518, 0.7912809] | 0.8963344 [0.8128158, 0.8753328] | 0.9022223 [0.8222855, 0.8816719] | 0.8973592 [0.8150512, 0.8770068] |
-| Count × estimated multiplier | 0.7909733 [0.3849746, 0.7485744] | 0.8810606 [0.7875334, 0.8591602] | 0.8882359 [0.7990252, 0.868805] | 0.8822771 [0.7886621, 0.8616061] |
-| Shuffled multipliers | 0.7780987 [0.3877444, 0.7357928] | 0.8768298 [0.7670845, 0.8510748] | 0.8848041 [0.7793704, 0.8609179] | 0.8777067 [0.7672696, 0.8522026] |
-| Difficulty only | 0.7725009 [0.3815893, 0.7312275] | 0.8756688 [0.7628332, 0.8500329] | 0.8838255 [0.7742807, 0.8599468] | 0.8767498 [0.7636826, 0.8514316] |
-| Known t (benchmark) | 0.7963033 [0.3882295, 0.7550203] | 0.8848367 [0.7911036, 0.8629907] | 0.8917359 [0.8042426, 0.8717125] | 0.8861198 [0.7920544, 0.8646193] |
+| Count | 0.7822734 | 0.8800104 | 0.8880179 | 0.8809154 |
+| SNIS | 0.8174242 | 0.8963344 | 0.9022223 | 0.8973592 |
+| Uncorrected | 0.8174242 | 0.8963344 | 0.9022223 | 0.8973592 |
+| Count × estimated multiplier | 0.7909733 | 0.8810606 | 0.8882359 | 0.8822771 |
+| Shuffled multipliers | 0.7780987 | 0.8768298 | 0.8848041 | 0.8777067 |
+| Difficulty only | 0.7725009 | 0.8756688 | 0.8838255 | 0.8767498 |
+| Known t (benchmark) | 0.7963033 | 0.8848367 | 0.8917359 | 0.8861198 |
 
 ### Reference split-half cosine
 
@@ -499,7 +503,7 @@ Column 2, 64 batches per panel, scalars fitted on the final RMSNorm layer. Brack
 
 ### scale refit on each parameter set, exploratory
 
-Each method cell gives its scale fitted on the 64 discovery batches, followed by its scaled batch error on confirmation and the 95% interval. The discovery batch squared norms and inner products with the reference determine the nonnegative least-squares fit in `maxrl.mechanism.fit_scalar`. The last two rows subtract errors within the same confirmation batch. All intervals use the same 1,000 paired candidate-batch resamples with the fitted scales and reference held fixed. The shuffled method uses one scale across all 20 permutations. [Discovery scales](../mechanism/full-model/extension/discovery/refit-scales.json) · [Confirmation estimates](../mechanism/full-model/extension/confirmation/refit-summary.json)
+Each method cell gives its scale fitted on the 64 discovery batches, followed by its scaled batch error on confirmation and the 95% interval. The discovery batch squared norms and inner products with the reference determine the nonnegative least-squares fit in `maxrl.mechanism.fit_scalar`. The paired differences subtract errors within the same confirmation batch. All intervals use the same 1,000 paired candidate-batch resamples with the fitted scales and reference held fixed. The shuffled method uses one scale across all 20 permutations. [Discovery scales](../mechanism/full-model/extension/discovery/refit-scales.json) · [Confirmation estimates](../mechanism/full-model/extension/confirmation/refit-summary.json)
 
 | Method or paired difference | Final RMSNorm gain | All parameters | Attention | MLP |
 |---|---:|---:|---:|---:|
@@ -512,3 +516,7 @@ Each method cell gives its scale fitted on the 64 discovery batches, followed by
 | Known t (benchmark) | s = 0.031437<br>0.005580726 [0.005453378, 0.005733196] | s = 0.0870138<br>8204.082 [7941.156, 8468.679] | s = 0.0900742<br>3635.919 [3511.708, 3760.667] | s = 0.0881073<br>4296.728 [4156.843, 4440.091] |
 | Count minus assigned | -7.692008e-06 [-4.42874e-05, +2.344259e-05] | +68.31122 [-4.616721, +139.8047] | +33.46872 [-0.528077, +67.28064] | +37.15033 [-2.008939, +76.26643] |
 | Shuffled minus assigned | -6.174826e-06 [-4.261581e-05, +2.546133e-05] | +67.8423 [-7.179158, +141.3544] | +33.32202 [-1.988007, +67.6326] | +36.63645 [-3.53774, +76.89488] |
+| Count minus Uncorrected | +2.126472e-05 [-4.811593e-05, +8.574772e-05] | +201.2738 [+65.14473, +339.6202] | +91.43159 [+27.49572, +156.7554] | +108.7094 [+37.07457, +183.5118] |
+| Assigned minus Uncorrected | +2.895673e-05 [-2.224918e-05, +8.147451e-05] | +132.9626 [+32.14337, +238.3714] | +57.96287 [+10.82102, +108.1801] | +71.55909 [+18.81354, +127.2331] |
+
+The two comparisons with Uncorrected were added after the first version of this table was read. [Confirmation batch moments](../mechanism/full-model/extension/confirmation/summary.json)
