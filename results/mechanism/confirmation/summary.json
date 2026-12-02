@@ -1,0 +1,1783 @@
+{
+  "panel": "confirmation",
+  "predictions": {
+    "path": "predictions.md",
+    "sha256": "3539a657d81fae31696219a3af43abde6e9d8d254ea97b9211c54f92a1012469",
+    "commit": "0176fbcf1737855dde9d61c7aed97345923d551a"
+  },
+  "frozen_sha256": "7450c782fa0101f48142d73eb25aa2b70b2d51154933d3af23d71ba42f45035a",
+  "rescoring_check": {
+    "old_rate": {
+      "max_abs": 0.0004935488922797049,
+      "quantiles_0_1_50_99_100": [
+        -0.00033520055421831785,
+        -0.00017951319882342887,
+        1.105361102826663e-05,
+        0.00017519700631565282,
+        0.0004935488922797049
+      ],
+      "beyond_0.01": 0,
+      "responses": 8192
+    },
+    "target_rate": {
+      "max_abs": 0.000371875930923693,
+      "quantiles_0_1_50_99_100": [
+        -0.00032756528140964747,
+        -0.0001897231742844241,
+        1.0782819321875081e-05,
+        0.000181540798118647,
+        0.000371875930923693
+      ],
+      "beyond_0.01": 0,
+      "responses": 8192
+    },
+    "candidate": {
+      "max_abs": 0.00037177581089054,
+      "quantiles_0_1_50_99_100": [
+        -0.00037177581089054,
+        -0.00018557161241659515,
+        1.1513625185699539e-05,
+        0.0001814830831617087,
+        0.0003557578766333336
+      ],
+      "beyond_0.01": 0,
+      "responses": 16384
+    },
+    "reference": {
+      "max_abs": 0.0004177295982117357,
+      "quantiles_0_1_50_99_100": [
+        -0.0004177295982117357,
+        -0.0001843531832231804,
+        1.1331076972709297e-05,
+        0.00017846123142476245,
+        0.0003708867892555645
+      ],
+      "beyond_0.01": 0,
+      "responses": 16384
+    }
+  },
+  "retention": {
+    "4-47-88=25": 1.0,
+    "16-17-46=46": 0.25,
+    "3-32-42-70=72": 0.5,
+    "1-45-59-68=82": 1.0,
+    "19-31-42=92": 0.25,
+    "14-25-77=66": 0.25,
+    "14-20-68-77=100": 1.0,
+    "17-19-32-74=78": 0.25,
+    "24-30-32=12": 0.25,
+    "6-33-35-40=43": 1.0,
+    "4-91-93-95=93": 1.0,
+    "4-33-41-67=65": 0.5,
+    "5-28-75=42": 0.5,
+    "36-43-79-89=17": 0.25,
+    "26-43-57-87=99": 0.5,
+    "43-45-50=48": 1.0,
+    "3-27-54-89=62": 0.25,
+    "20-20-92=93": 1.0,
+    "6-50-53-56=28": 0.25,
+    "24-38-83-90=86": 0.25,
+    "43-56-74-77=16": 0.5,
+    "20-22-37=39": 1.0,
+    "6-13-68-92=43": 1.0,
+    "45-67-94-98=80": 0.25,
+    "6-31-35-58=34": 1.0,
+    "9-66-72=58": 0.5,
+    "2-8-20=36": 0.5,
+    "26-54-76=48": 0.5,
+    "64-64-90=91": 0.25,
+    "8-52-57-69=56": 0.5,
+    "49-57-96=88": 1.0,
+    "6-8-69-73=56": 0.5
+  },
+  "shards": {
+    "confirmation-old_rate-0": {
+      "responses.jsonl": "1154cb9ed9ef82aa52507f95a945fceb5b54e1c05ccd82417a9daeef2ff7ae46",
+      "scores.npz": "34e1d50d97a6e0f396dcec13056ebc665df82aeab68f0b5111814b9f406e06e9"
+    },
+    "confirmation-old_rate-1": {
+      "responses.jsonl": "b3861c8d80711916969359417ec9c653e2a10a3227974655027336ead647b0ff",
+      "scores.npz": "46437681d6b15fd0197a6ec9bba7ecdaa04f8599ea1a447fd7ccb5199f88d39a"
+    },
+    "confirmation-old_rate-2": {
+      "responses.jsonl": "855667f62f0be49a0af2a2fbedff81aed530676e789a35e4ebe73399678f66fd",
+      "scores.npz": "7d3cc0ed75b8907509c4cc05e2d98a3c20a3f31378fee24780519da63411fdf5"
+    },
+    "confirmation-old_rate-3": {
+      "responses.jsonl": "1383d430dc0d072739e684a02226819fb2d4426ffb9eca70d1fa7f72ee86fa4b",
+      "scores.npz": "330c5a90a2a5ca3ef09fac07cc84ba868bd568022d732213da095d88d0068e74"
+    },
+    "confirmation-target_rate-0": {
+      "responses.jsonl": "d1d61e2cb60bfcbb960f5de69e3ec0ee2ba775bd2782087bc057bc6e1347f858",
+      "scores.npz": "d13409625931aa4c785e880f9de6797591d98864416c3cf70faa1456d7741b15"
+    },
+    "confirmation-target_rate-1": {
+      "responses.jsonl": "dc2e7fca1d5eae5196df3276a39ea3666d4888df4b7f07e22e24cb9c9d03d90d",
+      "scores.npz": "0f55464b1c05a4efb7d9fb0a67a47004d6cad2a2ca3ce5c8b43beb4b77f8361e"
+    },
+    "confirmation-target_rate-2": {
+      "responses.jsonl": "4eb9db337a07aebcac78a6fcf64a5300880b12319d363e6eec84e49b94c8089f",
+      "scores.npz": "35e307bad1ae254d2b9fdff71e0b90d2c1a3c62200e16dd3598e707954b1b245"
+    },
+    "confirmation-target_rate-3": {
+      "responses.jsonl": "a119a36a8723eaa8d9c678419c2b6e65ee8eb9a694813b463b390b0e513f11ca",
+      "scores.npz": "bbc7c094f655f5617c6c5ac382a54b0256a1f56a9182a17600d6aa22d54aa9a6"
+    },
+    "confirmation-candidate-0": {
+      "responses.jsonl": "28b299db704f676fc65b56001fa204a43720da00f5b2673a879fccc2f0a39359",
+      "scores.npz": "c1ac86ffa94e94acf1f52d4387be872e6c743b388e5c4cf37d2e57d5a156e106"
+    },
+    "confirmation-candidate-1": {
+      "responses.jsonl": "124bdbe16164509d68fa694f75e0085489ad0239dd9209ea88693b39b3579a9d",
+      "scores.npz": "ef3b7f9983efd17506c6387103ba0951beba65d63c47e2d270897aa7f751c79e"
+    },
+    "confirmation-candidate-2": {
+      "responses.jsonl": "430b49447f7de963b21478286e72ac7acfabd209c421c15b86c180fe45a5287a",
+      "scores.npz": "516359db55f8686e457890e5f31e6d2bf34810bd06ae75eb2ecd4d8e1af0d19a"
+    },
+    "confirmation-candidate-3": {
+      "responses.jsonl": "754670b971a50614216612f75406fa857e3d71a56b980903d53b154db694a7e7",
+      "scores.npz": "1602cf0d201fd33895c42138c44041f67cabf245ed5ca18a6a461439853b8321"
+    },
+    "confirmation-reference-0": {
+      "responses.jsonl": "4f964084f74631ca02d9c1163eb8496457d200a331f9dd63d91fabdf3174b9cf",
+      "scores.npz": "703d9d8175e9218c7137933f364dd9307199a299c2586388350f77cb37738e52"
+    },
+    "confirmation-reference-1": {
+      "responses.jsonl": "e8104ae409fd2241e8b99f959b8b954e2f89f1be7722ecedbf129aa59b08ade2",
+      "scores.npz": "938d0d5b390acbe7a98eaa21105e30da1112dabf6620b68fb11bad1abb16fe22"
+    },
+    "confirmation-reference-2": {
+      "responses.jsonl": "ea018098181a026da7c5872a2a5436436d36b0cf2a6ac1a05409c8674253ae40",
+      "scores.npz": "f21c47a06d0f441d2ffd8952247d889222bf5c40f167169e8fe1f25d46e8161b"
+    },
+    "confirmation-reference-3": {
+      "responses.jsonl": "1d5f01304009ad0e8ea738dd2df8e6f3becb69a8930c635fa26f7719b7606668",
+      "scores.npz": "0031c301a0478b374e3679d07136b3369794eed15f91016ed1f3cdf790cc8292"
+    }
+  },
+  "columns": {
+    "column1": {
+      "panel": "confirmation",
+      "column": "column1",
+      "puzzles": 32,
+      "batches": 64,
+      "intervals_note": "95% bootstrap percentile intervals, conditional on this panel and the untrained checkpoint",
+      "bootstrap_replicates": 1000,
+      "scalars": {
+        "count": 0.057460118926421104,
+        "snis": 0.057460118926421104,
+        "uncorrected": 0.057460118926421104,
+        "assigned": 0.056431085591770166,
+        "shuffled": 0.05641569182733302,
+        "difficulty": 0.05643346850690649
+      },
+      "r": 0.9629972247918593,
+      "scalars_frozen_from_discovery": true,
+      "checks": {
+        "count_vs_uncorrected_max_relative_gap": 0.0,
+        "snis_vs_uncorrected_max_relative_gap": 0.0,
+        "identical": true,
+        "passed": true
+      },
+      "methods": {
+        "count": {
+          "batch_error_scaled": {
+            "estimate": 0.005573901702599389,
+            "ci95": [
+              0.00511121261770304,
+              0.010165533412113782
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.09877030954101304,
+            "ci95": [
+              0.08366543012354409,
+              0.12286670469585151
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004353964107390633,
+            "ci95": [
+              0.0017226828441558014,
+              0.007715436218463951
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0011378584233684437,
+            "ci95": [
+              -0.004100121280986254,
+              0.00908335295466686
+            ]
+          }
+        },
+        "snis": {
+          "batch_error_scaled": {
+            "estimate": 0.005573901702599389,
+            "ci95": [
+              0.00511121261770304,
+              0.010165533412113782
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.09877030954101304,
+            "ci95": [
+              0.08366543012354409,
+              0.12286670469585151
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004353964107390633,
+            "ci95": [
+              0.0017226828441558014,
+              0.007715436218463951
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0011378584233684437,
+            "ci95": [
+              -0.004100121280986254,
+              0.00908335295466686
+            ]
+          }
+        },
+        "uncorrected": {
+          "batch_error_scaled": {
+            "estimate": 0.005573901702599389,
+            "ci95": [
+              0.00511121261770304,
+              0.010165533412113782
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.09877030954101304,
+            "ci95": [
+              0.08366543012354409,
+              0.12286670469585151
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004353964107390633,
+            "ci95": [
+              0.0017226828441558014,
+              0.007715436218463951
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0011378584233684437,
+            "ci95": [
+              -0.004100121280986254,
+              0.00908335295466686
+            ]
+          }
+        },
+        "assigned": {
+          "batch_error_scaled": {
+            "estimate": 0.005577384625845332,
+            "ci95": [
+              0.0051167232599776975,
+              0.010162594013807003
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.09851423986154713,
+            "ci95": [
+              0.08285325371500343,
+              0.1271481885082094
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.00437014461226469,
+            "ci95": [
+              0.0017085695461371091,
+              0.007729045401541788
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0012857876487372421,
+            "ci95": [
+              -0.004012784263370338,
+              0.009602527806220056
+            ]
+          }
+        },
+        "shuffled": {
+          "batch_error_scaled": {
+            "estimate": 0.005571708403043235,
+            "ci95": [
+              0.005107627734265563,
+              0.010169717795966001
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.09833123350119671,
+            "ci95": [
+              0.08271669715712904,
+              0.12434338401396869
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.0043641906720436816,
+            "ci95": [
+              0.0017339325185587503,
+              0.007720410310676712
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0011938225473356525,
+            "ci95": [
+              -0.004031044906110088,
+              0.009050426572347735
+            ]
+          }
+        },
+        "difficulty": {
+          "batch_error_scaled": {
+            "estimate": 0.005572832048352886,
+            "ci95": [
+              0.005109922665719555,
+              0.010164633441586695
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.10217549604275122,
+            "ci95": [
+              0.08653820589778057,
+              0.12683773708604043
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004353132173436385,
+            "ci95": [
+              0.0017214427945470793,
+              0.007715029429398304
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0011491881332094435,
+            "ci95": [
+              -0.004118455996628077,
+              0.009178569195451593
+            ]
+          }
+        }
+      },
+      "primary_differences": {
+        "count_minus_assigned:batch_error_scaled": {
+          "estimate": -3.482923245942335e-06,
+          "ci95": [
+            -4.444187450462586e-05,
+            2.3866762108509165e-05
+          ]
+        },
+        "count_minus_assigned:batch_error_unscaled": {
+          "estimate": 0.00025606967946591175,
+          "ci95": [
+            -0.011474285939472802,
+            0.007685120147573589
+          ]
+        },
+        "count_minus_assigned:mean_error_product_scaled": {
+          "estimate": -1.618050487405681e-05,
+          "ci95": [
+            -5.81702793894789e-05,
+            2.4497162528517205e-05
+          ]
+        },
+        "count_minus_assigned:mean_error_product_unscaled": {
+          "estimate": -0.00014792922536879848,
+          "ci95": [
+            -0.001157774089417987,
+            0.0006919846487573736
+          ]
+        },
+        "shuffled_minus_assigned:batch_error_scaled": {
+          "estimate": -5.676222802096682e-06,
+          "ci95": [
+            -4.3810603841660256e-05,
+            2.314545559824693e-05
+          ]
+        },
+        "shuffled_minus_assigned:batch_error_unscaled": {
+          "estimate": -0.00018300636035041562,
+          "ci95": [
+            -0.007264976728007855,
+            0.004643960959237004
+          ]
+        },
+        "shuffled_minus_assigned:mean_error_product_scaled": {
+          "estimate": -5.953940221008203e-06,
+          "ci95": [
+            -4.5144662616024766e-05,
+            3.1667070758664634e-05
+          ]
+        },
+        "shuffled_minus_assigned:mean_error_product_unscaled": {
+          "estimate": -9.196510140158966e-05,
+          "ci95": [
+            -0.0010814081514811684,
+            0.00085076101255575
+          ]
+        }
+      },
+      "leave_one_puzzle_out": [
+        {
+          "dropped_puzzle": "4-47-88=25",
+          "count_minus_assigned:batch_error_scaled": -3.5117522399989026e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.71894591887347e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.853678115569014e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.5839696158477914e-06
+        },
+        {
+          "dropped_puzzle": "16-17-46=46",
+          "count_minus_assigned:batch_error_scaled": -3.952598331227221e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.6743637270478194e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.174841058314423e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.181773106484281e-06
+        },
+        {
+          "dropped_puzzle": "3-32-42-70=72",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "1-45-59-68=82",
+          "count_minus_assigned:batch_error_scaled": -4.433639164061823e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.716508416485865e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.948986616493909e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.534930020619424e-06
+        },
+        {
+          "dropped_puzzle": "19-31-42=92",
+          "count_minus_assigned:batch_error_scaled": 5.426093202705318e-08,
+          "count_minus_assigned:mean_error_product_scaled": -9.564213255505803e-06,
+          "shuffled_minus_assigned:batch_error_scaled": -3.899758080253002e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -2.5732167134783976e-06
+        },
+        {
+          "dropped_puzzle": "14-25-77=66",
+          "count_minus_assigned:batch_error_scaled": -2.6110234979505667e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.6633649342567836e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.44253841551056e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -5.256835293971501e-06
+        },
+        {
+          "dropped_puzzle": "14-20-68-77=100",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "17-19-32-74=78",
+          "count_minus_assigned:batch_error_scaled": -1.436821709626182e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.9247260427331624e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -3.360525702497154e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -9.29363899128486e-06
+        },
+        {
+          "dropped_puzzle": "24-30-32=12",
+          "count_minus_assigned:batch_error_scaled": -3.6282334764546273e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.7307665388345377e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.200744965031979e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.446657400725232e-06
+        },
+        {
+          "dropped_puzzle": "6-33-35-40=43",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "4-91-93-95=93",
+          "count_minus_assigned:batch_error_scaled": -1.6939113391028007e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.5052691964927839e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -4.865193916674983e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -5.201663163446717e-06
+        },
+        {
+          "dropped_puzzle": "4-33-41-67=65",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "5-28-75=42",
+          "count_minus_assigned:batch_error_scaled": -1.6664406440099894e-07,
+          "count_minus_assigned:mean_error_product_scaled": -1.809906040821721e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -2.859352091119302e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -8.196493358847076e-06
+        },
+        {
+          "dropped_puzzle": "36-43-79-89=17",
+          "count_minus_assigned:batch_error_scaled": -1.5728959755698102e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.5309948403366934e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -2.9988541325829537e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -4.407643852879541e-06
+        },
+        {
+          "dropped_puzzle": "26-43-57-87=99",
+          "count_minus_assigned:batch_error_scaled": -4.3558273928653163e-07,
+          "count_minus_assigned:mean_error_product_scaled": -1.6783685164586774e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.7742711983150666e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -4.856250610865524e-06
+        },
+        {
+          "dropped_puzzle": "43-45-50=48",
+          "count_minus_assigned:batch_error_scaled": -3.062212698504499e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.638335236937242e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.062789701408687e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -5.373036590396001e-06
+        },
+        {
+          "dropped_puzzle": "3-27-54-89=62",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "20-20-92=93",
+          "count_minus_assigned:batch_error_scaled": -3.633748019911051e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.7153261083896476e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.376590188987604e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -5.905524576607472e-06
+        },
+        {
+          "dropped_puzzle": "6-50-53-56=28",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "24-38-83-90=86",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "43-56-74-77=16",
+          "count_minus_assigned:batch_error_scaled": -3.987838658995983e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.5162035334762881e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.3547914831768235e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -5.798808942998092e-06
+        },
+        {
+          "dropped_puzzle": "20-22-37=39",
+          "count_minus_assigned:batch_error_scaled": -3.1379334209259008e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.7371762049900145e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.532807415838982e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -7.24919893574285e-06
+        },
+        {
+          "dropped_puzzle": "6-13-68-92=43",
+          "count_minus_assigned:batch_error_scaled": -2.227331865129606e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.2661696215871161e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.740924099854536e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -2.836068967706964e-06
+        },
+        {
+          "dropped_puzzle": "45-67-94-98=80",
+          "count_minus_assigned:batch_error_scaled": -1.8952998428588969e-07,
+          "count_minus_assigned:mean_error_product_scaled": -1.3322170830710328e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -3.931136335220443e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -4.871277039963928e-06
+        },
+        {
+          "dropped_puzzle": "6-31-35-58=34",
+          "count_minus_assigned:batch_error_scaled": -3.7112522412556526e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.724124556819022e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.048337304209554e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.3442609639025385e-06
+        },
+        {
+          "dropped_puzzle": "9-66-72=58",
+          "count_minus_assigned:batch_error_scaled": -3.5545533852232927e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.7051862169249754e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.973250698490008e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.177177742784472e-06
+        },
+        {
+          "dropped_puzzle": "2-8-20=36",
+          "count_minus_assigned:batch_error_scaled": -2.3243002545501185e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.6794328854321042e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.200830443427909e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.466555084784671e-06
+        },
+        {
+          "dropped_puzzle": "26-54-76=48",
+          "count_minus_assigned:batch_error_scaled": -3.96364848578596e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.7261649959196025e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -8.443671825404675e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -1.1006289039592644e-05
+        },
+        {
+          "dropped_puzzle": "64-64-90=91",
+          "count_minus_assigned:batch_error_scaled": -4.5467430221084876e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.780370106603188e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.435670458819487e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.610720679563545e-06
+        },
+        {
+          "dropped_puzzle": "8-52-57-69=56",
+          "count_minus_assigned:batch_error_scaled": -8.707203770755637e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.2461816997563421e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.147719096711991e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": -3.131138434913673e-06
+        },
+        {
+          "dropped_puzzle": "49-57-96=88",
+          "count_minus_assigned:batch_error_scaled": -1.5725325339050258e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.0459683535963063e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.004538334013944e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -9.931343459266585e-07
+        },
+        {
+          "dropped_puzzle": "6-8-69-73=56",
+          "count_minus_assigned:batch_error_scaled": -3.8036808398334357e-06,
+          "count_minus_assigned:mean_error_product_scaled": -1.7248873185402545e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.119260106579247e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": -6.344008350521804e-06
+        }
+      ],
+      "puzzles_table": [
+        {
+          "puzzle_id": "4-47-88=25",
+          "t": 1.0,
+          "p_old": 0.0078125,
+          "p_new": 0.0078125,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0010083490548187,
+          "mean_candidate_successes_per_group": 0.109375
+        },
+        {
+          "puzzle_id": "16-17-46=46",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.00390625,
+          "assigned_multiplier": 0.9864344166094305,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.015625
+        },
+        {
+          "puzzle_id": "3-32-42-70=72",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "1-45-59-68=82",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.00390625,
+          "assigned_multiplier": 0.9864344166094305,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.046875
+        },
+        {
+          "puzzle_id": "19-31-42=92",
+          "t": 1.0,
+          "p_old": 0.265625,
+          "p_new": 0.30078125,
+          "assigned_multiplier": 0.9096077101773009,
+          "difficulty_multiplier": 1.027655214941431,
+          "mean_candidate_successes_per_group": 2.359375
+        },
+        {
+          "puzzle_id": "14-25-77=66",
+          "t": 1.0,
+          "p_old": 0.30859375,
+          "p_new": 0.28515625,
+          "assigned_multiplier": 1.0639666252106599,
+          "difficulty_multiplier": 1.0304130107123741,
+          "mean_candidate_successes_per_group": 1.75
+        },
+        {
+          "puzzle_id": "14-20-68-77=100",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "17-19-32-74=78",
+          "t": 1.0,
+          "p_old": 0.11328125,
+          "p_new": 0.078125,
+          "assigned_multiplier": 1.1227080993549254,
+          "difficulty_multiplier": 1.0137242830591013,
+          "mean_candidate_successes_per_group": 0.84375
+        },
+        {
+          "puzzle_id": "24-30-32=12",
+          "t": 1.0,
+          "p_old": 0.0078125,
+          "p_new": 0.0078125,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0010083490548187,
+          "mean_candidate_successes_per_group": 0.015625
+        },
+        {
+          "puzzle_id": "6-33-35-40=43",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "4-91-93-95=93",
+          "t": 1.0,
+          "p_old": 0.02734375,
+          "p_new": 0.03515625,
+          "assigned_multiplier": 0.9734752294786916,
+          "difficulty_multiplier": 1.0034966665257272,
+          "mean_candidate_successes_per_group": 0.140625
+        },
+        {
+          "puzzle_id": "4-33-41-67=65",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "5-28-75=42",
+          "t": 1.0,
+          "p_old": 0.22265625,
+          "p_new": 0.18359375,
+          "assigned_multiplier": 1.123162523274693,
+          "difficulty_multiplier": 1.024366672979708,
+          "mean_candidate_successes_per_group": 1.625
+        },
+        {
+          "puzzle_id": "36-43-79-89=17",
+          "t": 1.0,
+          "p_old": 0.16796875,
+          "p_new": 0.1484375,
+          "assigned_multiplier": 1.0627625294051342,
+          "difficulty_multiplier": 1.0194309667890182,
+          "mean_candidate_successes_per_group": 1.109375
+        },
+        {
+          "puzzle_id": "26-43-57-87=99",
+          "t": 1.0,
+          "p_old": 0.08984375,
+          "p_new": 0.07421875,
+          "assigned_multiplier": 1.0533594508749944,
+          "difficulty_multiplier": 1.0110708165205342,
+          "mean_candidate_successes_per_group": 0.59375
+        },
+        {
+          "puzzle_id": "43-45-50=48",
+          "t": 1.0,
+          "p_old": 0.25,
+          "p_new": 0.26953125,
+          "assigned_multiplier": 0.9471732938574438,
+          "difficulty_multiplier": 1.0265208044317573,
+          "mean_candidate_successes_per_group": 1.953125
+        },
+        {
+          "puzzle_id": "3-27-54-89=62",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "20-20-92=93",
+          "t": 1.0,
+          "p_old": 0.01171875,
+          "p_new": 0.0078125,
+          "assigned_multiplier": 1.0136964129822656,
+          "difficulty_multiplier": 1.00150985118832,
+          "mean_candidate_successes_per_group": 0.109375
+        },
+        {
+          "puzzle_id": "6-50-53-56=28",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "24-38-83-90=86",
+          "t": 1.0,
+          "p_old": 0.00390625,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.013752139181434,
+          "difficulty_multiplier": 1.0005050457101914,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "43-56-74-77=16",
+          "t": 1.0,
+          "p_old": 0.08984375,
+          "p_new": 0.09765625,
+          "assigned_multiplier": 0.9745659561028908,
+          "difficulty_multiplier": 1.0110708165205342,
+          "mean_candidate_successes_per_group": 0.90625
+        },
+        {
+          "puzzle_id": "20-22-37=39",
+          "t": 1.0,
+          "p_old": 0.25,
+          "p_new": 0.23046875,
+          "assigned_multiplier": 1.0571895519178731,
+          "difficulty_multiplier": 1.0265208044317573,
+          "mean_candidate_successes_per_group": 2.234375
+        },
+        {
+          "puzzle_id": "6-13-68-92=43",
+          "t": 1.0,
+          "p_old": 0.09765625,
+          "p_new": 0.12109375,
+          "assigned_multiplier": 0.9265142165464866,
+          "difficulty_multiplier": 1.0119679627612177,
+          "mean_candidate_successes_per_group": 0.6875
+        },
+        {
+          "puzzle_id": "45-67-94-98=80",
+          "t": 1.0,
+          "p_old": 0.12109375,
+          "p_new": 0.1328125,
+          "assigned_multiplier": 0.963100233891258,
+          "difficulty_multiplier": 1.0145826223159342,
+          "mean_candidate_successes_per_group": 0.921875
+        },
+        {
+          "puzzle_id": "6-31-35-58=34",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "9-66-72=58",
+          "t": 1.0,
+          "p_old": 0.01171875,
+          "p_new": 0.01171875,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.00150985118832,
+          "mean_candidate_successes_per_group": 0.125
+        },
+        {
+          "puzzle_id": "2-8-20=36",
+          "t": 1.0,
+          "p_old": 0.04296875,
+          "p_new": 0.046875,
+          "assigned_multiplier": 0.9867582130003402,
+          "difficulty_multiplier": 1.0054499314749856,
+          "mean_candidate_successes_per_group": 0.3125
+        },
+        {
+          "puzzle_id": "26-54-76=48",
+          "t": 1.0,
+          "p_old": 0.2421875,
+          "p_new": 0.2265625,
+          "assigned_multiplier": 1.0458282916522788,
+          "difficulty_multiplier": 1.0259272078193196,
+          "mean_candidate_successes_per_group": 1.875
+        },
+        {
+          "puzzle_id": "64-64-90=91",
+          "t": 1.0,
+          "p_old": 0.0078125,
+          "p_new": 0.015625,
+          "assigned_multiplier": 0.9731873562114522,
+          "difficulty_multiplier": 1.0010083490548187,
+          "mean_candidate_successes_per_group": 0.09375
+        },
+        {
+          "puzzle_id": "8-52-57-69=56",
+          "t": 1.0,
+          "p_old": 0.06640625,
+          "p_new": 0.125,
+          "assigned_multiplier": 0.8245953243460624,
+          "difficulty_multiplier": 1.0083086573513858,
+          "mean_candidate_successes_per_group": 0.90625
+        },
+        {
+          "puzzle_id": "49-57-96=88",
+          "t": 1.0,
+          "p_old": 0.296875,
+          "p_new": 0.34375,
+          "assigned_multiplier": 0.8869110059940334,
+          "difficulty_multiplier": 1.0297131353939089,
+          "mean_candidate_successes_per_group": 2.78125
+        },
+        {
+          "puzzle_id": "6-8-69-73=56",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.00390625,
+          "assigned_multiplier": 0.9864344166094305,
+          "difficulty_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.015625
+        }
+      ]
+    },
+    "column2": {
+      "panel": "confirmation",
+      "column": "column2",
+      "puzzles": 32,
+      "batches": 64,
+      "intervals_note": "95% bootstrap percentile intervals, conditional on this panel and the untrained checkpoint",
+      "bootstrap_replicates": 1000,
+      "scalars": {
+        "count": 0.01961754122033138,
+        "snis": 0.0528825355720166,
+        "uncorrected": 0.0528825355720166,
+        "assigned": 0.029872482195389426,
+        "shuffled": 0.021581078706045632,
+        "difficulty": 0.02240195005530382,
+        "known_t": 0.03143705248800387
+      },
+      "r": 1.5583832335329342,
+      "scalars_frozen_from_discovery": true,
+      "checks": {
+        "snis_vs_uncorrected_max_relative_gap": 0.0,
+        "count_vs_uncorrected_over_t_max_relative_gap": 0.0,
+        "passed": true
+      },
+      "methods": {
+        "count": {
+          "batch_error_scaled": {
+            "estimate": 0.005571839192055384,
+            "ci95": [
+              0.0050811399451931236,
+              0.009853320049300764
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.4930546665238408,
+            "ci95": [
+              0.37704424898600386,
+              0.640846452690399
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004470962708191754,
+            "ci95": [
+              0.0018438451157266832,
+              0.0075154064223789145
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0011153372813354884,
+            "ci95": [
+              -0.019264564755853527,
+              0.020982654499761475
+            ]
+          }
+        },
+        "snis": {
+          "batch_error_scaled": {
+            "estimate": 0.0055505744621340185,
+            "ci95": [
+              0.005041923208244961,
+              0.009845777506245124
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.08436520528295427,
+            "ci95": [
+              0.06878197796692592,
+              0.10522678066230491
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.0044120065734521196,
+            "ci95": [
+              0.0017289777595739277,
+              0.0074028433947520645
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.00030791833588347307,
+            "ci95": [
+              -0.004494401491420826,
+              0.005592074128683487
+            ]
+          }
+        },
+        "uncorrected": {
+          "batch_error_scaled": {
+            "estimate": 0.0055505744621340185,
+            "ci95": [
+              0.005041923208244961,
+              0.009845777506245124
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.08436520528295427,
+            "ci95": [
+              0.06878197796692592,
+              0.10522678066230491
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.0044120065734521196,
+            "ci95": [
+              0.0017289777595739277,
+              0.0074028433947520645
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.00030791833588347307,
+            "ci95": [
+              -0.004494401491420826,
+              0.005592074128683487
+            ]
+          }
+        },
+        "assigned": {
+          "batch_error_scaled": {
+            "estimate": 0.005579531205406687,
+            "ci95": [
+              0.005106617983723419,
+              0.00984824133192047
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.26273294854459983,
+            "ci95": [
+              0.2036126025738122,
+              0.3451368147219864
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004434895761063805,
+            "ci95": [
+              0.0017915778710195327,
+              0.007425638432032044
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": -0.00016047785038642893,
+            "ci95": [
+              -0.011968751789279787,
+              0.009916165122839259
+            ]
+          }
+        },
+        "shuffled": {
+          "batch_error_scaled": {
+            "estimate": 0.005573356373639778,
+            "ci95": [
+              0.00508170433963543,
+              0.00985725617792503
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.40666672660089526,
+            "ci95": [
+              0.31212922506357565,
+              0.524379575105197
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.0044727703725038846,
+            "ci95": [
+              0.0018420682673106704,
+              0.007516237405824718
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0005458523689862415,
+            "ci95": [
+              -0.01611144328724778,
+              0.016839738544379337
+            ]
+          }
+        },
+        "difficulty": {
+          "batch_error_scaled": {
+            "estimate": 0.005580741039148265,
+            "ci95": [
+              0.005087919200330646,
+              0.009857741082618464
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.39640591083408355,
+            "ci95": [
+              0.3035474962046601,
+              0.5165909335515931
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004469954724839779,
+            "ci95": [
+              0.001847787306872309,
+              0.0074934782222509985
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": 0.0005746697641501133,
+            "ci95": [
+              -0.01608546545662636,
+              0.015899609748835388
+            ]
+          }
+        },
+        "known_t": {
+          "batch_error_scaled": {
+            "estimate": 0.005580725900458324,
+            "ci95": [
+              0.005084743219802808,
+              0.009856535427139271
+            ]
+          },
+          "batch_error_unscaled": {
+            "estimate": 0.25664281944648126,
+            "ci95": [
+              0.19718236149381782,
+              0.32792009246982995
+            ]
+          },
+          "mean_error_product_scaled": {
+            "estimate": 0.004415446806208044,
+            "ci95": [
+              0.001767375300770101,
+              0.0074023513722941735
+            ]
+          },
+          "mean_error_product_unscaled": {
+            "estimate": -0.0002311819156461615,
+            "ci95": [
+              -0.012040611931649084,
+              0.009525353898927214
+            ]
+          }
+        }
+      },
+      "primary_differences": {
+        "count_minus_assigned:batch_error_scaled": {
+          "estimate": -7.692013351302818e-06,
+          "ci95": [
+            -5.276295670255224e-05,
+            3.607707293937439e-05
+          ]
+        },
+        "count_minus_assigned:batch_error_unscaled": {
+          "estimate": 0.23032171797924095,
+          "ci95": [
+            0.16368778617128588,
+            0.3053657251659889
+          ]
+        },
+        "count_minus_assigned:mean_error_product_scaled": {
+          "estimate": 3.6066947127948515e-05,
+          "ci95": [
+            -7.444041100669379e-06,
+            8.95192324654849e-05
+          ]
+        },
+        "count_minus_assigned:mean_error_product_unscaled": {
+          "estimate": 0.0012758151317219172,
+          "ci95": [
+            -0.00790039248065971,
+            0.012802436667745297
+          ]
+        },
+        "shuffled_minus_assigned:batch_error_scaled": {
+          "estimate": -6.174831766909104e-06,
+          "ci95": [
+            -5.063387521333756e-05,
+            3.8856537043762605e-05
+          ]
+        },
+        "shuffled_minus_assigned:batch_error_unscaled": {
+          "estimate": 0.14393377805629542,
+          "ci95": [
+            0.09931608234096063,
+            0.19599162989278723
+          ]
+        },
+        "shuffled_minus_assigned:mean_error_product_scaled": {
+          "estimate": 3.7874611440079364e-05,
+          "ci95": [
+            -7.140860603404296e-06,
+            8.7446790808731e-05
+          ]
+        },
+        "shuffled_minus_assigned:mean_error_product_unscaled": {
+          "estimate": 0.0007063302193726704,
+          "ci95": [
+            -0.005202525377957124,
+            0.008332979839363316
+          ]
+        }
+      },
+      "leave_one_puzzle_out": [
+        {
+          "dropped_puzzle": "4-47-88=25",
+          "count_minus_assigned:batch_error_scaled": -1.0249348397012997e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.488173432568062e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -8.825887267365114e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.6724829698245136e-05
+        },
+        {
+          "dropped_puzzle": "16-17-46=46",
+          "count_minus_assigned:batch_error_scaled": -8.506065267783504e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.796071852728462e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.920325474282611e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.983963946266496e-05
+        },
+        {
+          "dropped_puzzle": "3-32-42-70=72",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "1-45-59-68=82",
+          "count_minus_assigned:batch_error_scaled": -6.61632096297677e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.906358860375665e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -4.760623493933053e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.10078471180823e-05
+        },
+        {
+          "dropped_puzzle": "19-31-42=92",
+          "count_minus_assigned:batch_error_scaled": -1.3131386731334883e-05,
+          "count_minus_assigned:mean_error_product_scaled": 4.430798618869358e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.2113115872965964e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.574558354515689e-05
+        },
+        {
+          "dropped_puzzle": "14-25-77=66",
+          "count_minus_assigned:batch_error_scaled": -1.9088000140813147e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.9529595996570625e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.5965453573957636e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.100230128477669e-05
+        },
+        {
+          "dropped_puzzle": "14-20-68-77=100",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "17-19-32-74=78",
+          "count_minus_assigned:batch_error_scaled": -7.956994199677381e-07,
+          "count_minus_assigned:mean_error_product_scaled": 2.465823081341384e-05,
+          "shuffled_minus_assigned:batch_error_scaled": 6.035328920569322e-07,
+          "shuffled_minus_assigned:mean_error_product_scaled": 2.6461075733114417e-05
+        },
+        {
+          "dropped_puzzle": "24-30-32=12",
+          "count_minus_assigned:batch_error_scaled": -8.394054919266293e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8195671075765686e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.804519672031113e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.01168486836587e-05
+        },
+        {
+          "dropped_puzzle": "6-33-35-40=43",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "4-91-93-95=93",
+          "count_minus_assigned:batch_error_scaled": -1.2235349387103647e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.465182315511538e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.1150852102471617e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.600276393094827e-05
+        },
+        {
+          "dropped_puzzle": "4-33-41-67=65",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "5-28-75=42",
+          "count_minus_assigned:batch_error_scaled": -6.748260107138082e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.68644972711463e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.093173985036865e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.8801793050194724e-05
+        },
+        {
+          "dropped_puzzle": "36-43-79-89=17",
+          "count_minus_assigned:batch_error_scaled": -1.3538144485059772e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.875707854127455e-05,
+          "shuffled_minus_assigned:batch_error_scaled": 4.282259566737445e-07,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0573292007670125e-05
+        },
+        {
+          "dropped_puzzle": "26-43-57-87=99",
+          "count_minus_assigned:batch_error_scaled": -2.727841488774606e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.917458759922308e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -2.987445962832069e-08,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.1705632627637296e-05
+        },
+        {
+          "dropped_puzzle": "43-45-50=48",
+          "count_minus_assigned:batch_error_scaled": -9.539203071179912e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.595895348069457e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -8.015126656173502e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.804160324086172e-05
+        },
+        {
+          "dropped_puzzle": "3-27-54-89=62",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "20-20-92=93",
+          "count_minus_assigned:batch_error_scaled": -6.8401579144550945e-06,
+          "count_minus_assigned:mean_error_product_scaled": 4.056002105449607e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -5.28057730335256e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.241820183711626e-05
+        },
+        {
+          "dropped_puzzle": "6-50-53-56=28",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "24-38-83-90=86",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "43-56-74-77=16",
+          "count_minus_assigned:batch_error_scaled": -1.3182648331385577e-05,
+          "count_minus_assigned:mean_error_product_scaled": 2.8746541144900224e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.2372370629380562e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": 2.9247386257423222e-05
+        },
+        {
+          "dropped_puzzle": "20-22-37=39",
+          "count_minus_assigned:batch_error_scaled": -9.951403481676252e-06,
+          "count_minus_assigned:mean_error_product_scaled": 2.898027708101141e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -8.221826892258755e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.119187472146526e-05
+        },
+        {
+          "dropped_puzzle": "6-13-68-92=43",
+          "count_minus_assigned:batch_error_scaled": -1.4511201895708523e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.152275866346796e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.3150643586044668e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.3344292671102886e-05
+        },
+        {
+          "dropped_puzzle": "45-67-94-98=80",
+          "count_minus_assigned:batch_error_scaled": -1.0909437696213393e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.436011801983066e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -9.67087380137309e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.611006140208806e-05
+        },
+        {
+          "dropped_puzzle": "6-31-35-58=34",
+          "count_minus_assigned:batch_error_scaled": -8.19627645341596e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.8431377584825614e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.579633433211746e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.0357546425224926e-05
+        },
+        {
+          "dropped_puzzle": "9-66-72=58",
+          "count_minus_assigned:batch_error_scaled": -1.1330738453540871e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.503901447434073e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -9.7283689007013e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.70002238172136e-05
+        },
+        {
+          "dropped_puzzle": "2-8-20=36",
+          "count_minus_assigned:batch_error_scaled": -9.815032309176859e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.6302372390324515e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -8.860152120225562e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.7450971413485745e-05
+        },
+        {
+          "dropped_puzzle": "26-54-76=48",
+          "count_minus_assigned:batch_error_scaled": -1.1806925689110057e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.288102121982474e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.0074632157549938e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.5153065973752944e-05
+        },
+        {
+          "dropped_puzzle": "64-64-90=91",
+          "count_minus_assigned:batch_error_scaled": -6.310582795817504e-07,
+          "count_minus_assigned:mean_error_product_scaled": 3.944817337040059e-05,
+          "shuffled_minus_assigned:batch_error_scaled": 7.034805741259684e-07,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.1347889700722555e-05
+        },
+        {
+          "dropped_puzzle": "8-52-57-69=56",
+          "count_minus_assigned:batch_error_scaled": -8.670878955010022e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.0316370554951157e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.810268569902751e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.196648101707819e-05
+        },
+        {
+          "dropped_puzzle": "49-57-96=88",
+          "count_minus_assigned:batch_error_scaled": -1.486276789292116e-05,
+          "count_minus_assigned:mean_error_product_scaled": 3.0310133169115898e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -1.3135049773284509e-05,
+          "shuffled_minus_assigned:mean_error_product_scaled": 3.25883736781718e-05
+        },
+        {
+          "dropped_puzzle": "6-8-69-73=56",
+          "count_minus_assigned:batch_error_scaled": -7.612352292482236e-06,
+          "count_minus_assigned:mean_error_product_scaled": 3.851029810400183e-05,
+          "shuffled_minus_assigned:batch_error_scaled": -6.002413945672622e-06,
+          "shuffled_minus_assigned:mean_error_product_scaled": 4.043641423888845e-05
+        }
+      ],
+      "puzzles_table": [
+        {
+          "puzzle_id": "4-47-88=25",
+          "t": 1.0,
+          "p_old": 0.0078125,
+          "p_new": 0.0078125,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 0.9849247267871281,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.109375
+        },
+        {
+          "puzzle_id": "16-17-46=46",
+          "t": 0.25,
+          "p_old": 0.0,
+          "p_new": 0.00390625,
+          "assigned_multiplier": 0.9864344166094305,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 0.9948892911558775,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "3-32-42-70=72",
+          "t": 0.5,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "1-45-59-68=82",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.00390625,
+          "assigned_multiplier": 0.9864344166094305,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.046875
+        },
+        {
+          "puzzle_id": "19-31-42=92",
+          "t": 0.25,
+          "p_old": 0.06640625,
+          "p_new": 0.30078125,
+          "assigned_multiplier": 0.4922512451297045,
+          "difficulty_multiplier": 0.884189161261509,
+          "known_t_multiplier": 0.5235153213628484,
+          "mean_candidate_successes_per_group": 0.546875
+        },
+        {
+          "puzzle_id": "14-25-77=66",
+          "t": 0.25,
+          "p_old": 0.07421875,
+          "p_new": 0.28515625,
+          "assigned_multiplier": 0.5267679878792318,
+          "difficulty_multiplier": 0.8723939282614896,
+          "known_t_multiplier": 0.5105605192722518,
+          "mean_candidate_successes_per_group": 0.5
+        },
+        {
+          "puzzle_id": "14-20-68-77=100",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "17-19-32-74=78",
+          "t": 0.25,
+          "p_old": 0.02734375,
+          "p_new": 0.078125,
+          "assigned_multiplier": 0.8416570853645846,
+          "difficulty_multiplier": 0.9489290159506384,
+          "known_t_multiplier": 0.7847017063200182,
+          "mean_candidate_successes_per_group": 0.25
+        },
+        {
+          "puzzle_id": "24-30-32=12",
+          "t": 0.25,
+          "p_old": 0.00390625,
+          "p_new": 0.0078125,
+          "assigned_multiplier": 0.9864612723962705,
+          "difficulty_multiplier": 0.9924140890721359,
+          "known_t_multiplier": 0.9797507663531703,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "6-33-35-40=43",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "4-91-93-95=93",
+          "t": 1.0,
+          "p_old": 0.02734375,
+          "p_new": 0.03515625,
+          "assigned_multiplier": 0.9734752294786916,
+          "difficulty_multiplier": 0.9489290159506384,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.140625
+        },
+        {
+          "puzzle_id": "4-33-41-67=65",
+          "t": 0.5,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "5-28-75=42",
+          "t": 0.5,
+          "p_old": 0.11328125,
+          "p_new": 0.18359375,
+          "assigned_multiplier": 0.8016281283438305,
+          "difficulty_multiplier": 0.8190643546278551,
+          "known_t_multiplier": 0.7275721477311612,
+          "mean_candidate_successes_per_group": 0.859375
+        },
+        {
+          "puzzle_id": "36-43-79-89=17",
+          "t": 0.25,
+          "p_old": 0.0546875,
+          "p_new": 0.1484375,
+          "assigned_multiplier": 0.7356601159875509,
+          "difficulty_multiplier": 0.9025993419612452,
+          "known_t_multiplier": 0.6776326902304742,
+          "mean_candidate_successes_per_group": 0.1875
+        },
+        {
+          "puzzle_id": "26-43-57-87=99",
+          "t": 0.5,
+          "p_old": 0.03515625,
+          "p_new": 0.07421875,
+          "assigned_multiplier": 0.8759489040736397,
+          "difficulty_multiplier": 0.9352085499890153,
+          "known_t_multiplier": 0.8707199405935748,
+          "mean_candidate_successes_per_group": 0.28125
+        },
+        {
+          "puzzle_id": "43-45-50=48",
+          "t": 1.0,
+          "p_old": 0.25,
+          "p_new": 0.26953125,
+          "assigned_multiplier": 0.9471732938574438,
+          "difficulty_multiplier": 0.6993362298792831,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 1.953125
+        },
+        {
+          "puzzle_id": "3-27-54-89=62",
+          "t": 0.25,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "20-20-92=93",
+          "t": 1.0,
+          "p_old": 0.01171875,
+          "p_new": 0.0078125,
+          "assigned_multiplier": 1.0136964129822656,
+          "difficulty_multiplier": 0.9775320161363542,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.109375
+        },
+        {
+          "puzzle_id": "6-50-53-56=28",
+          "t": 0.25,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "24-38-83-90=86",
+          "t": 0.25,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 0.9948892911558775,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "43-56-74-77=16",
+          "t": 0.5,
+          "p_old": 0.0625,
+          "p_new": 0.09765625,
+          "assigned_multiplier": 0.8894772061771122,
+          "difficulty_multiplier": 0.8902300130673819,
+          "known_t_multiplier": 0.8544941944934581,
+          "mean_candidate_successes_per_group": 0.515625
+        },
+        {
+          "puzzle_id": "20-22-37=39",
+          "t": 1.0,
+          "p_old": 0.25,
+          "p_new": 0.23046875,
+          "assigned_multiplier": 1.0571895519178731,
+          "difficulty_multiplier": 0.6993362298792831,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 2.234375
+        },
+        {
+          "puzzle_id": "6-13-68-92=43",
+          "t": 1.0,
+          "p_old": 0.09765625,
+          "p_new": 0.12109375,
+          "assigned_multiplier": 0.9265142165464866,
+          "difficulty_multiplier": 0.8392787402855308,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.6875
+        },
+        {
+          "puzzle_id": "45-67-94-98=80",
+          "t": 0.25,
+          "p_old": 0.01953125,
+          "p_new": 0.1328125,
+          "assigned_multiplier": 0.6852263573725883,
+          "difficulty_multiplier": 0.9630368573955861,
+          "known_t_multiplier": 0.7282474670035918,
+          "mean_candidate_successes_per_group": 0.234375
+        },
+        {
+          "puzzle_id": "6-31-35-58=34",
+          "t": 1.0,
+          "p_old": 0.0,
+          "p_new": 0.0,
+          "assigned_multiplier": 1.0,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 0.0
+        },
+        {
+          "puzzle_id": "9-66-72=58",
+          "t": 0.5,
+          "p_old": 0.00390625,
+          "p_new": 0.01171875,
+          "assigned_multiplier": 0.9731328430906939,
+          "difficulty_multiplier": 0.9924140890721359,
+          "known_t_multiplier": 0.979791353016388,
+          "mean_candidate_successes_per_group": 0.0625
+        },
+        {
+          "puzzle_id": "2-8-20=36",
+          "t": 0.5,
+          "p_old": 0.02734375,
+          "p_new": 0.046875,
+          "assigned_multiplier": 0.9352228554589359,
+          "difficulty_multiplier": 0.9489290159506384,
+          "known_t_multiplier": 0.9257295566178826,
+          "mean_candidate_successes_per_group": 0.1875
+        },
+        {
+          "puzzle_id": "26-54-76=48",
+          "t": 0.5,
+          "p_old": 0.125,
+          "p_new": 0.2265625,
+          "assigned_multiplier": 0.7329049090907842,
+          "difficulty_multiplier": 0.804860495994398,
+          "known_t_multiplier": 0.698763565586681,
+          "mean_candidate_successes_per_group": 0.9375
+        },
+        {
+          "puzzle_id": "64-64-90=91",
+          "t": 0.25,
+          "p_old": 0.0,
+          "p_new": 0.015625,
+          "assigned_multiplier": 0.9469885197613337,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 0.9698180969799576,
+          "mean_candidate_successes_per_group": 0.015625
+        },
+        {
+          "puzzle_id": "8-52-57-69=56",
+          "t": 0.5,
+          "p_old": 0.0390625,
+          "p_new": 0.125,
+          "assigned_multiplier": 0.7514865650284804,
+          "difficulty_multiplier": 0.9284935049288385,
+          "known_t_multiplier": 0.8518421295027185,
+          "mean_candidate_successes_per_group": 0.578125
+        },
+        {
+          "puzzle_id": "49-57-96=88",
+          "t": 1.0,
+          "p_old": 0.296875,
+          "p_new": 0.34375,
+          "assigned_multiplier": 0.8869110059940334,
+          "difficulty_multiplier": 0.6777161556186273,
+          "known_t_multiplier": 1.0,
+          "mean_candidate_successes_per_group": 2.78125
+        },
+        {
+          "puzzle_id": "6-8-69-73=56",
+          "t": 0.5,
+          "p_old": 0.0,
+          "p_new": 0.00390625,
+          "assigned_multiplier": 0.9864344166094305,
+          "difficulty_multiplier": 1.0,
+          "known_t_multiplier": 0.9965903701883632,
+          "mean_candidate_successes_per_group": 0.015625
+        }
+      ]
+    }
+  }
+}
