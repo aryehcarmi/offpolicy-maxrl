@@ -140,6 +140,71 @@ Positive paired differences favor the estimated multiplier. [results/mechanism/d
 | Shuffled − assigned | Even/odd mean-update error product | -0.003186345 [-0.01589734, 0.006530696] | 5.337799e-05 [-3.184453e-05, 0.0001335239] |
 
 
+## Mechanism study · Confirmation
+
+### No drift
+
+32 puzzles, 64 candidate batches and 1,000 bootstrap replicates. Each cell gives the estimate and its 95% percentile interval. The fitted scale applies to the method's batch update. The discovery target-to-sampler solve-rate ratio used by the difficulty control is **0.9629972**. [results/mechanism/confirmation/summary.json](../../results/mechanism/confirmation/summary.json)
+
+| Method | Raw batch error [95% CI] | Scaled batch error [95% CI] | Fitted scale |
+|---|---:|---:|---:|
+| Count | 0.09877031 [0.08366543, 0.1228667] | 0.005573902 [0.005111213, 0.01016553] | 0.05746012 |
+| SNIS | 0.09877031 [0.08366543, 0.1228667] | 0.005573902 [0.005111213, 0.01016553] | 0.05746012 |
+| Uncorrected | 0.09877031 [0.08366543, 0.1228667] | 0.005573902 [0.005111213, 0.01016553] | 0.05746012 |
+| Count × estimated multiplier | 0.09851424 [0.08285325, 0.1271482] | 0.005577385 [0.005116723, 0.01016259] | 0.05643109 |
+| Shuffled multipliers | 0.09833123 [0.0827167, 0.1243434] | 0.005571708 [0.005107628, 0.01016972] | 0.05641569 |
+| Difficulty only | 0.1021755 [0.08653821, 0.1268377] | 0.005572832 [0.005109923, 0.01016463] | 0.05643347 |
+
+Positive paired differences favor the estimated multiplier. [results/mechanism/confirmation/summary.json](../../results/mechanism/confirmation/summary.json)
+
+| Paired difference | Outcome | Raw difference [95% CI] | Scaled difference [95% CI] |
+|---|---|---:|---:|
+| Count − assigned | Batch error | 0.0002560697 [-0.01147429, 0.00768512] | -3.482923e-06 [-4.444187e-05, 2.386676e-05] |
+| Count − assigned | Even/odd mean-update error product | -0.0001479292 [-0.001157774, 0.0006919846] | -1.61805e-05 [-5.817028e-05, 2.449716e-05] |
+| Shuffled − assigned | Batch error | -0.0001830064 [-0.007264977, 0.004643961] | -5.676223e-06 [-4.38106e-05, 2.314546e-05] |
+| Shuffled − assigned | Even/odd mean-update error product | -9.19651e-05 [-0.001081408, 0.000850761] | -5.95394e-06 [-4.514466e-05, 3.166707e-05] |
+
+### Induced drift
+
+32 puzzles, 64 candidate batches and 1,000 bootstrap replicates. Each cell gives the estimate and its 95% percentile interval. The fitted scale applies to the method's batch update. The discovery target-to-sampler solve-rate ratio used by the difficulty control is **1.558383**. [results/mechanism/confirmation/summary.json](../../results/mechanism/confirmation/summary.json)
+
+| Method | Raw batch error [95% CI] | Scaled batch error [95% CI] | Fitted scale |
+|---|---:|---:|---:|
+| Count | 0.4930547 [0.3770442, 0.6408465] | 0.005571839 [0.00508114, 0.00985332] | 0.01961754 |
+| SNIS | 0.08436521 [0.06878198, 0.1052268] | 0.005550574 [0.005041923, 0.009845778] | 0.05288254 |
+| Uncorrected | 0.08436521 [0.06878198, 0.1052268] | 0.005550574 [0.005041923, 0.009845778] | 0.05288254 |
+| Count × estimated multiplier | 0.2627329 [0.2036126, 0.3451368] | 0.005579531 [0.005106618, 0.009848241] | 0.02987248 |
+| Shuffled multipliers | 0.4066667 [0.3121292, 0.5243796] | 0.005573356 [0.005081704, 0.009857256] | 0.02158108 |
+| Difficulty only | 0.3964059 [0.3035475, 0.5165909] | 0.005580741 [0.005087919, 0.009857741] | 0.02240195 |
+| Known t (benchmark) | 0.2566428 [0.1971824, 0.3279201] | 0.005580726 [0.005084743, 0.009856535] | 0.03143705 |
+
+Positive paired differences favor the estimated multiplier. [results/mechanism/confirmation/summary.json](../../results/mechanism/confirmation/summary.json)
+
+| Paired difference | Outcome | Raw difference [95% CI] | Scaled difference [95% CI] |
+|---|---|---:|---:|
+| Count − assigned | Batch error | 0.2303217 [0.1636878, 0.3053657] | -7.692013e-06 [-5.276296e-05, 3.607707e-05] |
+| Count − assigned | Even/odd mean-update error product | 0.001275815 [-0.007900392, 0.01280244] | 3.606695e-05 [-7.444041e-06, 8.951923e-05] |
+| Shuffled − assigned | Batch error | 0.1439338 [0.09931608, 0.1959916] | -6.174832e-06 [-5.063388e-05, 3.885654e-05] |
+| Shuffled − assigned | Even/odd mean-update error product | 0.0007063302 [-0.005202525, 0.00833298] | 3.787461e-05 [-7.140861e-06, 8.744679e-05] |
+
+
+### Approved confirmation predictions
+
+**7 of 7 predictions held.** The protocol defines an unresolved difference as a 95% paired interval containing zero. A row with both contrasts lists Count minus assigned first, then shuffled minus assigned. [results/mechanism/predictions.md](../../results/mechanism/predictions.md) · [results/mechanism/confirmation/summary.json](../../results/mechanism/confirmation/summary.json)
+
+| Approved prediction | Verdict | Confirmation estimate [95% CI] or raw-error ranking |
+|---|---|---|
+| P1 · Induced drift, raw batch error. Count minus assigned is positive and resolved. | Held | +0.2303217 [+0.1636878, +0.3053657] |
+| P2 · Induced drift, raw batch error. Shuffled minus assigned is positive and resolved. | Held | +0.1439338 [+0.09931608, +0.1959916] |
+| P3 · Induced drift, scaled batch error. Both contrasts are unresolved. | Held | -7.692013e-06 [-5.276296e-05, +3.607707e-05]; -6.174832e-06 [-5.063388e-05, +3.885654e-05] |
+| P4 · Induced drift, raw batch error. SNIS and Uncorrected tie for lowest, Count is highest. | Held | SNIS = Uncorrected (0.08436521) < Known t (benchmark) (0.2566428) < Assigned (0.2627329) < Difficulty (0.3964059) < Shuffled (0.4066667) < Count (0.4930547) |
+| P5 · Induced drift, mean-update error. Both contrasts are unresolved before and after scaling. | Held | Raw +0.001275815 [-0.007900392, +0.01280244]; +0.0007063302 [-0.005202525, +0.00833298]<br>Scaled +3.606695e-05 [-7.444041e-06, +8.951923e-05]; +3.787461e-05 [-7.140861e-06, +8.744679e-05] |
+| P6 · No drift, scaled batch error. Both contrasts are unresolved. | Held | -3.482923e-06 [-4.444187e-05, +2.386676e-05]; -5.676223e-06 [-4.38106e-05, +2.314546e-05] |
+| P7 · No drift, raw batch error. Count minus assigned is negative or unresolved. | Held | +0.0002560697 [-0.01147429, +0.00768512] |
+
+Both algebraic checks passed. Among 49,152 rescored confirmation draws, zero had an absolute log weight above 0.01 (maximum 0.0004935489). The analysis recorded file digests for 16 shards after verifying their hashes. Its predictions digest and commit match the approved file, and both columns use exactly the discovery scalars and difficulty ratios. [results/mechanism/confirmation/summary.json](../../results/mechanism/confirmation/summary.json) · [results/mechanism/discovery/frozen.json](../../results/mechanism/discovery/frozen.json) · [results/mechanism/predictions.md](../../results/mechanism/predictions.md) · [src/maxrl/mechanism.py](../../src/maxrl/mechanism.py)
+
+
 ## Genuine-lag screen · discovery
 
 Change in pass@1 is target minus sampler, in percentage points. For each condition the median ESS/K uses puzzles with at least one successful sampler draw (K > 0). Group coverage is the fraction of all nonempty target groups contributed by usable puzzles.

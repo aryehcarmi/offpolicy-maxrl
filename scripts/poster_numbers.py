@@ -3,6 +3,7 @@
 import argparse
 import collections
 import csv
+import hashlib
 import io
 import json
 import math
@@ -243,6 +244,107 @@ def mechanism_numbers(ref, panel):
     return lines
 
 
+def confirmation_predictions(ref):
+    path = "results/mechanism/confirmation/summary.json"
+    predictions_path = "results/mechanism/predictions.md"
+    frozen_path = "results/mechanism/discovery/frozen.json"
+    data = read_json(ref, path)
+    receipt = data["predictions"]
+    approved_text = read_text(ref, predictions_path)
+    approved_sha = hashlib.sha256(approved_text.encode()).hexdigest()
+    frozen_text = read_text(ref, frozen_path)
+    frozen_sha = hashlib.sha256(frozen_text.encode()).hexdigest()
+    # These rules implement this exact precommitted list of seven predictions.
+    if (approved_sha != "3539a657d81fae31696219a3af43abde6e9d8d254ea97b9211c54f92a1012469"
+            or receipt["sha256"] != approved_sha or read_text(receipt["commit"], predictions_path) != approved_text
+            or frozen_sha != data["frozen_sha256"] or frozen_sha not in approved_text):
+        raise ValueError("Confirmation does not match the approved predictions and discovery freeze")
+    frozen = json.loads(frozen_text)
+    columns = data["columns"]
+    if data["panel"] != "confirmation" or set(columns) != {"column1", "column2"}:
+        raise ValueError("Wrong confirmation panel or columns")
+    for key, column in columns.items():
+        if (not column["checks"]["passed"] or not column["scalars_frozen_from_discovery"]
+                or column["scalars"] != frozen[key]["scalars"] or column["r"] != frozen[key]["r"]):
+            raise ValueError(f"Confirmation checks or frozen settings differ for {key}")
+    counts = {"old_rate": 8192, "target_rate": 8192, "candidate": 16384, "reference": 16384}
+    scoring = data["rescoring_check"]
+    n = sum(counts.values())
+    if any(scoring[k]["responses"] != count or scoring[k]["beyond_0.01"] != 0
+           or not 0 <= scoring[k]["max_abs"] <= 0.01 for k, count in counts.items()):
+        raise ValueError("Confirmation self-rescoring check failed")
+    max_abs = max(scoring[k]["max_abs"] for k in counts)
+    shards = data["shards"]
+    if set(shards) != {f"confirmation-{pool}-{chunk}" for pool in counts for chunk in range(4)}:
+        raise ValueError("Incomplete confirmation shard inventory")
+    for files in shards.values():
+        if set(files) != {"responses.jsonl", "scores.npz"} or not all(
+                re.fullmatch(r"[a-f0-9]{64}", h) for h in files.values()):
+            raise ValueError("Incomplete confirmation file digests")
+
+    no_drift, induced = (columns[key]["primary_differences"] for key in ("column1", "column2"))
+
+    def contrasts(results, metric, scale):
+        return [results[f"{method}_minus_assigned:{metric}_{scale}"] for method in ("count", "shuffled")]
+
+    def evidence(cells):
+        return "; ".join(f"{c['estimate']:+.7g} [{c['ci95'][0]:+.7g}, {c['ci95'][1]:+.7g}]" for c in cells)
+
+    def unresolved(c):
+        lo, hi = c["ci95"]
+        return lo <= 0 <= hi
+
+    def positive(c):
+        return c["estimate"] > 0 and c["ci95"][0] > 0
+
+    raw = contrasts(induced, "batch_error", "unscaled")
+    scaled = contrasts(induced, "batch_error", "scaled")
+    mean_raw = contrasts(induced, "mean_error_product", "unscaled")
+    mean_scaled = contrasts(induced, "mean_error_product", "scaled")
+    no_scaled = contrasts(no_drift, "batch_error", "scaled")
+    no_raw_count = no_drift["count_minus_assigned:batch_error_unscaled"]
+    rankings = collections.defaultdict(list)
+    names = {"count": "Count", "snis": "SNIS", "uncorrected": "Uncorrected", "assigned": "Assigned",
+             "known_t": "Known t (benchmark)", "difficulty": "Difficulty", "shuffled": "Shuffled"}
+    for method, cell in columns["column2"]["methods"].items():
+        rankings[cell["batch_error_unscaled"]["estimate"]].append(names[method])
+    rank_text = " < ".join(f"{' = '.join(rankings[v])} ({v:.7g})" for v in sorted(rankings))
+    rank_held = set(rankings[min(rankings)]) == {"SNIS", "Uncorrected"} and rankings[max(rankings)] == ["Count"]
+    rows = [
+        ("P1 · Induced drift, raw batch error. Count minus assigned is positive and resolved.",
+         positive(raw[0]), evidence(raw[:1])),
+        ("P2 · Induced drift, raw batch error. Shuffled minus assigned is positive and resolved.",
+         positive(raw[1]), evidence(raw[1:])),
+        ("P3 · Induced drift, scaled batch error. Both contrasts are unresolved.",
+         all(map(unresolved, scaled)), evidence(scaled)),
+        ("P4 · Induced drift, raw batch error. SNIS and Uncorrected tie for lowest, Count is highest.",
+         rank_held, rank_text),
+        ("P5 · Induced drift, mean-update error. Both contrasts are unresolved before and after scaling.",
+         all(map(unresolved, mean_raw + mean_scaled)),
+         f"Raw {evidence(mean_raw)}<br>Scaled {evidence(mean_scaled)}"),
+        ("P6 · No drift, scaled batch error. Both contrasts are unresolved.",
+         all(map(unresolved, no_scaled)), evidence(no_scaled)),
+        ("P7 · No drift, raw batch error. Count minus assigned is negative or unresolved.",
+         no_raw_count["estimate"] < 0 or unresolved(no_raw_count), evidence([no_raw_count])),
+    ]
+    lines = ["### Approved confirmation predictions", "",
+             f"**{sum(held for _, held, _ in rows)} of {len(rows)} predictions held.** "
+             "The protocol defines an unresolved difference as a 95% paired interval containing zero. "
+             "A row with both contrasts lists Count minus assigned first, then shuffled minus assigned. "
+             f"{source(predictions_path)} · {source(path)}", "",
+             "| Approved prediction | Verdict | Confirmation estimate [95% CI] or raw-error ranking |",
+             "|---|---|---|"]
+    for label, held, values in rows:
+        lines.append(f"| {label} | {'Held' if held else 'Failed'} | {values} |")
+    lines.extend(["", f"Both algebraic checks passed. Among {n:,} rescored confirmation draws, zero had "
+                  f"an absolute log weight above 0.01 (maximum {max_abs:.7g}). The analysis recorded "
+                  f"file digests for {len(shards)} shards after verifying their hashes. Its predictions "
+                  f"digest and commit match the approved file, and both columns use exactly the discovery "
+                  f"scalars and difficulty ratios. {source(path)} · {source(frozen_path)} · "
+                  f"{source(predictions_path)} · {source('src/maxrl/mechanism.py')}", ""])
+    return lines
+
+
 def lag_numbers(ref):
     lines = ["## Genuine-lag screen · discovery", "",
              "Change in pass@1 is target minus sampler, in percentage points. For each condition "
@@ -397,8 +499,12 @@ def main():
     ref = subprocess.check_output(
         ["git", "rev-parse", "--verify", f"{args.ref}^{{commit}}"], cwd=ROOT, text=True
     ).strip()
-    sections = [matrix_numbers(ref), mechanism_numbers(ref, "discovery"),
-                lag_numbers(ref), other_numbers(ref)]
+    sections = [matrix_numbers(ref), mechanism_numbers(ref, "discovery")]
+    confirmation_blob = f"{ref}:results/mechanism/confirmation/summary.json"
+    if subprocess.run(["git", "cat-file", "-e", confirmation_blob], cwd=ROOT,
+                      stderr=subprocess.DEVNULL).returncode == 0:
+        sections.extend([mechanism_numbers(ref, "confirmation"), confirmation_predictions(ref)])
+    sections.extend([lag_numbers(ref), other_numbers(ref)])
     lines = ["# Poster numbers", "",
              "Rates are percentages unless the table specifies another unit. Differences between rates are percentage points (pp)."]
     for section in sections:
