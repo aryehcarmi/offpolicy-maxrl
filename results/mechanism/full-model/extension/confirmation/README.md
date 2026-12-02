@@ -90,4 +90,6 @@ The two comparisons with Uncorrected were added after the first version of this 
 
 [Poster figure (PDF)](../../../../poster/full-model-extension.pdf) · [300 dpi PNG](../../../../poster/full-model-extension.png)
 
+[Batch scatter and error of the average update](../split/README.md)
+
 [Report and figure generator](../../../../../scripts/report_full_model.py)

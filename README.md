@@ -12,6 +12,7 @@ In the controlled Qwen3-0.6B runs on Countdown, Count divides the importance-wei
 | Mechanism study, columns 1 and 2 | The study compared no drift and induced drift. On induced-drift confirmation, Count’s batch error minus the error with each puzzle’s own correction was +0.2303217 before scaling and −7.692013e-06 after applying one discovery-fitted scale per method. The scaled interval included zero. [Mechanism results](results/mechanism/) |
 | Genuine-lag screen | At the longest lag, usable puzzles accounted for 0.00% of nonempty target groups on the Fresh trajectory and 25.89% on the Count trajectory. No condition passed both the drift and overlap gates. [Screen results](results/genuine-lag/) |
 | Full-model check | On the registered confirmation batches, Count had 5.078142 times Uncorrected’s raw batch error over all parameters. Count with each puzzle’s own correction had 2.645456 times Uncorrected’s error. [Full-model results](results/mechanism/full-model/) |
+| Full-model extension (64 batches) | On confirmation across all parameters, raw batch error relative to Uncorrected was 5.610597 [5.014179, 6.13603] for Count and 2.986059 [2.686863, 3.240511] for Count with each puzzle’s own correction (95% intervals). In the exploratory comparison with one scale per method fitted on discovery, Count’s scaled batch error minus the error with each puzzle’s own correction was +68.31122 [−4.616721, +139.8047]. The interval includes zero. Uncorrected had the lowest scaled error (8068.955); SNIS equals Uncorrected for every group under induced drift. In the descriptive split added after the results were read, scatter between batches accounted for 97.35% of Count’s raw batch error. [Confirmation results](results/mechanism/full-model/extension/confirmation/README.md) · [Error split](results/mechanism/full-model/extension/split/README.md) |
 
 ## Known limits
 
@@ -200,7 +201,7 @@ Groups with no successes contribute zero and remain in the batch average. Ratios
 | [Midway gradient diagnostics](docs/diagnostics.md) | Historical collection and scoring procedure for the pilot checkpoint |
 | [Mechanism study](docs/mechanism-study.md) | No drift, induced drift, controls, fitted scales and the discovery and confirmation panels |
 | [Genuine-lag screen](docs/genuine-lag.md) | Drift and overlap gates for saved training checkpoints |
-| [Registered full-model check](results/mechanism/full-model/confirmation/README.md) and [all-batch extension](results/mechanism/full-model/extension/confirmation/README.md) | Gradient replay across parameter sets and exploratory scale refit |
+| [Registered full-model check](results/mechanism/full-model/confirmation/README.md), [all-batch extension](results/mechanism/full-model/extension/confirmation/README.md) and [error split](results/mechanism/full-model/extension/split/README.md) | Gradient replay, exploratory scale refit and the split between batch scatter and error of the average update |
 | [Training experiments](docs/matrix.md) | Tuning, matched seeds, final evaluation and budget |
 | [Replicating Li et al.](docs/replication.md) | Initial 512-completion check on Modal or a Linux GPU host, plus the separate six-run training comparison |
 | [Li et al. training protocol](docs/li-training.md) | Capped importance sampling with and without score centering |
@@ -226,6 +227,6 @@ Groups with no successes contribute zero and remain in the batch average. Ratios
 | `scripts/li_replication.py`, `li_evaluation_process.py`, `li_fa3_build.py`, `modal_li_initial.py`, `modal_li_training.py` | Li et al. initial evaluation, training and Modal setup |
 | `scripts/modal_countdown.py`, `modal_matrix_store.py`, `modal_genuine_lag.py`, `modal_count_trajectory.py` | Matrix jobs, saved runs and genuine-lag collection |
 | `scripts/modal_full_model.py`, `modal_full_model_batches.py`, `modal_full_model_extension.py`, `cancel_queued_full_model.py` | Full-model check and extension workers |
-| `scripts/plot_poster_mechanism.py`, `poster_numbers.py`, `report_full_model.py` | Poster figures, tables and full-model reports |
+| `scripts/plot_poster_mechanism.py`, `poster_numbers.py`, `report_full_model.py`, `report_full_model_split.py` | Poster figures, tables and full-model reports |
 
 The controlled training backend uses one device. Run outputs and gradient scratch should use a local disk with hard-link support. Copy completed artifacts to shared storage afterward. [Checkpoint and scratch space](docs/matrix.md#storage-and-scheduling)

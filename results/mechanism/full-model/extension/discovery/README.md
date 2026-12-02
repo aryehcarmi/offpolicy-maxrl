@@ -70,4 +70,6 @@ We report point estimates because resampling batches adds noise to the mean upda
 
 For the exploratory confirmation table, each parameter set also has seven scales fitted on these discovery batches. [Discovery refit scales and source hash](refit-scales.json)
 
+[Batch scatter and error of the average update](../split/README.md)
+
 [Report and figure generator](../../../../../scripts/report_full_model.py)

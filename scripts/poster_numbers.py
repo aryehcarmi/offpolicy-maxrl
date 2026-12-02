@@ -28,6 +28,11 @@ def read_csv(ref, path):
     return list(csv.DictReader(io.StringIO(read_text(ref, path))))
 
 
+def has_blob(ref, path):
+    return subprocess.run(["git", "cat-file", "-e", f"{ref}:{path}"], cwd=ROOT,
+                          stderr=subprocess.DEVNULL).returncode == 0
+
+
 def source(path):
     return f"[{path}](../../{path})"
 
@@ -487,9 +492,34 @@ def other_numbers(ref):
         "also cover overlapping usage. **Missing from committed sources:** a separate after-credit bill for column 3, the "
         "untrained baseline or Li replication. The Li billing snapshot excludes continuing storage.",
         "", f"{source(log_path)} · {source(column_path)} · {source(baseline_path)} · "
-        f"{source(comparison_path)} · {source(f'{replication}/billing.json')}", "",
+        f"{source(comparison_path)} · {source(f'{replication}/billing.json')}",
     ])
     return rows
+
+
+def split_numbers(ref, path):
+    records = {(r["panel"], r["method"]): r for r in read_csv(ref, path)
+               if r["parameter_set"] == "all" and r["scale"] == "raw"}
+    lines = [
+        "## Full-model error split",
+        "",
+        "For raw updates over all parameters, the scatter share is the fraction of batch error due to variation "
+        "between candidate batches. The error of the average update is measured against each panel’s "
+        "mean fresh reference. This descriptive split was added after the results were read. "
+        f"{source(path)} · [Split report](../../results/mechanism/full-model/extension/split/README.md)",
+        "",
+        "| Method | Discovery scatter share | Discovery error of average update | "
+        "Confirmation scatter share | Confirmation error of average update |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for method, label in (("count", "Count"), ("assigned", "Count with each puzzle’s own correction"),
+                          ("uncorrected", "Uncorrected")):
+        cells = [label]
+        for panel in ("discovery", "confirmation"):
+            row = records[panel, method]
+            cells.extend([f"{float(row['scatter_share']):.2%}", f"{float(row['average_error']):,.2f}"])
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
 
 
 def main():
@@ -500,11 +530,18 @@ def main():
         ["git", "rev-parse", "--verify", f"{args.ref}^{{commit}}"], cwd=ROOT, text=True
     ).strip()
     sections = [matrix_numbers(ref), mechanism_numbers(ref, "discovery")]
-    confirmation_blob = f"{ref}:results/mechanism/confirmation/summary.json"
-    if subprocess.run(["git", "cat-file", "-e", confirmation_blob], cwd=ROOT,
-                      stderr=subprocess.DEVNULL).returncode == 0:
+    if has_blob(ref, "results/mechanism/confirmation/summary.json"):
         sections.extend([mechanism_numbers(ref, "confirmation"), confirmation_predictions(ref)])
     sections.extend([lag_numbers(ref), other_numbers(ref)])
+    # The panel reports are published separately by report_full_model.py.
+    if has_blob(ref, "results/poster/numbers.md"):
+        published = read_text(ref, "results/poster/numbers.md")
+        for section in re.split(r"(?=^## )", published, flags=re.MULTILINE):
+            if section.startswith("## Full-model check · "):
+                sections.append(section.rstrip().splitlines())
+    split_path = "results/mechanism/full-model/extension/split/split.csv"
+    if has_blob(ref, split_path):
+        sections.append(split_numbers(ref, split_path))
     lines = ["# Poster numbers", "",
              "Rates are percentages unless the table specifies another unit. Differences between rates are percentage points (pp)."]
     for section in sections:

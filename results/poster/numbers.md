@@ -520,3 +520,13 @@ Each method cell gives its scale fitted on the 64 discovery batches, followed by
 | Assigned minus Uncorrected | +2.895673e-05 [-2.224918e-05, +8.147451e-05] | +132.9626 [+32.14337, +238.3714] | +57.96287 [+10.82102, +108.1801] | +71.55909 [+18.81354, +127.2331] |
 
 The two comparisons with Uncorrected were added after the first version of this table was read. [Confirmation batch moments](../mechanism/full-model/extension/confirmation/summary.json)
+
+## Full-model error split
+
+For raw updates over all parameters, the scatter share is the fraction of batch error due to variation between candidate batches. The error of the average update is measured against each panel’s mean fresh reference. This descriptive split was added after the results were read. [results/mechanism/full-model/extension/split/split.csv](../../results/mechanism/full-model/extension/split/split.csv) · [Split report](../../results/mechanism/full-model/extension/split/README.md)
+
+| Method | Discovery scatter share | Discovery error of average update | Confirmation scatter share | Confirmation error of average update |
+|---|---:|---:|---:|---:|
+| Count | 98.28% | 5,907.36 | 97.35% | 6,475.38 |
+| Count with each puzzle’s own correction | 98.37% | 2,780.88 | 97.54% | 3,209.14 |
+| Uncorrected | 95.81% | 2,723.96 | 95.71% | 1,869.12 |
