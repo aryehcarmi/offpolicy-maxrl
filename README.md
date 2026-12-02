@@ -7,7 +7,7 @@ In the controlled Qwen3-0.6B runs on Countdown, Count divides the importance-wei
 | What was run | Result |
 |---|---|
 | Two-prompt toy model | In the shared-parameter case with large changes in solve rate and composition of successes, the angle to the expected Fresh update was 6.95° for Count and 59.10° for SNIS. [Poster numbers](results/poster/numbers.md#two-prompt-toy) |
-| Training comparison | On final test pass@1, SNIS minus Count averaged −1.33 percentage points (paired 95% t interval across training seeds −3.93 to +1.26). [Matrix results](results/matrix/results.md) |
+| Training comparison | Mean test pass@1 was 47.15% for Fresh, 29.69% for Count, 28.35% for SNIS and 27.56% for Uncorrected. The untrained baseline scored 11.74%. SNIS minus Count averaged −1.33 percentage points (paired 95% t interval across training seeds −3.93 to +1.26). [Matrix results](results/matrix/results.md) |
 | Li et al. replication | Mean held-out completion accuracy was 22.40% for capped importance sampling and 31.58% with score centering. [Replication results](results/replication/README.md) |
 | Mechanism study, columns 1 and 2 | The study compared no drift and induced drift. On induced-drift confirmation, Count’s batch error minus the error with each puzzle’s own correction was +0.2303217 before scaling and −7.692013e-06 after applying one discovery-fitted scale per method. The scaled interval included zero. [Mechanism results](results/mechanism/) |
 | Genuine-lag screen | At the longest lag, usable puzzles accounted for 0.00% of nonempty target groups on the Fresh trajectory and 25.89% on the Count trajectory. No condition passed both the drift and overlap gates. [Screen results](results/genuine-lag/) |
