@@ -1,0 +1,34 @@
+{
+  "trajectory": "count",
+  "target_checkpoint_id": "448d078420934eb7ba7adaa2cfd2ef81/step-000064",
+  "panel": "discovery",
+  "max_abs_self_log_weight": 0.0003613313120922612,
+  "lags": [
+    {
+      "lag": 64,
+      "max_within_puzzle_all_weight_share": 0.22919644499442754,
+      "max_pooled_all_weight_share": 0.007782927187123085,
+      "sampler_pass1": 0.126953125,
+      "target_pass1": 0.2587890625,
+      "drift_covariance": 0.07912402090084653,
+      "drift_null95": 0.004406767081182015,
+      "drift_pass": true,
+      "k0_puzzles": 7,
+      "usable_puzzles": 5,
+      "covered_target_groups": 160,
+      "nonempty_target_groups": 618,
+      "covered_fraction": 0.2588996763754045,
+      "weighted_minus_direct": -0.03381623801470222,
+      "overlap_ci95": [
+        -0.06610084515667325,
+        0.0003301493449495873
+      ],
+      "overlap_pass": false,
+      "max_within_puzzle_success_weight_share": 1.0,
+      "max_pooled_success_weight_share": 0.02758339037554197,
+      "mean_r_w_minus_one": 0.09801969948529778,
+      "direct_pass1_change": 0.1318359375
+    }
+  ],
+  "selected_lag": null
+}
