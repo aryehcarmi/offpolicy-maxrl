@@ -1,0 +1,201 @@
+# Poster numbers
+
+Rates are percentages unless the table specifies another unit. Differences between rates are percentage points (pp).
+
+## Matrix test results
+
+The pinned untrained checkpoint scored **11.74% pass@1** (481/4,096 responses) and **43.21% pass@8** on 256 test puzzles with 16 draws per puzzle and sampling seed 101. This single evaluation supplies the descriptive baseline for both gain columns. [results/matrix/untrained-test-baseline.json](../../results/matrix/untrained-test-baseline.json)
+
+### Individual training seeds
+
+Gains are trained minus untrained in percentage points (pp) on the same test panel. [results/matrix/final-test-by-seed.csv](../../results/matrix/final-test-by-seed.csv) · [results/matrix/untrained-test-baseline.json](../../results/matrix/untrained-test-baseline.json)
+
+| Method | Training seed | Test pass@1 | Gain (pp) | Test pass@8 | Gain (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fresh | 101 | 48.14% | +36.40 | 67.35% | +24.15 |
+| Fresh | 102 | 46.66% | +34.91 | 68.85% | +25.65 |
+| Fresh | 103 | 46.66% | +34.91 | 66.51% | +23.30 |
+| Count | 101 | 29.47% | +17.72 | 56.52% | +13.32 |
+| Count | 102 | 30.05% | +18.31 | 57.24% | +14.03 |
+| Count | 103 | 31.76% | +20.02 | 55.32% | +12.11 |
+| Count | 104 | 29.52% | +17.77 | 56.22% | +13.01 |
+| Count | 105 | 27.64% | +15.89 | 54.63% | +11.42 |
+| SNIS | 101 | 26.42% | +14.67 | 55.28% | +12.07 |
+| SNIS | 102 | 30.93% | +19.19 | 56.59% | +13.39 |
+| SNIS | 103 | 30.54% | +18.80 | 54.63% | +11.42 |
+| SNIS | 104 | 25.71% | +13.96 | 53.87% | +10.66 |
+| SNIS | 105 | 28.17% | +16.43 | 56.61% | +13.40 |
+| Uncorrected | 101 | 25.32% | +13.57 | 54.70% | +11.49 |
+| Uncorrected | 102 | 28.54% | +16.80 | 55.05% | +11.84 |
+| Uncorrected | 103 | 28.83% | +17.09 | 54.93% | +11.72 |
+
+### Across training seeds
+
+Means give each training seed equal weight. SD is the sample standard deviation across seeds in percentage points. [results/matrix/final-test-by-seed.csv](../../results/matrix/final-test-by-seed.csv) · [results/matrix/untrained-test-baseline.json](../../results/matrix/untrained-test-baseline.json)
+
+| Method | Seeds | Mean pass@1 | SD (pp) | Mean gain (pp) | Mean pass@8 | SD (pp) | Mean gain (pp) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fresh | 101, 102, 103 | 47.15% | 0.86 | +35.41 | 67.57% | 1.19 | +24.36 |
+| Count | 101, 102, 103, 104, 105 | 29.69% | 1.48 | +17.94 | 55.99% | 1.03 | +12.78 |
+| SNIS | 101, 102, 103, 104, 105 | 28.35% | 2.36 | +16.61 | 55.40% | 1.21 | +12.19 |
+| Uncorrected | 101, 102, 103 | 27.56% | 1.95 | +15.82 | 54.89% | 0.18 | +11.68 |
+
+### Fresh minus Uncorrected
+
+Descriptive paired differences use the training seeds shared by both methods. [results/matrix/final-test-by-seed.csv](../../results/matrix/final-test-by-seed.csv)
+
+| Training seed | Pass@1 difference (pp) | Pass@8 difference (pp) |
+| --- | ---: | ---: |
+| 101 | +22.83 | +12.66 |
+| 102 | +18.12 | +13.81 |
+| 103 | +17.82 | +11.58 |
+| **Mean** | **+19.59** | **+12.68** |
+
+### Prespecified primary contrast
+
+Final test pass@1, SNIS minus Count within each matched training seed. [results/matrix/primary-result.json](../../results/matrix/primary-result.json)
+
+| Training seed | Paired difference (pp) |
+| --- | ---: |
+| 101 | -3.05 |
+| 102 | +0.88 |
+| 103 | -1.22 |
+| 104 | -3.81 |
+| 105 | +0.54 |
+| **Mean** | **-1.33** |
+
+The paired 95% t interval across training seeds was **[-3.93, +1.26] pp**. The paired 95% bootstrap interval across test puzzles, holding the trained checkpoints fixed, was **[-2.09, -0.61] pp** (10,000 resamples). [results/matrix/primary-result.json](../../results/matrix/primary-result.json)
+
+## Learning-rate tuning
+
+Each cell is mean validation pass@1 at updates 64, 80 and 96. Bold marks the frozen rate for each method. [results/matrix/frozen.json](../../results/matrix/frozen.json)
+
+| Learning rate | Fresh | Count | SNIS | Uncorrected |
+| --- | ---: | ---: | ---: | ---: |
+| 1.5e-7 | 10.71% | 11.04% | 10.45% | 10.12% |
+| 3e-7 | 13.05% | 13.87% | 12.08% | 10.71% |
+| 1e-6 | 20.90% | **19.99%** | 14.55% | 14.16% |
+| 3e-6 | 27.34% | 2.70% | 18.49% | 15.27% |
+| 9e-6 | **34.90%** | 14.23% | **20.64%** | **16.67%** |
+| **Frozen rate** | 9e-6 | 1e-6 | 9e-6 | 9e-6 |
+
+## Concentration of raw puzzle masses
+
+For each update, the largest share is the largest puzzle mass divided by the sum of the 32 puzzle masses. Each cell is the median of that share across updates and seeds within a method, cycle and lag band. [results/matrix/weight-audit.csv](../../results/matrix/weight-audit.csv)
+
+| Method | Cycle | Lag 0 | Lag 1–3 | Lag 4–15 | Lag 16–31 | Lag 32–63 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Count | 1 | 7.14% | 10.91% | 15.35% | 24.66% | 40.35% |
+| Count | 2 | 7.14% | 7.41% | 7.79% | 10.24% | 15.07% |
+| SNIS | 1 | 7.14% | 22.84% | 20.60% | 23.76% | 25.69% |
+| SNIS | 2 | 8.33% | 12.51% | 14.46% | 18.38% | 19.47% |
+| Uncorrected | 1 | 7.69% | 21.82% | 21.62% | 21.52% | 22.64% |
+| Uncorrected | 2 | 6.25% | 12.16% | 12.38% | 14.00% | 13.80% |
+
+## Mechanism study · Discovery
+
+### No drift
+
+32 puzzles, 64 candidate batches and 1,000 bootstrap replicates. Each cell gives the estimate and its 95% percentile interval. The fitted scale applies to the method's batch update. The discovery target-to-sampler solve-rate ratio used by the difficulty control is **0.9629972**. [results/mechanism/discovery/summary.json](../../results/mechanism/discovery/summary.json)
+
+| Method | Raw batch error [95% CI] | Scaled batch error [95% CI] | Fitted scale |
+|---|---:|---:|---:|
+| Count | 0.1322573 [0.1142613, 0.1545722] | 0.008493082 [0.00837298, 0.0134924] | 0.05746012 |
+| SNIS | 0.1322573 [0.1142613, 0.1545722] | 0.008493082 [0.00837298, 0.0134924] | 0.05746012 |
+| Uncorrected | 0.1322573 [0.1142613, 0.1545722] | 0.008493082 [0.00837298, 0.0134924] | 0.05746012 |
+| Count × estimated multiplier | 0.138141 [0.1186566, 0.1672669] | 0.008489318 [0.008378556, 0.01343921] | 0.05643109 |
+| Shuffled multipliers | 0.1363177 [0.1172316, 0.1630737] | 0.008496129 [0.008380685, 0.01349813] | 0.05641569 |
+| Difficulty only | 0.1375335 [0.1185146, 0.1607699] | 0.008491458 [0.008371471, 0.0134879] | 0.05643347 |
+
+Positive paired differences favor the estimated multiplier. [results/mechanism/discovery/summary.json](../../results/mechanism/discovery/summary.json)
+
+| Paired difference | Outcome | Raw difference [95% CI] | Scaled difference [95% CI] |
+|---|---|---:|---:|
+| Count − assigned | Batch error | -0.005883672 [-0.02086501, 0.004486033] | 3.763474e-06 [-3.633597e-05, 4.56004e-05] |
+| Count − assigned | Even/odd mean-update error product | 0.0001163936 [-0.001129373, 0.001583375] | 1.512183e-05 [-4.613489e-05, 9.646603e-05] |
+| Shuffled − assigned | Batch error | -0.001823342 [-0.009551464, 0.004183878] | 6.810317e-06 [-2.983198e-05, 4.94216e-05] |
+| Shuffled − assigned | Even/odd mean-update error product | 0.0001210372 [-0.001057556, 0.001450045] | 2.06103e-05 [-3.611344e-05, 8.766318e-05] |
+
+### Induced drift
+
+32 puzzles, 64 candidate batches and 1,000 bootstrap replicates. Each cell gives the estimate and its 95% percentile interval. The fitted scale applies to the method's batch update. The discovery target-to-sampler solve-rate ratio used by the difficulty control is **1.558383**. [results/mechanism/discovery/summary.json](../../results/mechanism/discovery/summary.json)
+
+| Method | Raw batch error [95% CI] | Scaled batch error [95% CI] | Fitted scale |
+|---|---:|---:|---:|
+| Count | 0.5420656 [0.446712, 0.6580972] | 0.008739505 [0.008372982, 0.01377351] | 0.01961754 |
+| SNIS | 0.109063 [0.09419302, 0.129608] | 0.008639975 [0.008271408, 0.0136456] | 0.05288254 |
+| Uncorrected | 0.109063 [0.09419302, 0.129608] | 0.008639975 [0.008271408, 0.0136456] | 0.05288254 |
+| Count × estimated multiplier | 0.2744032 [0.2311596, 0.344741] | 0.008701121 [0.008338287, 0.01373772] | 0.02987248 |
+| Shuffled multipliers | 0.4386685 [0.3631328, 0.5435785] | 0.008743886 [0.008377492, 0.01378351] | 0.02158108 |
+| Difficulty only | 0.3926884 [0.3202318, 0.4844294] | 0.008751441 [0.008386926, 0.01379049] | 0.02240195 |
+| Known t (benchmark) | 0.2508789 [0.2122542, 0.3042546] | 0.008697917 [0.008329821, 0.01373805] | 0.03143705 |
+
+Positive paired differences favor the estimated multiplier. [results/mechanism/discovery/summary.json](../../results/mechanism/discovery/summary.json)
+
+| Paired difference | Outcome | Raw difference [95% CI] | Scaled difference [95% CI] |
+|---|---|---:|---:|
+| Count − assigned | Batch error | 0.2676625 [0.2051375, 0.3312238] | 3.838423e-05 [-2.799615e-05, 8.891551e-05] |
+| Count − assigned | Even/odd mean-update error product | -0.003728966 [-0.02304361, 0.01016399] | 4.067828e-05 [-5.177807e-05, 0.000124198] |
+| Shuffled − assigned | Batch error | 0.1642654 [0.1212925, 0.2130124] | 4.276502e-05 [-1.799904e-05, 9.049244e-05] |
+| Shuffled − assigned | Even/odd mean-update error product | -0.003186345 [-0.01589734, 0.006530696] | 5.337799e-05 [-3.184453e-05, 0.0001335239] |
+
+
+## Genuine-lag screen · discovery
+
+Change in pass@1 is target minus sampler, in percentage points. For each condition the median ESS/K uses puzzles with at least one successful sampler draw (K > 0). Group coverage is the fraction of all nonempty target groups contributed by usable puzzles.
+
+| Trajectory | Lag | Δ pass@1 (pp) | Median ESS/K | Puzzles with K > 0 | Nonempty target groups on usable puzzles | Source files |
+|---|---:|---:|---:|---:|---:|---|
+| Fresh | 1 | -0.109863 | 0.8818453 | 25 | 694/700 (99.14%) | [results/genuine-lag/fresh-screen/screen.json](../../results/genuine-lag/fresh-screen/screen.json) · [results/genuine-lag/fresh-screen/screen-by-puzzle.csv](../../results/genuine-lag/fresh-screen/screen-by-puzzle.csv) |
+| Fresh | 4 | +0.183105 | 0.5861048 | 27 | 665/700 (95.00%) | [results/genuine-lag/fresh-screen/screen.json](../../results/genuine-lag/fresh-screen/screen.json) · [results/genuine-lag/fresh-screen/screen-by-puzzle.csv](../../results/genuine-lag/fresh-screen/screen-by-puzzle.csv) |
+| Fresh | 16 | +2.551270 | 0.1727585 | 26 | 0/700 (0.00%) | [results/genuine-lag/fresh-screen/screen.json](../../results/genuine-lag/fresh-screen/screen.json) · [results/genuine-lag/fresh-screen/screen-by-puzzle.csv](../../results/genuine-lag/fresh-screen/screen-by-puzzle.csv) |
+| Fresh | 64 | +36.486816 | 0.05579403 | 25 | 0/700 (0.00%) | [results/genuine-lag/fresh-screen/screen.json](../../results/genuine-lag/fresh-screen/screen.json) · [results/genuine-lag/fresh-screen/screen-by-puzzle.csv](../../results/genuine-lag/fresh-screen/screen-by-puzzle.csv) |
+| Count trajectory | 64 | +13.183594 | 0.2772864 | 25 | 160/618 (25.89%) | [results/genuine-lag/count-trajectory/screen.json](../../results/genuine-lag/count-trajectory/screen.json) · [results/genuine-lag/count-trajectory/screen-by-puzzle.csv](../../results/genuine-lag/count-trajectory/screen-by-puzzle.csv) |
+
+
+## Li et al. replication
+
+Step-40 completion accuracy on 64 held-out puzzles, eight draws per puzzle and evaluation seed 0. The separate untrained reference scored 42/512 (8.20%). Li et al. reported 8.2%. [results/midway/li-initial-20261120T205147052161Z-b29ad6c4d540.json](../../results/midway/li-initial-20261120T205147052161Z-b29ad6c4d540.json)
+
+| Step-40 method | Published mean | Our mean | Our sample SD (pp) | Our mean − published (pp) | Within ±5.5 pp? |
+|---|---:|---:|---:|---:|:---:|
+| Capped IS | 20.9% | 22.40% | 4.71 | +1.50 | Yes |
+| Capped IS + score centering | 32.0% | 31.58% | 1.98 | -0.42 | Yes |
+
+The prespecified agreement band applies to each three-seed mean. The sample SD uses three training seeds and denominator 2. [results/replication/protocol.json](../../results/replication/protocol.json) · [results/replication/comparison.json](../../results/replication/comparison.json)
+
+| Training seed | Li capped IS | Our capped IS | Li centered IS | Our centered IS | Our centering gain (pp) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 16.99% | 27.34% (140/512) | 30.27% | 32.62% (167/512) | +5.27 |
+| 1 | 25.20% | 21.88% (112/512) | 33.79% | 32.81% (168/512) | +10.94 |
+| 2 | 20.70% | 17.97% (92/512) | 32.23% | 29.30% (150/512) | +11.33 |
+
+Score centering raised our mean completion accuracy by **9.18 percentage points** (paired 95% training-seed t interval +0.76 to +17.60 pp). [results/replication/authors-step40.json](../../results/replication/authors-step40.json) · [results/replication/comparison.json](../../results/replication/comparison.json) · [results/replication/summary.json](../../results/replication/summary.json)
+
+## Two-prompt toy
+
+Exact enumeration for `rate_large__composition_large`, shared parameters and eight draws per prompt. The angle compares the estimator’s expected update with the expected Fresh update. MSE includes both squared bias and sampling variance.
+
+| Estimator | Angle to expected Fresh update (degrees) | MSE |
+|---|---:|---:|
+| Fresh | 0.00° | 0.09606 |
+| Uncorrected | 63.97° | 0.29875 |
+| Count | 6.95° | 4.33178 |
+| SNIS | 59.10° | 0.29304 |
+
+[results/toy/moments.csv](../../results/toy/moments.csv) · [docs/toy.md](../../docs/toy.md)
+
+## Compute cost (USD)
+
+| Scope | Recorded cost | Included work and accounting basis |
+|---|---:|---|
+| Matrix attempts | $686.92 | Worker estimates for 56 attempts. Screen $16.06, tuning $315.22 (includes $3.49 for the preemption), main $324.38, test $31.26. |
+| November 30 project-run total | $696.49 | Historical cost table. Pilots, screening, tuning and retries $339.61, main training $325.12, final tests $31.75. |
+| November 30 two-workspace meter | $704.02 | Total metered across acarmi and aryehcarmi in the historical snapshot. The after-credit bill was $0.00. |
+| Column 3 discovery screen | $13.32 | Metered across the two workspaces. Worker estimates totaled $13.12 (Fresh $10.79, Count fallback $2.33). Spending cap $200. |
+| Untrained descriptive test baseline | $1.75 | Separate metered evaluation. Worker estimate $1.7498. |
+| Li replication, changxig | $14.33 | $14.2646 for the six H100 apps plus $0.0700 for CPU preparation, metered before credits. Six-worker estimate $14.1616. |
+
+The first three rows overlap. The November 30 project-run total includes matrix work and pilots. The workspace meter covers both accounts at that snapshot. Each workload’s worker estimate and metered amount also cover overlapping usage. **Missing from committed sources:** a separate after-credit bill for column 3, the untrained baseline or Li replication. The Li billing snapshot excludes continuing storage.
+
+[docs/research-log.md](../../docs/research-log.md) · [results/genuine-lag/count-trajectory/README.md](../../results/genuine-lag/count-trajectory/README.md) · [results/matrix/untrained-test-baseline.json](../../results/matrix/untrained-test-baseline.json) · [results/replication/comparison.json](../../results/replication/comparison.json) · [results/replication/billing.json](../../results/replication/billing.json)
