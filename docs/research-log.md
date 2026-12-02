@@ -79,6 +79,7 @@ Column 2 used 64 candidate batches and the mean of the same reference batches. I
 
 - **2026-12-01 · Full-model extension (`f740b6f`).** After the first exploratory refit table was read, two paired comparisons were added. Across all parameters on confirmation, the paired differences in scaled batch error were +201.2738 for Count minus Uncorrected (95% interval [+65.14473, +339.6202]) and +132.9626 for assigned minus Uncorrected ([+32.14337, +238.3714]). The extension now reports point estimates for the cosine of the mean update because resampling batches adds noise to that update and tends to lower its cosine with the fixed reference. The two raw-error figures dropped the fitted-scalar subtitle. [Poster numbers](../results/poster/numbers.md#scale-refit-on-each-parameter-set-exploratory) · [Confirmation refit table](../results/mechanism/full-model/extension/confirmation/README.md#scale-refit-on-each-parameter-set-exploratory)
 - **2026-12-02 · Related work (`ec31b34`).** The research questions table added studies by Marek and Ryabinin, Bai, Sheng, He, Plyusov, Chen (SERA), Noukhovitch and Khatri. [Research questions in context](sources.md#research-questions-in-context)
+- **2026-12-02 · Full-model error split.** In the descriptive analysis added after the 64-batch results were read, scatter accounted for 97.4% of Count’s raw all-parameter batch error on confirmation, 97.5% of assigned’s and 95.7% of Uncorrected’s. [Both panels and paired alignment intervals](../results/mechanism/full-model/extension/split/README.md)
 
 ## Changes from the proposal
 
