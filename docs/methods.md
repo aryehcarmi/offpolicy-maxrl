@@ -36,13 +36,28 @@ Define $v_i=\min(W_i,2)$. For each successful response, let $m_i$ be the arithme
 
 `count_cap` and `snis_cap` apply the same cap to raw importance weights. `loo_cap` caps the final coefficient after dividing by the peers' mean. These are different operations. The implementation computes peer means with prefix and suffix log-sums to avoid subtracting a dominant weight from a nearly equal total.
 
-All eight stale estimators are available for offline comparisons. The training configuration excludes uncapped LOO. The signed Exact estimator is used only in the [toy experiments](toy.md).
+All eight stale estimators are available for offline comparisons. The controlled matrix trained only `fresh`, `uncorrected`, `count` and `snis`. The signed Exact estimator is used only in the [toy experiments](toy.md).
 
 For each nonempty group,
 
 $$g_{\mathrm{Count}}=(D/K)g_{\mathrm{SNIS}}.$$
 
-This identity explains why batch direction matters: different prompts can receive different multipliers. The diagnostics report the direction of the mean update, raw batch error, error after matching the SNIS batch norm, and total success weight. Their [uncertainty estimates](diagnostics.md) are conditional on the fixed puzzle panel and checkpoints.
+The observed factor $D/K$ can vary across puzzles within one batch.
+
+## Per-puzzle correction in the mechanism study
+
+For groups of size $N$, write $a_N(p)=\sum_{j=0}^{N-1}(1-p)^j$. With uncapped weights and sampler support for rewarded target responses, the expected Count update for a puzzle, multiplied by $c_x=a_N(p_{\rm new})/a_N(p_{\rm old})$, equals that puzzle's expected Fresh update. Here $p_{\rm old}$ and $p_{\rm new}$ are the sampler and target solve rates. [Derivation](multiplier-derivation.md)
+
+The mechanism study compared Count, SNIS and Uncorrected with the following ways of weighting each puzzle's Count update. The study estimated solve rates from separate sampler and target rate pools. [Mechanism-study protocol](mechanism-study.md)
+
+| Method | Per-puzzle multiplier |
+|---|---|
+| `assigned` | Use the puzzle's own $\hat c_x=a_N(\hat p_{\rm new})/a_N(\hat p_{\rm old})$. |
+| `shuffled` | Reassign the estimated multipliers across puzzles using fixed permutations. Average the losses over permutations. |
+| `difficulty` | Replace the target solve rate in $\hat c_x$ with $\min(1,r\hat p_{\rm old})$, where $r$ is the ratio of total target to sampler successes on discovery for that column. |
+| `known_t` | For induced drift only, use $a_N(\hat p)/a_N(t_x\hat p)$, where $t_x$ is the assigned retention probability and $\hat p$ is estimated from both unmasked rate pools. This serves as a benchmark. |
+
+The study reported raw batch error and batch error after fitting one nonnegative scale $s$ per method and column on discovery. The fit minimized the mean squared distance from each scaled candidate batch update $s g_b$ to $R$, the mean fresh reference update. Confirmation used the frozen discovery scales. The study also reported error of the mean update and paired bootstrap intervals conditional on the puzzle panel and checkpoint. [Analysis protocol](mechanism-study.md#analysis)
 
 ## Sampling and optimization
 

@@ -1,5 +1,7 @@
 # Saved-response gradient diagnostics
 
+This guide documents the midway diagnostics. The [mechanism study](mechanism-study.md) and the [full-model check](../results/mechanism/full-model/) supersede it.
+
 The target is the prompt-balanced expected update from fresh groups of size $N$, including empty-success groups. Each panel uses the same fixed puzzles across samplers. Every candidate uses the same stale responses and the same independent fresh reference. The `current` pool also serves as the ordinary Fresh comparison.
 
 ## Midpoint

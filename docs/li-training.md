@@ -207,4 +207,4 @@ seed displays. Published figures are reference values until our jobs complete.
   Billing can lag, so refresh the two app rows when making the GPU cost gate.
 - Raw launch/build logs, billing rows, and attributed App IDs are retained in
   ignored `runs/replication/li-training-admin/`. No pre-existing tracked file
-  was changed. GPU accuracies remain unmeasured at this checkpoint.
+  was changed. The [replication results](../results/replication/README.md) give the final GPU accuracies for both methods.

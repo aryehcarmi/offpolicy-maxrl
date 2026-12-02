@@ -1,14 +1,26 @@
 # Off-policy MaxRL
 
-**Start here**
+Does assigning a stale batch’s correction to the right puzzles improve the update beyond what one tuned learning rate can recover? Does SNIS beat Count in training on Countdown? The second question was the primary training contrast fixed in the midway report. [Research log](docs/research-log.md)
 
-[Countdown midpoint results](results/midway/README.md) · [Li et al. replication guide](docs/replication.md) · [Research log](docs/research-log.md)
+In the controlled Qwen3-0.6B runs on Countdown, Count divides the importance-weighted sum of successful responses’ score vectors by the number of successes for each puzzle. SNIS divides the same sum by the total importance weight of those successes.
 
-Experiments on success normalization for off-policy MaxRL, using exact toy models and Qwen3-0.6B on Countdown.
+| What was run | Result |
+|---|---|
+| Two-prompt toy model | In the shared-parameter case with large changes in solve rate and composition of successes, the angle to the expected Fresh update was 6.95° for Count and 59.10° for SNIS. [Poster numbers](results/poster/numbers.md#two-prompt-toy) |
+| Training comparison | On final test pass@1, SNIS minus Count averaged −1.33 percentage points (paired 95% t interval across training seeds −3.93 to +1.26). [Matrix results](results/matrix/results.md) |
+| Li et al. replication | Mean held-out completion accuracy was 22.40% for capped importance sampling and 31.58% with score centering. [Replication results](results/replication/README.md) |
+| Mechanism study, columns 1 and 2 | The study compared no drift and induced drift. On induced-drift confirmation, Count’s batch error minus the error with each puzzle’s own correction was +0.2303217 before scaling and −7.692013e-06 after applying one discovery-fitted scale per method. The scaled interval included zero. [Mechanism results](results/mechanism/) |
+| Genuine-lag screen | At the longest lag, usable puzzles accounted for 0.00% of nonempty target groups on the Fresh trajectory and 25.89% on the Count trajectory. No condition passed both the drift and overlap gates. [Screen results](results/genuine-lag/) |
+| Full-model check | On the registered confirmation batches, Count had 5.078142 times Uncorrected’s raw batch error over all parameters. Count with each puzzle’s own correction had 2.645456 times Uncorrected’s error. [Full-model results](results/mechanism/full-model/) |
 
-**Count** divides the importance-weighted score sum by the number of successful responses. **SNIS** divides the same sum by the total importance weight of those successes. For one nonempty group, the two updates have the same direction. Their different scales can change the direction of a batch update across puzzles. The primary training comparison is final test pass@1, SNIS minus Count, over five matched seeds.
+## Known limits
 
-The repository contains the toy results and CPU tests, including integration tests with a tiny randomly initialized Qwen3. The initial pretrained-model evaluation reached 8.01% pass@1 and 31.25% pass@8 on 128 validation puzzles. [Initial evaluation metrics](results/midway/initial-eval/metrics.json)
+- Tuning used one seed per cell. Fresh, SNIS and Uncorrected selected the highest learning rate tried, `9e-6`. [Tuning scores](results/poster/numbers.md#learning-rate-tuning)
+- Count and SNIS each used five training seeds. Fresh and Uncorrected each used three. [Test results by seed](results/poster/numbers.md#individual-training-seeds)
+- All main training runs lasted 128 updates. The stale samplers used a single refresh interval of 64 updates. [Matrix design](docs/matrix.md)
+- The share of test responses that reached the 377-token cap without an end-of-sequence token ranged from 34% to 48% across trained methods, averaging over seeds. [Answer breakdown](results/matrix/answer-breakdown.md)
+- The mechanism study and full-model check used induced drift at the untrained model. The genuine-lag column stopped at screening. [Mechanism protocol](docs/mechanism-study.md) · [Genuine-lag protocol](docs/genuine-lag.md)
+- The controlled update uses no baseline or score centering. [Methods](docs/methods.md)
 
 ## Installation
 
@@ -39,49 +51,7 @@ Routine runs write to the ignored `runs/toy/` directory. The committed `results/
 
 The enumerator computes exact finite-group means, squared bias and variance for four-outcome softmax policies. Gradients use four free logits. See the [definitions and check cases](docs/toy.md), [results table](results/toy/moments.csv), [bias and variance figure](results/toy/bias-variance.png), and [batch direction figure](results/toy/batch-direction.png).
 
-## Countdown pilot
-
-Prepare the pinned dataset and grouped split:
-
-```bash
-python -m maxrl.data --out data --seed 623
-```
-
-Before training, evaluate the initial model with the controlled prompt and verifier:
-
-```bash
-python -m maxrl.evaluate --config configs/pilot.json --manifest data/manifest.json \
-  --out runs/initial-eval --device cuda --dtype float32 --generation-batch 8 --score-batch 1
-```
-
-This generates 1,024 responses without updating weights. Inspect `metrics.json` for pass@1, pass@8, the success-count histogram, and zero/one-success frequencies; inspect saved responses for formatting errors. If almost every group has zero successes, investigate before paying for training. This is a separate sample from the pilot's step-zero evaluation.
-
-Then run the 16-update Count pilot and print its report:
-
-```bash
-python -m maxrl.train --config configs/pilot.json --manifest data/manifest.json \
-  --out runs/pilot --device cuda --dtype float32 --generation-batch 8 --score-batch 1
-python -m maxrl.report --pilot runs/pilot
-```
-
-The pilot uses seed 17, a frozen initial sampler, SGD at 0.001, and 32 puzzles with eight responses each per update. Validation uses 128 puzzles with eight responses each at steps 0 and 16: 4,096 training and 2,048 evaluation responses in total.
-
-Set `--device`, `--dtype`, `--generation-batch` and `--score-batch` for the available hardware. Use the same precision and batch settings across matched methods. Add `--hourly-usd` to record the machine's actual hourly price. The [diagnostic guide](docs/diagnostics.md) gives the next commands for the 2,048-response midpoint panel and full-model gradient check.
-
-### Run on Modal
-
-Check the active profile from the repository root and select one stage per invocation.
-
-```bash
-modal profile current
-modal run --detach scripts/modal_countdown.py --stage pilot
-```
-
-Use `--stage initial-eval` for the initial validation or `--stage preflight` for the CPU checks alone. Before each GPU job, a CPU worker verifies the seed-623 manifest and its shards on Volume `countdown-maxrl` and runs the test suite in the frozen image. The launcher requests one A10, two CPU cores and 16 GiB of memory. It checks CUDA and records the total hourly machine rate from `modal billing rates --json`. Each new `attempt.json` records the checkout's Git commit and whether it had uncommitted changes at launch.
-
-The worker writes experiment output to local disk for hard-link support, copies available files to a unique Volume folder on success or failure, and checks the saved pilot checkpoints against the local files. During generation and training it samples GPU utilization and memory to `gpu.csv` about every 30 seconds. Checkpoints and raw response shards stay on the Volume. Small logs and summary inputs download to `runs/countdown/<attempt-id>/`. The initial validation summary goes in `results/midway/initial-eval/`. A completed pilot produces the report, budget projection and their inputs in `results/midway/pilot/`.
-
-To retrieve a finished attempt after a disconnect, find its ID with `modal volume ls countdown-maxrl /`, then use `modal run scripts/modal_countdown.py --recover-attempt <attempt-id>`. This retrieves the small files without launching another worker. For a later midpoint run, use `--stage midpoint --pilot-attempt <completed-pilot-attempt-id>`. The worker checks that its GPU type matches the pilot's before collecting any responses.
+## Training matrix on Modal
 
 Use one checkout of the reviewed commit for both accounts. In the shell below, `MODAL_PROFILE=acarmi` and `MODAL_PROFILE=aryehcarmi` select authenticated profiles for the workspaces of the same names. Clear any `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` overrides when using profiles. Run one stage at a time. For each paired stage, start the second launch from another terminal in the same checkout after the first prints `Stage handed to Modal coordinator`. Wait for both accounts to finish that stage before advancing.
 
@@ -126,6 +96,54 @@ The first real launch with `--methods` records the set in `matrix/methods.json` 
 Each launch runs a CPU preflight and passes eligible planner commands to a remote coordinator. In the disconnect check, the client was interrupted once after all three Fresh screen trials printed `started`. Modal reported “The detached App will keep running”. Two minutes later, `collect` on `acarmi` showed all three trials `running`. [Screen app](https://modal.com/apps/acarmi/main/ap-sJTTuDEolyqsepsJ2OM7qh)
 
 The latest attempt sets the trial state. **Done** requires a finished record, `output/run.json`, and either completion or a numerical failure. **Running** means its recorded Modal call is still in progress. **Failed** covers all other attempts, including interrupted workers. To retry a failed trial, repeat the same stage command on its owning account. The launcher skips done and running trials. To force one trial, add its path, such as `--rerun tune/count-0` on `aryehcarmi`. Add `--dry-run` to preview dispatch and check the limit without starting workers or creating an ownership record. Standalone `collect` takes no `--methods` option. It reports state, attempt ID, UTC times and estimated worker cost, verifies downloaded files against their SHA-256 inventory and publishes them under `runs/matrix/`. Logs and small artifacts go under `runs/countdown/`. Checkpoints stay on their owning Volume. [Matrix stages and recovery](docs/matrix.md#run-the-matrix-on-modal)
+
+## Midway pilot (historical)
+
+### Countdown pilot
+
+Prepare the pinned dataset and grouped split:
+
+```bash
+python -m maxrl.data --out data --seed 623
+```
+
+Before training, evaluate the initial model with the controlled prompt and verifier:
+
+```bash
+python -m maxrl.evaluate --config configs/pilot.json --manifest data/manifest.json \
+  --out runs/initial-eval --device cuda --dtype float32 --generation-batch 8 --score-batch 1
+```
+
+This generates 1,024 responses without updating weights. Inspect `metrics.json` for pass@1, pass@8, the success-count histogram, and zero/one-success frequencies; inspect saved responses for formatting errors. If almost every group has zero successes, investigate before paying for training. This is a separate sample from the pilot's step-zero evaluation.
+
+Then run the 16-update Count pilot and print its report:
+
+```bash
+python -m maxrl.train --config configs/pilot.json --manifest data/manifest.json \
+  --out runs/pilot --device cuda --dtype float32 --generation-batch 8 --score-batch 1
+python -m maxrl.report --pilot runs/pilot
+```
+
+The pilot uses seed 17, a frozen initial sampler, SGD at 0.001, and 32 puzzles with eight responses each per update. Validation uses 128 puzzles with eight responses each at steps 0 and 16: 4,096 training and 2,048 evaluation responses in total.
+
+Set `--device`, `--dtype`, `--generation-batch` and `--score-batch` for the available hardware. Use the same precision and batch settings across matched methods. Add `--hourly-usd` to record the machine's actual hourly price. The [diagnostic guide](docs/diagnostics.md) gives the next commands for the 2,048-response midpoint panel and full-model gradient check.
+
+The trainer has no resume support. The pilot resource table records training and update times. The initial validation records evaluation cost and throughput on an A10. [Initial validation timing](results/midway/initial-eval/resources.csv)
+
+### Run the pilot on Modal
+
+Check the active profile from the repository root and select one stage per invocation.
+
+```bash
+modal profile current
+modal run --detach scripts/modal_countdown.py --stage pilot
+```
+
+Use `--stage initial-eval` for the initial validation or `--stage preflight` for the CPU checks alone. Before each GPU job, a CPU worker verifies the seed-623 manifest and its shards on Volume `countdown-maxrl` and runs the test suite in the frozen image. The launcher requests one A10, two CPU cores and 16 GiB of memory. It checks CUDA and records the total hourly machine rate from `modal billing rates --json`. Each new `attempt.json` records the checkout's Git commit and whether it had uncommitted changes at launch.
+
+The worker writes experiment output to local disk for hard-link support, copies available files to a unique Volume folder on success or failure, and checks the saved pilot checkpoints against the local files. During generation and training it samples GPU utilization and memory to `gpu.csv` about every 30 seconds. Checkpoints and raw response shards stay on the Volume. Small logs and summary inputs download to `runs/countdown/<attempt-id>/`. The initial validation summary goes in `results/midway/initial-eval/`. A completed pilot produces the report, budget projection and their inputs in `results/midway/pilot/`.
+
+To retrieve a finished attempt after a disconnect, find its ID with `modal volume ls countdown-maxrl /`, then use `modal run scripts/modal_countdown.py --recover-attempt <attempt-id>`. This retrieves the small files without launching another worker. For a later midpoint run, use `--stage midpoint --pilot-attempt <completed-pilot-attempt-id>`. The worker checks that its GPU type matches the pilot's before collecting any responses.
 
 ### Replay the pilot's first update
 
@@ -178,9 +196,14 @@ Groups with no successes contribute zero and remain in the batch average. Ratios
 | [Data and response format](docs/data.md) | Verifier, splits, reserved panels and saved token records |
 | [Methods](docs/methods.md) | Estimators, objective, gradient and optimizer conventions |
 | [Toy experiments](docs/toy.md) | Exact calculation, numerical checks and figure captions |
-| [Gradient diagnostics](docs/diagnostics.md) | Collection, scoring, uncertainty and full-model checks |
+| [Per-puzzle multiplier derivation](docs/multiplier-derivation.md) | Expected Count and Fresh updates and the solve-rate multiplier |
+| [Midway gradient diagnostics](docs/diagnostics.md) | Historical collection and scoring procedure for the pilot checkpoint |
+| [Mechanism study](docs/mechanism-study.md) | No drift, induced drift, controls, fitted scales and the discovery and confirmation panels |
+| [Genuine-lag screen](docs/genuine-lag.md) | Drift and overlap gates for saved training checkpoints |
+| [Registered full-model check](results/mechanism/full-model/confirmation/README.md) and [all-batch extension](results/mechanism/full-model/extension/confirmation/README.md) | Gradient replay across parameter sets and exploratory scale refit |
 | [Training experiments](docs/matrix.md) | Tuning, matched seeds, final evaluation and budget |
 | [Replicating Li et al.](docs/replication.md) | Initial 512-completion check on Modal or a Linux GPU host, plus the separate six-run training comparison |
+| [Li et al. training protocol](docs/li-training.md) | Capped importance sampling with and without score centering |
 | [Sources](docs/sources.md) | Dependencies, source revisions, licenses and related work |
 | [Research log](docs/research-log.md) | Dated measurements and verification records |
 
@@ -189,11 +212,20 @@ Groups with no successes contribute zero and remain in the batch average. Ratios
 | Location | Purpose |
 |---|---|
 | `src/maxrl/estimators.py`, `toy.py`, `toy_plots.py` | Shared coefficients, exact enumeration and figures |
-| `src/maxrl/data.py`, `verifier.py`, `schema.py` | Puzzles, rewards and response storage |
-| `src/maxrl/prompts.py`, `model.py`, `rollout.py`, `train.py`, `evaluate.py` | Prompt, model loading, sampling, training and evaluation |
+| `src/maxrl/data.py`, `verifier.py`, `schema.py`, `solvability.py`, `audit_solvability.py` | Puzzles, rewards, response storage and solvability checks |
+| `src/maxrl/config.py`, `prompts.py`, `model.py`, `rollout.py`, `train.py`, `evaluate.py`, `metrics.py` | Configuration, prompts, sampling, training, evaluation and metrics |
 | `src/maxrl/diagnostics.py`, `gradient_metrics.py`, `full_gradients.py` | Saved-response gradient comparisons |
+| `src/maxrl/replay.py`, `saved_trajectory.py`, `trajectory_probes.py`, `report_probes.py`, `midpoint_numbers.py`, `report_numbers.py` | Midway pilot replay, saved-batch diagnostics and reporting |
 | `src/maxrl/matrix.py`, `compare.py`, `budget.py`, `report.py` | Experiment commands, analysis and cost reports |
+| `src/maxrl/mechanism.py`, `mechanism_collect.py`, `mechanism_runner.py` | Mechanism-study estimators, shard collection and panel analysis |
+| `src/maxrl/genuine_lag_collect.py`, `genuine_lag_screen.py` | Checkpoint sampling and discovery gates |
+| `src/maxrl/full_model_vectors.py`, `full_model_panel.py`, `full_model_diagnostic.py` | Gradient replay, archived-score checks and registered batch comparisons |
+| `src/maxrl/full_model_extension.py`, `full_model_extension_tiles.py`, `full_model_bootstrap.py`, `full_model_refit.py`, `full_model_refit_contrasts.py` | All-batch gradients, resampling and per-parameter-set scale refits |
+| `src/maxrl/full_model_cost.py`, `full_model_parallel_cost.py` | Compute and storage cost projections |
 | `configs/`, `tests/` | Experiment settings and CPU tests |
-| `scripts/li_replication.py`, `scripts/modal_li_initial.py` | Adapter to the pinned upstream implementation and Modal launcher for initial evaluation |
+| `scripts/li_replication.py`, `li_evaluation_process.py`, `li_fa3_build.py`, `modal_li_initial.py`, `modal_li_training.py` | Li et al. initial evaluation, training and Modal setup |
+| `scripts/modal_countdown.py`, `modal_matrix_store.py`, `modal_genuine_lag.py`, `modal_count_trajectory.py` | Matrix jobs, saved runs and genuine-lag collection |
+| `scripts/modal_full_model.py`, `modal_full_model_batches.py`, `modal_full_model_extension.py`, `cancel_queued_full_model.py` | Full-model check and extension workers |
+| `scripts/plot_poster_mechanism.py`, `poster_numbers.py`, `report_full_model.py` | Poster figures, tables and full-model reports |
 
-The controlled backend uses one device. Run outputs and gradient scratch should use a local disk with hard-link support; copy completed artifacts to shared storage afterward. Profile the pilot before scheduling long runs: the trainer has no resume support. See the [resource notes](docs/matrix.md#storage-and-scheduling) for checkpoint and scratch space. The [initial validation timing](results/midway/initial-eval/resources.csv) gives the measured evaluation cost and throughput on an A10. Use the pilot resource table for training and update times.
+The controlled training backend uses one device. Run outputs and gradient scratch should use a local disk with hard-link support. Copy completed artifacts to shared storage afterward. [Checkpoint and scratch space](docs/matrix.md#storage-and-scheduling)

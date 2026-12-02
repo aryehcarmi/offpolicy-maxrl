@@ -98,7 +98,9 @@ Missing runtime or prompt metadata is an error. Prompt wording and chat-template
 
 The default comparison uses uncapped Count and SNIS. Tuning stops if any method has only collapsed or numerically failed trials. If this occurs for Count or SNIS, check the implementation and use one shared smaller-rate extension. Persistent failure permits a separate comparison using the same raw-weight cap for both methods, with comparable retuning and the original failures retained. Poor validation accuracy or a large gradient-norm ratio alone does not trigger clipping. The command planner implements the uncapped design; any capped comparison must be documented separately.
 
-At most one of `loo_cap` and `hybrid` can enter further training. Record the prediction from discovery before collecting confirmation results. The candidate must show a mean-direction advantage over both Count and SNIS on the confirmation panel, supported by paired uncertainty and a full-model gradient check. Report the accompanying noise tradeoff. It must also achieve a better stable validation tuning score than both primary methods. Prefer `hybrid` if discovery does not separate the candidates. Five additional training seeds require spare budget after the core experiments are funded.
+**Original plan for optional training.** At most one of `loo_cap` and `hybrid` could enter further training. The plan called for a prediction from discovery before confirmation, a mean-direction advantage over both Count and SNIS on confirmation with paired uncertainty and a full-model gradient check, and a report of the accompanying noise tradeoff. The candidate also needed a better stable validation tuning score than both primary methods. The plan favored `hybrid` if discovery did not separate the candidates and required spare budget for five additional training seeds.
+
+Neither `loo_cap` nor `hybrid` entered the training matrix. Column 3 of the mechanism study stopped after the genuine-lag screen because no condition passed both the drift and overlap gates. [Matrix results](../results/matrix/results.md) · [Fresh screen](../results/genuine-lag/fresh-screen/README.md) · [Count fallback](../results/genuine-lag/count-trajectory/README.md)
 
 ## Results
 
@@ -113,6 +115,8 @@ The report gives each method’s pass@1 and pass@8 on every seed, all five SNIS-
 Under the normal-difference assumption, five independent seed pairs give 80% power at a two-sided 5% significance level for an effect of about 1.68 standard deviations of the paired differences. The corresponding percentage-point effect depends on that paired variation. Secondary outcomes are pass@8, learning curves, numerical failures and the largest validation decline.
 
 ## Budget
+
+### Original plan
 
 With 12 tuning trials the full plan schedules **1,368,576 responses**, including the pilot and both full diagnostic panels. With 16 tuning trials it schedules **1,495,552 responses**. With 20 it schedules **1,622,528 responses**. The separate initial controlled evaluation adds 1,024 responses to each total.
 
@@ -133,6 +137,9 @@ python -m maxrl.budget --pilot runs/pilot --reduced-controls
 
 This scenario retains all five Count/SNIS pairs, two Fresh trajectories for discovery and confirmation, and one descriptive Uncorrected run. The flag changes the cost projection; it does not change the jobs printed by `maxrl.matrix`.
 
+### Recorded spend
+
+The 56 matrix attempts had an estimated worker cost of $686.92. The November 30 project cost table recorded $696.49 for project runs, including pilots. Modal metered $704.02 across the two workspaces at that snapshot and billed $0.00 after credits. These figures cover overlapping work. The later genuine-lag screen metered $13.32 across its Fresh and Count trajectories. [Research log](research-log.md) · [Cost table](../results/poster/numbers.md#compute-cost-usd)
 
 ## Storage and scheduling
 

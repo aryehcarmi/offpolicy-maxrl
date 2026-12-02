@@ -2,6 +2,10 @@
 
 This protocol was set before collecting any column 3 responses. It uses the fixed panels, group size, verifier and analysis in the [mechanism study](mechanism-study.md).
 
+## Outcome
+
+No Fresh lag passed both the drift and overlap gates. The Count fallback passed the drift gate and failed the overlap gate. Column 3 stopped at screening. [Fresh screen](../results/genuine-lag/fresh-screen/README.md) · [Count trajectory screen](../results/genuine-lag/count-trajectory/README.md)
+
 ## Targets and sampling
 
 Discovery uses Fresh seed 101 at step 64. Confirmation uses Fresh seed 102 at step 64. Each panel's samplers are the same run's steps 63, 60 and 48 and the pinned untrained Qwen3-0.6B (step 0), giving lags 1, 4, 16 and 64. The model revision is `c1899de289a04d12100db370d81485cdf75e47ca`. The seed-623 manifest SHA-256 is `abdb27fbeeefdae2c9f6cce441811af401e07937f9b6bd4693f8a5cabb556186`. Use the 32 puzzles in manifest order for each panel.
