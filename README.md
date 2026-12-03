@@ -203,6 +203,7 @@ Groups with no successes contribute zero and remain in the batch average. Ratios
 | [Genuine-lag screen](docs/genuine-lag.md) | Drift and overlap gates for saved training checkpoints |
 | [Registered full-model check](results/mechanism/full-model/confirmation/README.md), [all-batch extension](results/mechanism/full-model/extension/confirmation/README.md) and [error split](results/mechanism/full-model/extension/split/README.md) | Gradient replay, exploratory scale refit and the split between batch scatter and error of the average update |
 | [Training experiments](docs/matrix.md) | Tuning, matched seeds, final evaluation and budget |
+| [Count tuning collapse at 3e-6](results/matrix/count-3e-6-collapse.md) | Update-by-update weights, gradient norms and decoded validation responses for tuning seed 17 |
 | [Replicating Li et al.](docs/replication.md) | Initial 512-completion check on Modal or a Linux GPU host, plus the separate six-run training comparison |
 | [Li et al. training protocol](docs/li-training.md) | Capped importance sampling with and without score centering |
 | [Sources](docs/sources.md) | Dependencies, source revisions, licenses and related work |
