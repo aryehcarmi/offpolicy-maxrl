@@ -44,15 +44,21 @@ def sampler_logprob(row):
     return math.fsum(lp for lp, keep in zip(row.sampler_logprobs, row.response_mask) if keep)
 
 
-def accumulate_gradient(model, groups, method, score_batch):
+def accumulate_gradient(model, groups, method, score_batch, *, group_specs=None, scorer=None):
     """Accumulate the training loss gradient and return pre-update diagnostics."""
     if not groups or any(not group for group in groups):
         raise ValueError("Training requires nonempty response groups")
     model.eval()  # Score the same dropout-free policy used for generation.
+    scorer = sequence_logprobs if scorer is None else scorer
+    if group_specs is None:
+        group_specs = [(method, 1.0)] * len(groups)
     all_log_w, success_log_w = [], []
-    for group in groups:
+    total_loss = 0.0
+    for group, (group_method, group_scale) in zip(groups, group_specs, strict=True):
+        if not math.isfinite(group_scale) or group_scale < 0:
+            raise ValueError("Expected a finite nonnegative group multiplier")
         with torch.no_grad():
-            current = torch.cat([sequence_logprobs(model, part) for part in chunks(group, score_batch)])
+            current = torch.cat([scorer(model, part) for part in chunks(group, score_batch)])
         behavior = [sampler_logprob(row) for row in group]
         log_w = current.cpu().numpy() - behavior
         if not np.isfinite(log_w).all():
@@ -65,22 +71,23 @@ def accumulate_gradient(model, groups, method, score_batch):
             continue
         # NumPy produces detached weights. Re-score successes in small batches to
         # keep at most one differentiable microbatch in GPU memory at a time.
-        lambdas = coefficients(method, log_w, rewards)
-        weighted = [(row, float(weight) / (k * len(groups)))
+        lambdas = coefficients(group_method, log_w, rewards)
+        weighted = [(row, float(weight) * group_scale / (k * len(groups)))
                     for row, weight in zip(group, lambdas) if row.reward]
         for part in chunks(weighted, score_batch):
             rows, scale = zip(*part)
-            score = sequence_logprobs(model, rows)
+            score = scorer(model, rows)
             weights = score.new_tensor(scale)
             loss = -torch.dot(weights, score)
             if not torch.isfinite(loss):
                 raise FloatingPointError("Nonfinite controlled loss")
+            total_loss += loss.detach().item()
             loss.backward()
     gradients = [p.grad for p in model.parameters() if p.grad is not None]
     norm = torch.nn.utils.get_total_norm(gradients).item() if gradients else 0.0
     if not math.isfinite(norm):
         raise FloatingPointError("Nonfinite SGD gradient norm")
-    summary = {"gradient_norm": norm, "all_weights": summarize_weights(all_log_w),
+    summary = {"loss": total_loss, "gradient_norm": norm, "all_weights": summarize_weights(all_log_w),
                "successful_weights": summarize_weights(success_log_w)}
     return summary, all_log_w
 

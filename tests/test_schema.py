@@ -46,3 +46,17 @@ def test_reader_requires_version(tmp_path, row):
     path.write_text(json.dumps(data) + "\n")
     with pytest.raises(ValueError, match="schema_version"):
         list(read_responses(path))
+
+def test_exclusive_response_publication_without_hard_links(tmp_path, row, monkeypatch):
+    def no_link(*args):
+        raise PermissionError("volume does not support hard links")
+    monkeypatch.setattr("os.link", no_link)
+    path = tmp_path / "samples.jsonl"
+    write_responses(path, [row], exclusive_writer=True)
+    assert list(read_responses(path)) == [row]
+    with pytest.raises(FileExistsError):
+        write_responses(path, [row], exclusive_writer=True)
+    invalid = tmp_path / "partial.jsonl"
+    with pytest.raises(ValueError, match="duplicate"):
+        write_responses(invalid, [row, row], exclusive_writer=True)
+    assert list(tmp_path.iterdir()) == [path]

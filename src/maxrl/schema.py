@@ -67,8 +67,8 @@ def read_responses(path: Path | str) -> Iterator[Response]:
             yield response
 
 
-def write_responses(path: Path | str, responses: Iterable[Response]) -> None:
-    """Stream a complete shard, then atomically publish it without replacing another run."""
+def write_responses(path: Path | str, responses: Iterable[Response], *, exclusive_writer=False) -> None:
+    """Publish a complete shard. A caller with exclusive access can use rename on mounted volumes."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
@@ -86,6 +86,10 @@ def write_responses(path: Path | str, responses: Iterable[Response]) -> None:
             if not seen:
                 raise ValueError("cannot publish an empty shard")
             stream.close()
-            os.link(temp_path, path)
+            if exclusive_writer:
+                # The caller holds the run lock or owns a private staging directory.
+                temp_path.rename(path)
+            else:
+                os.link(temp_path, path)
         finally:
             temp_path.unlink(missing_ok=True)
