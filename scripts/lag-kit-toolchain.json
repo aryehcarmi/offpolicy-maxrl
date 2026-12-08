@@ -1,0 +1,31 @@
+{
+  "aws": {
+    "AWSCLIV2-2.43.1.pkg": "9572d606a47fe3eeac2de0feee774451058dc83eac42531908186b1ed8b29ab0",
+    "awscli-exe-linux-aarch64-2.43.1.zip": "a21acda296ff391795c2cd70f500fbf1668d0ba9893f52f5b5ffac33eff4fa9a",
+    "awscli-exe-linux-x86_64-2.43.1.zip": "7ba41eb459de9fcb6a631e4b3174d343f36db868e83932b1e14f1df87d9e34d7"
+  },
+  "platform_installers": {
+    "Darwin-arm64": "AWSCLIV2-2.43.1.pkg",
+    "Darwin-x86_64": "AWSCLIV2-2.43.1.pkg",
+    "Linux-aarch64": "awscli-exe-linux-aarch64-2.43.1.zip",
+    "Linux-x86_64": "awscli-exe-linux-x86_64-2.43.1.zip"
+  },
+  "uv": {
+    "Darwin-arm64": [
+      "https://files.pythonhosted.org/packages/26/44/5a8733dd1b2e8d6f9cffd1ff6428a3e11dcc7e146a7657e32cfb8d9fb4a4/uv-0.13.4-py3-none-macosx_11_0_arm64.whl",
+      "95f4eb2b991b53b50ec2b18ab612fca8ba1e7a75a47af0331fb8bcd21da3eb03"
+    ],
+    "Darwin-x86_64": [
+      "https://files.pythonhosted.org/packages/21/f2/0cb77a1ae43959772f8f7873eb1f4061907fbb1694ce55c79b231f639b1d/uv-0.13.4-py3-none-macosx_10_12_x86_64.whl",
+      "b4bbacea78c9db136cd2ec3147cbfd9ed910b4db5e1877109bd74d0e73bb2eaf"
+    ],
+    "Linux-aarch64": [
+      "https://files.pythonhosted.org/packages/f8/39/be14f051bf34a1822d634819890a2d0cba3b69101e633fb7b9f54d7b4020/uv-0.13.4-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl",
+      "e90ab42825587821096cb0d071e387468da38cfa22818c91f9c0b3c0453048e8"
+    ],
+    "Linux-x86_64": [
+      "https://files.pythonhosted.org/packages/4b/a1/de02c0913726728eca56ee258875cbba9c7b0572c63f494fd9f55c7852e3/uv-0.13.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "05e4332791b4d55b6dde8695b7fa6079b26991519f44760887c5dfbd5ca4fe53"
+    ]
+  }
+}
