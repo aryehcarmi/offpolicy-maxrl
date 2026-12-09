@@ -1,0 +1,1 @@
+{"cuda": "12.8", "device": "cuda", "gpu": "NVIDIA A10G", "numpy": "2.2.6", "platform": "Linux-6.8.0-1070-aws-x86_64-with-glibc2.35", "python": "3.12.3", "runtime": {"device": "cuda", "dtype": "float32", "generation_batch": 8, "hourly_usd": 1.0229047619047618, "score_batch": 1}, "torch": "2.8.0+cu128", "transformers": "4.57.1"}
