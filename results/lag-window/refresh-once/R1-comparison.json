@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-08T19:44:20.233921+00:00",
+  "comparison": "Refresh-once minus C, paired across Countdown seeds 101 through 105",
+  "prediction": "Absolute mean paired difference within one percentage point on each endpoint.",
+  "endpoints": [
+    "validation pass@1 at local update 32",
+    "sealed-test pass@1 at 8192 newly acquired candidate responses under the existing sealed protocol"
+  ],
+  "interval": "Report the unweighted mean of five seed differences and two-sided 95% paired-t interval, df=4, in percentage points regardless of direction or width.",
+  "retries": "At most one retry only for infrastructure failure before the first update.",
+  "manifest_file_sha256": {
+    "101": "b19bd6d205528d6a89581b859b5eab5b2e7fcff6efdd99823866ce8d41de9810",
+    "102": "b7307730133be3a76bdc28bee0b9654f5baefc3cfd38785a270d0133a4aee9f4",
+    "103": "a4618b2b43bb386f8daddc35f128d2878ec6e5a97a304068ca7136accad29dd7",
+    "104": "e1a0f01c9c231113e75c610792b39ceba56c0a87cba2c2e26734451d02d92c42",
+    "105": "a93b4d8d1761fd33d22e93c20058d9ed618b1dad74972ff4978d381c11b8bfb4"
+  },
+  "base_commit": "8c2cf188909c1b0429e409076f506292b7038b09"
+}
