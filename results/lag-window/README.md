@@ -2,7 +2,7 @@
 
 - [Test endpoints](test-endpoints.csv) and [paired test comparisons](paired-test-comparisons.csv) report final scores and left-minus-right differences.
 - The [Countdown](countdown/) and [sorting](sorting/) job folders hold the original per-puzzle exports. Countdown covers six arms on seeds 101–105. Sorting covers six arms on seeds 201–205 and an exploratory Fresh control on seeds 201–203.
-- [Validation endpoints](validation-endpoints.csv) and [paired validation comparisons](paired-validation-comparisons.csv) give the corresponding results for the same checkpoints, arms and seeds.
+- [Validation endpoints](validation-endpoints.csv) and [paired validation comparisons](paired-validation-comparisons.csv) give the corresponding results for the same checkpoints, arms and seeds. [Validation curves](validation-curves.csv) report pass@1, pass@8, cumulative training responses and tokens at each of the five saved updates per job.
 
 The 62 available test scores were first opened on December 9, 2026. The 63rd, Countdown seed 105 twice-used Count (R2), finished afterward at 2:51 p.m. Eastern. An evaluation-only recovery used the original update-64 checkpoint after the first evaluation timed out. It recorded zero successes in 4,096 draws.
 
@@ -41,7 +41,7 @@ Fresh at 1e-6 (**added Dec 7, exploratory**) averaged 32.52% test pass@1 and 62.
 
 ## Reproducing the tables
 
-From the repository root, run `python scripts/build_lag_window_release.py` in the project environment. It rebuilds all four CSVs from the per-job exports. Endpoint scores are fractions over 128 validation or 256 test puzzles. Countdown estimates pass@8 without replacement from eight validation draws or 16 test draws per puzzle. Sorting computes exact pass@8 as the mean of `1 − (1 − p)⁸` over puzzles with exact solve probability `p`.
+From the repository root, run `python scripts/build_lag_window_release.py` in the project environment. It rebuilds all five CSVs from the per-job exports. Endpoint scores are fractions over 128 validation or 256 test puzzles. Countdown estimates pass@8 without replacement from eight validation draws or 16 test draws per puzzle. Sorting computes exact pass@8 as the mean of `1 − (1 − p)⁸` over puzzles with exact solve probability `p`.
 
 - **cohort** identifies an endpoint as `frozen comparison`, `added Dec 8` (Refresh-once), or `added Dec 7, exploratory` (Fresh at 1e-6). The comparison tables use the same labels for the arms involved. Comparisons between frozen arms include the primary contrasts named above and secondary contrasts.
 - **evaluation_origin** distinguishes the original evaluation from the recovered evaluation of the same checkpoint. The index records each file’s path, SHA-256 and checkpoint ID.

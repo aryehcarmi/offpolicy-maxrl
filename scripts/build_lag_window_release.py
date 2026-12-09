@@ -1,4 +1,4 @@
-"""Rebuild the final Countdown and sorting endpoint indices and paired comparisons."""
+"""Rebuild the Countdown and sorting endpoints, paired comparisons and validation curves."""
 import csv
 import hashlib
 import json
@@ -45,8 +45,12 @@ def read_endpoint(path, expected_step, n_puzzles):
     panel = tuple((row["puzzle_id"], row["size"]) for row in points)
     if len(panel) != n_puzzles or len({puzzle for puzzle, _ in panel}) != n_puzzles:
         raise ValueError(f"{path}: incomplete or duplicate puzzle IDs")
-    if result["step"] != expected_step or not result["checkpoint_id"].endswith(f"/step-{expected_step:06d}"):
+    # Update zero evaluates the parent checkpoint (Countdown) or the base model (sorting).
+    checkpoint = result["checkpoint_id"]
+    if result["step"] != expected_step or not checkpoint:
         raise ValueError(f"{path}: wrong checkpoint step")
+    if expected_step > 0 and not checkpoint.endswith(f"/step-{expected_step:06d}"):
+        raise ValueError(f"{path}: checkpoint ID disagrees with the recorded update")
     values = {}
     for metric in METRICS.values():
         scores = np.array([row[metric] for row in points], dtype=np.float64)
@@ -85,6 +89,27 @@ def read_split(root, split):
                     "sha256": digest, "path": path.relative_to(root).as_posix(),
                 })
     return index, panels, scores, checkpoints
+
+
+def validation_curves(root, endpoints, panels):
+    rows = []
+    for endpoint in endpoints:
+        directory = (root / endpoint["path"]).parent
+        final_step = endpoint["update"]
+        paths = sorted(directory.glob("*.json"))
+        expected = range(0, final_step + 1, final_step // 4)
+        if [path.name for path in paths] != [f"{step:06d}.json" for step in expected]:
+            raise ValueError(f"{directory}: validation exports differ from the five scheduled updates")
+        for step, path in zip(expected, paths):
+            record, panel, _, digest = read_endpoint(path, step, endpoint["validation_puzzles"])
+            if panel != panels[endpoint["task"]]:
+                raise ValueError(f"{path}: wrong validation panel")
+            rows.append({
+                **endpoint, "update": step, "validation_pass1": record["pass1"], "validation_pass8": record["pass8"],
+                "checkpoint_id": record["checkpoint_id"], "sha256": digest, "path": path.relative_to(root).as_posix(),
+                "training_responses": record["responses"], "training_tokens": record["tokens"],
+            })
+    return rows
 
 
 def puzzle_interval(puzzle_effects, sizes):
@@ -130,6 +155,8 @@ def build(root):
         puzzle_ids[split] = {task: {puzzle for puzzle, _ in panel} for task, panel in panels.items()}
         outputs[f"{split}-endpoints.csv"] = index
         outputs[f"paired-{split}-comparisons.csv"] = comparisons(scores, panels)
+        if split == "validation":
+            outputs["validation-curves.csv"] = validation_curves(root, index, panels)
     if checkpoints["test"] != checkpoints["validation"]:
         raise ValueError("Test and validation checkpoint IDs differ")
     for task in ARMS:
