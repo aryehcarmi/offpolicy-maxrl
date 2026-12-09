@@ -186,6 +186,12 @@ class Relay:
         self.workspace = Path(cfg["workspace"]).resolve()
         self.exports = self.workspace / "exports"
         self.cfg = cfg
+        self.selected_lanes = {}
+        if (root / "aws-backfill.json").is_file():
+            from maxrl.lag_ops import effective_selection
+
+            selected = effective_selection(root, json.loads((root / "selected.json").read_bytes()))
+            self.selected_lanes = {job["id"]: job["lane"] for job in selected["jobs"]}
         self.sources = json.loads((self.workspace / "inventory/sources.json").read_bytes())
         self.states = json.loads((root/"state.json").read_bytes()) if (root/"state.json").exists() else {}
         classes = {"disk": Disk, "modal": ModalVolume, "s3": S3}
@@ -223,13 +229,13 @@ class Relay:
         if receipt.is_file():
             return json.loads(receipt.read_bytes())["files"]
         fresh = ("a3", "a3", "a2", "a1", "a1")[seed-101]
-        lane = fresh if kind == "continuation" else self.cfg["sources"][str(seed)]
-        if lane not in self.targets:
-            return None
-        remote = self.targets[lane]
         arm = {"parent":"Fork", "candidates":"Fork", "count":"C", "old-probes":"Old-probes",
                "continuation":"F32"}[kind]
         job = f"cd-{seed}-{arm}"
+        lane = self.selected_lanes.get(job, fresh if kind == "continuation" else self.cfg["sources"][str(seed)])
+        if lane not in self.targets:
+            return None
+        remote = self.targets[lane]
         status = self.states.get(job, {}).get("status")
         if status not in {"submitted","running","complete","submitting"}:
             return None
@@ -374,7 +380,9 @@ class Relay:
                          "S-match":stale, "M-raw":stale, "F32":fresh, "F160":fresh, "R2":fresh,
                          "Refresh-once":fresh if seed <= 103 else "m3",
                          "Spend-on-training":("m1","m3","m2","m3","m3")[seed-101]}
-            for arm,lane in consumers.items():
+            for arm,default_lane in consumers.items():
+                job = f"cd-{seed}-{arm}"
+                lane = self.selected_lanes.get(job, default_lane)
                 if lane not in self.targets:
                     continue
                 bootstrap = arm in ("Fork","Old-probes")
@@ -396,7 +404,7 @@ class Relay:
                     if original is not None:
                         for name in required:
                             original.update(groups[name])
-                        self.deliver(f"cd-{seed}-{arm}",lane,original)
+                        self.deliver(job,lane,original)
                 except (OSError, KeyError, ValueError, RuntimeError) as exc:
                     errors.append(f"{seed} {arm} {lane}: {exc}")
         if errors:
@@ -407,11 +415,13 @@ TERMINAL = {"complete", "failed", "infra_failure", "numerical_failure", "cancell
 
 
 def can_unseal(root, states):
+    from maxrl.lag_ops import effective_selection
+
     selected = root / "selected.json"
     status = root / "summary.json"
     if not selected.is_file() or not status.is_file():
         return False
-    plan = json.loads(selected.read_bytes())
+    plan = effective_selection(root, json.loads(selected.read_bytes()))
     summary = json.loads(status.read_bytes())
     return bool(plan.get("jobs") and plan.get("mode") != "tonight"
                 and summary.get("terminal") is True and summary.get("mode") == plan["mode"]

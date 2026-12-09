@@ -59,11 +59,14 @@ def test_s3_conditional_writes_and_native_digests(tmp_path, monkeypatch):
         if op == "head-object":
             if key not in objects:
                 raise AwsError("s3api", op, "404")
-            return {"ChecksumSHA256": base64.b64encode(hashlib.sha256(objects[key]).digest()).decode()}
+            digest = hashlib.sha256(objects[key])
+            return {"ChecksumSHA256": base64.b64encode(digest.digest()).decode(), "ETag": digest.hexdigest()}
         if op == "put-object":
             data = Path(get("--body")).read_bytes()
             assert get("--checksum-sha256") == base64.b64encode(hashlib.sha256(data).digest()).decode()
             if "--if-none-match" in args and key in objects:
+                raise AwsError("s3api", op, "PreconditionFailed")
+            if "--if-match" in args and hashlib.sha256(objects[key]).hexdigest() != get("--if-match"):
                 raise AwsError("s3api", op, "PreconditionFailed")
             objects[key] = data
             return {}
@@ -82,6 +85,10 @@ def test_s3_conditional_writes_and_native_digests(tmp_path, monkeypatch):
     with pytest.raises(FileExistsError):
         s.write_json("status/one", {"a": 2})
     s.write_json("status/one", {"a": 2}, immutable=False)
+    s.replace_json("status/one", {"a": 2}, {"a": 3})
+    with pytest.raises(FileExistsError):
+        s.replace_json("status/one", {"a": 2}, {"a": 4})
+    assert s.read_json("status/one") == {"a": 3}
     assert s.list_keys("status/") == ["status/one"]
     with pytest.raises(FileNotFoundError):
         s.read_json("missing")

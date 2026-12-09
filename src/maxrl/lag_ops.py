@@ -5,10 +5,11 @@ import fcntl
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 from collections import defaultdict
-from dataclasses import asdict, dataclass
+from dataclasses import InitVar, asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -21,6 +22,8 @@ PREFERRED = datetime(2026, 12, 8, 22, tzinfo=EAST)
 CUTOFF = datetime(2026, 12, 9, 20, tzinfo=EAST)
 LANES = ("m1", "m2", "m3", "a1", "a2", "a3")
 PARTICIPANT_LANES = ("m3", "a2", "a3")
+AWS_BACKFILL_JOBS = ("cd-103-F32", "cd-103-R2")
+LATE_A3_PAIRS = (("cd-101-F32", "cd-101-R2"), ("cd-102-F32", "cd-102-R2"))
 CAPS = dict(zip(LANES, (214.80, 178.11, 300.0, 120.0, 150.0, 150.0)))
 COMPLETE = {"complete"}
 FAILURES = {"failed", "infra_failure", "numerical_failure", "blocked", "cancelled"}
@@ -39,6 +42,28 @@ class Job:
     priority: int
     task: str = "countdown"
     lr: float | None = None
+    # Some operator releases must follow finished workers even when an
+    # intermediate checkpoint or length schedule is already usable.
+    finish_after: InitVar[tuple] = ()
+
+    def __post_init__(self, finish_after):
+        # The public asdict(Job) shape is part of the original request hash.
+        # Only an explicitly released queue row carries this extra barrier.
+        object.__setattr__(self, "finish_after", tuple(finish_after))
+
+    def record(self):
+        row = asdict(self)
+        if self.finish_after:
+            row["finish_after"] = self.finish_after
+        return row
+
+    @property
+    def deadline(self):
+        return PREFERRED if self.finish_after else CUTOFF
+
+
+def is_aws_backfill(job):
+    return job.lane == "a1" and job.id in AWS_BACKFILL_JOBS
 
 
 def graph(mode="standard", primary=5, efficiency=5, sorting=5):
@@ -168,13 +193,19 @@ def forecast(jobs, lanes, states, now):
             slots[j.lane][idx] = max(slots[j.lane][idx], finish)
         else:
             warnings.append(f"{j.lane}: active GPU with no verified slots")
+    original_aws = [j.id for j in jobs if j.lane == "a1" and not is_aws_backfill(j)]
     pending = [j for j in jobs if j.id not in spans]
     while pending:
         choices = []
         for j in pending:
-            if all(d in spans for d in j.deps):
+            # Reserve the original AWS queue first, including jobs waiting on
+            # another lane. Backfill can then occupy a remaining slot.
+            older = original_aws if is_aws_backfill(j) else ()
+            if all(d in spans for d in (*j.deps, *j.finish_after, *older)):
                 if not slots[j.lane] or any(
                     spans[d][1] is None and not dependency_ready(d, states) for d in j.deps
+                ) or any(spans[d][1] is None for d in j.finish_after) or any(
+                    spans[k][0] is None and states.get(k, {}).get("status") not in TERMINAL for k in older
                 ):
                     choices.append((now, -1, j.seed, j.id, j, False))
                 else:
@@ -182,6 +213,8 @@ def forecast(jobs, lanes, states, now):
                         [
                             min(slots[j.lane]),
                             *(now if dependency_ready(d, states) else spans[d][1] for d in j.deps),
+                            *(spans[d][1] for d in j.finish_after),
+                            *(spans[k][0] for k in older if spans[k][0] is not None),
                         ]
                     )
                     choices.append((begin, j.priority, j.seed, j.id, j, True))
@@ -210,6 +243,22 @@ def forecast(jobs, lanes, states, now):
         prior = max(observed, bounded_number(cfg.get("metered_study_usd", 0)))
         available = min(CAPS[lane], bounded_number(cfg["credit_cap_usd"]))
         if prior + reserve + bounded_number(cfg.get("external_commitment_usd", 0)) > available + 1e-7:
+            if lane == "m3":
+                extension = {j.id for j in jobs if j.finish_after
+                             and states.get(j.id, {}).get("status", "pending") == "pending"}
+                if extension:
+                    base = forecast([j for j in jobs if j.id not in extension], lanes, states, now)
+                    base["spans"].update({key: (None, None) for key in extension})
+                    base["exceptions"].append("Sorting extension exceeds available funds behind the protected work")
+                    return base
+            if lane == "a1":
+                deferred = {j.id for j in jobs if is_aws_backfill(j)
+                            and states.get(j.id, {}).get("status", "pending") == "pending"}
+                if deferred:
+                    base = forecast([j for j in jobs if j.id not in deferred], lanes, states, now)
+                    base["spans"].update({key: (None, None) for key in deferred})
+                    base["exceptions"].append("AWS backfill exceeds available funds behind the original queue")
+                    return base
             warnings.append(f"{lane}: insufficient remaining funds for committed jobs")
     finish = max((span[1] for span in spans.values() if span[1]), default=now)
     return {"finish": finish, "spans": spans, "reserved_usd": dict(reservations), "exceptions": warnings}
@@ -259,18 +308,19 @@ def apply_observations(lanes, states):
             worker_hours=seconds / 3600, representative_updates=len(recent), evaluations=int(validation > 0)
         )
         if observations["worker_hours"] > 0:
-            profiles[(j.lane, j.task, j.arm, j.lr is not None)].append(observations)
+            profiles[(s["lane"], j.task, j.arm, j.lr is not None)].append(observations)
     for (lane, task, arm, tune), observations in profiles.items():
         k = f"{task}/{arm}/{'tune' if tune else 'main'}"
         lanes[lane].setdefault("profiles", {})[k] = max(observations, key=lambda x: x["worker_hours"])
     return lanes
 
 
-def protected_queue(lanes, states, now):
+def protected_queue(lanes, states, now, *, committed=(), admit_lanes=None):
     """Keep commissioned work and admit feasible prespecified blocks on verified lanes."""
-    ordered = graph("upgrade")
+    fixed = {j.id: j for j in committed}
+    ordered = [fixed.get(j.id, j) for j in graph("upgrade")]
     by_id = {j.id: j for j in ordered}
-    selected = set()
+    selected = set(fixed)
 
     def include(key, target):
         if key in target:
@@ -280,7 +330,7 @@ def protected_queue(lanes, states, now):
             include(dep, target)
 
     for key, state in states.items():
-        if key in by_id and (
+        if admit_lanes is None and key in by_id and (
             state.get("started_at")
             or state.get("deferral_reason")
             or state.get("remote_authorized")
@@ -318,6 +368,8 @@ def protected_queue(lanes, states, now):
             include(key, candidate)
         extra = candidate - selected
         if not extra:
+            continue
+        if admit_lanes is not None and any(by_id[k].lane not in admit_lanes for k in extra):
             continue
         if any(not lanes.get(by_id[k].lane, {}).get("slots") for k in extra):
             continue
@@ -418,12 +470,151 @@ def noon_exceptions(root, lanes, states, now):
     return issues
 
 
-def select_queue(root, lanes, states, now):
+def late_admission_approved(root, selection_sha, lane, fingerprint):
+    if lane != "a3" or not fingerprint:
+        return False
+    return read_json(root / "late-admission" / "a3.json") == {
+        "lane": lane, "selection_sha256": selection_sha, "account_fingerprint": fingerprint,
+        "jobs": [job for pair in LATE_A3_PAIRS for job in pair],
+    }
+
+
+def complete_late_a3_pairs(ids):
+    first, second = LATE_A3_PAIRS
+    return tuple(ids) in (first, second, first + second)
+
+
+def _prior_selection_rows(root, selected):
+    rows = list(selected.get("jobs", ()))
+    for lane in PARTICIPANT_LANES:
+        addition = read_json(root / "capacity-additions" / (lane + ".json"))
+        if addition is None:
+            continue
+        extra = addition["jobs"]
+        if (
+            addition["selection_sha256"] != payload_hash(selected)
+            or addition["lane"] != lane
+            or any(job["lane"] == lane for job in rows)
+            or not extra or any(job["lane"] != lane for job in extra)
+        ):
+            raise ValueError(f"{lane}: capacity addition conflicts with original selection")
+        rows.extend(extra)
+    backfill = read_json(root / "aws-backfill.json")
+    if backfill is not None:
+        expected = {"selection_sha256": payload_hash(selected), "from_lane": "a2", "to_lane": "a1",
+                    "jobs": list(AWS_BACKFILL_JOBS)}
+        if backfill != expected or any(j["lane"] == "a2" or j["id"] in AWS_BACKFILL_JOBS for j in rows):
+            raise ValueError("AWS backfill conflicts with the frozen allocation")
+        ids = {j["id"] for j in rows}
+        for j in graph("late"):
+            if j.id in AWS_BACKFILL_JOBS:
+                if not ids.issuperset(j.deps):
+                    raise ValueError("AWS backfill is missing its original prerequisites")
+                rows.append({**j.record(), "lane": "a1"})
+    return rows
+
+
+def sorting_extension_jobs():
+    return [j for j in graph("upgrade") if j.task == "sorting" and j.seed in (204, 205)]
+
+
+def sorting_extension_receipt(root, selected, prior_plan_sha256):
+    """Bind the two complete prespecified sorting blocks to the prior private lane plan."""
+    return _sorting_extension_receipt(selected, _prior_selection_rows(root, selected), prior_plan_sha256)
+
+
+def _sorting_extension_receipt(selected, rows, prior_plan_sha256):
+    if not isinstance(prior_plan_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", prior_plan_sha256):
+        raise ValueError("Missing prior m3 plan digest")
+    prior = [row["id"] for row in rows if row["lane"] == "m3"]
+    expected = [j.id for j in graph("late", sorting=3) if j.lane == "m3"]
+    extra = [j.id for j in sorting_extension_jobs()]
+    if prior != expected or set(extra).intersection(row["id"] for row in rows):
+        raise ValueError("Sorting extension conflicts with earlier assignments")
+    return {
+        "lane": "m3", "selection_sha256": payload_hash(selected), "prior_order": prior,
+        "jobs": extra, "prior_plan_sha256": prior_plan_sha256, "finish_by": PREFERRED.isoformat(),
+    }
+
+
+def effective_selection(root, selected):
+    """Read the original selection and its authorized additions in submission order."""
+    rows = _prior_selection_rows(root, selected)
+    extension = read_json(root / "sorting-extension-m3.json")
+    if extension is not None:
+        if not isinstance(extension, dict):
+            raise ValueError("Invalid sorting extension release")
+        expected = _sorting_extension_receipt(selected, rows, extension.get("prior_plan_sha256"))
+        if extension != expected:
+            raise ValueError("Sorting extension differs from the paired release")
+        rows.extend({**j.record(), "finish_after": expected["prior_order"]} for j in sorting_extension_jobs())
+    return {**selected, "jobs": rows} if len(rows) != len(selected.get("jobs", ())) else selected
+
+
+def recovered_queue(root, frozen, lanes, states, now, dispatch):
+    jobs = [Job(**j) for j in effective_selection(root, frozen)["jobs"]]
+    occupied = {j.lane for j in jobs}
+    for j in jobs:
+        if is_aws_backfill(j):
+            occupied.add("a2")
+            if states.get(j.id, {}).get("lane") not in (None, "a1"):
+                raise ValueError(f"{j.id}: already assigned on another account")
+    verified = {}
+    if frozen.get("mode") in {"late", "unavailable"} and frozen.get("at") and now < CUTOFF:
+        frozen_at = datetime.fromisoformat(frozen["at"])
+        for lane in PARTICIPANT_LANES:
+            if lane in occupied or not lanes.get(lane, {}).get("slots"):
+                continue
+            receipt = read_json(root / "noon" / (lane + ".json"), {})
+            if receipt.get("status") == "verified" and receipt.get("verified_at"):
+                checked = datetime.fromisoformat(receipt["verified_at"])
+                if not frozen_at < checked <= now:
+                    continue
+                if checked > NOON:
+                    seen = receipt.get("seen_at")
+                    if (
+                        not seen or not now - timedelta(minutes=30) <= datetime.fromisoformat(seen) <= now
+                        or now - checked > timedelta(minutes=30)
+                        or not late_admission_approved(
+                            root, payload_hash(frozen), lane, receipt.get("account_fingerprint")
+                        )
+                    ):
+                        continue
+                verified[lane] = receipt
+    if verified and not read_json(root / "summary.json", {}).get("terminal"):
+        candidates, _ = protected_queue(
+            lanes, states, now, committed=jobs, admit_lanes=verified
+        )
+        for lane, receipt in verified.items():
+            extra = [j for j in candidates if j.lane == lane]
+            if not extra:
+                continue
+            checked = receipt["verified_at"]
+            identity = {}
+            if datetime.fromisoformat(checked) > NOON:
+                pair_ids = [j.id for j in extra]
+                if not complete_late_a3_pairs(pair_ids) or any(
+                    states.get(k, {}).get("lane") not in (None, lane) for k in pair_ids
+                ):
+                    raise ValueError("Late admission conflicts with the paired AWS allocation")
+                identity = {"account_fingerprint": receipt["account_fingerprint"]}
+            if dispatch:
+                # tick holds the controller lock. Existing lanes, requests and
+                # the selection digest accepted by the remote kits stay fixed.
+                write_json(root / "capacity-additions" / (lane + ".json"), {
+                    "lane": lane, "verified_at": checked, "selection_sha256": payload_hash(frozen),
+                    "jobs": [j.record() for j in extra], **identity,
+                })
+            jobs.extend(extra)
+    return jobs, forecast(jobs, lanes, states, now)
+
+
+def select_queue(root, lanes, states, now, *, dispatch=False):
     awaiting = capacity_evidence(root, lanes)
     frozen = read_json(root / "selected.json")
     if frozen:
-        jobs = [Job(**j) for j in frozen["jobs"]]
-        return frozen["mode"], jobs, forecast(jobs, lanes, states, now), awaiting
+        jobs, schedule = recovered_queue(root, frozen, lanes, states, now, dispatch)
+        return frozen["mode"], jobs, schedule, awaiting
     if now < NOON and awaiting:
         jobs, schedule = protected_queue(lanes, states, now)
         return "preplan", jobs, schedule, awaiting
@@ -452,6 +643,7 @@ def dependency_ready(key, states):
 def readiness(j, states, lanes, now):
     return (
         all(dependency_ready(d, states) for d in j.deps)
+        and all(states.get(d, {}).get("status") in COMPLETE for d in j.finish_after)
         and states.get(j.id, {}).get("status", "pending") == "pending"
         and lanes.get(j.lane, {}).get("slots", 0) > 0
     )
@@ -522,8 +714,13 @@ def lookup_manifest(config, job, *, check_transfer=True):
     binding = config.get("bindings", {}).get(job.id)
     if binding is None:
         return None
-    if check_transfer and any(not Path(path).is_file() for path in binding.get("requires_transfer", [])):
-        return None
+    if check_transfer:
+        for required in binding.get("requires_transfer", []):
+            path = Path(required)
+            if is_aws_backfill(job) and path.parts[-3:] == ("ready", "a2", job.id + ".json"):
+                path = path.parent.parent / "a1" / path.name
+            if not path.is_file():
+                return None
     if job.arm == "smoke":
         return {k: binding[k] for k in ("checkpoint", "rows") if k in binding}
     manifest = json.loads(Path(binding["path"]).read_text())
@@ -652,14 +849,14 @@ def reserve_and_submit(root, config, states, j, now, hours, binding):
     s = states.setdefault(j.id, {"attempt": 1, "attempts": []})
     ceiling = 86400 - 120
     timeout = min(ceiling, math.ceil(hours * 3600))
-    if timeout < hours * 3600 or now + timedelta(seconds=timeout) > CUTOFF:
+    if timeout < hours * 3600 or now + timedelta(seconds=timeout) > j.deadline:
         return False
     request = {
         "job": j.id,
         "attempt": s["attempt"],
         "code_sha256": lane.get("code_sha256", config["code_sha256"]),
         "hourly_usd": lane["hourly_usd"],
-        "finish_by": CUTOFF.isoformat(),
+        "finish_by": j.deadline.isoformat(),
         "timeout_seconds": timeout,
         **binding,
     }
@@ -721,18 +918,18 @@ def tick(root, config, *, dispatch=False):
 
         billing = refresh(root, lanes, now)
         apply_billing(lanes, billing)
-        mode, jobs, _, awaiting_capacity = select_queue(root, lanes, states, now)
+        mode, jobs, _, awaiting_capacity = select_queue(root, lanes, states, now, dispatch=dispatch)
         if dispatch and mode != "preplan" and not (root / "selected.json").exists():
             write_json(
                 root / "selected.json",
-                {"mode": mode, "jobs": [asdict(j) for j in jobs], "at": now.isoformat()},
+                {"mode": mode, "jobs": [j.record() for j in jobs], "at": now.isoformat()},
             )
         for j in jobs:
             prior = states.get(j.id, {})
             if (
                 prior.get("status") == "blocked"
                 and prior.get("reason", "").startswith("failed prerequisites:")
-                and all(states.get(d, {}).get("status") not in FAILURES for d in j.deps)
+                and all(states.get(d, {}).get("status") not in FAILURES for d in (*j.deps, *j.finish_after))
             ):
                 states[j.id] = {**prior, "status": "pending", "lane": j.lane,
                                 "attempt": prior.get("attempt") or 1, "attempts": prior.get("attempts", [])}
@@ -744,7 +941,8 @@ def tick(root, config, *, dispatch=False):
                 for d in j.deps
                 if states.get(d, {}).get("status") in FAILURES and not dependency_ready(d, states)
             ]
-            if failed or now >= CUTOFF:
+            failed.extend(d for d in j.finish_after if states.get(d, {}).get("status") in FAILURES and d not in failed)
+            if failed or now >= j.deadline:
                 states[j.id] = {
                     **prior,
                     "status": "blocked",
@@ -765,6 +963,11 @@ def tick(root, config, *, dispatch=False):
                 active[s["lane"]] += 1
         ready, waiting = [], []
         for j in jobs:
+            if is_aws_backfill(j) and any(
+                states.get(older.id, {}).get("status", "pending") in {"pending", "blocked", "submitting"}
+                for older in jobs if older.lane == "a1" and not is_aws_backfill(older)
+            ):
+                continue
             if lanes.get(j.lane, {}).get("provider") == "exchange":
                 # The recipient owns verified retries under the original request
                 # and all local dependency/slot admission once its plan is frozen.
@@ -780,7 +983,7 @@ def tick(root, config, *, dispatch=False):
                 continue
             start, end = schedule["spans"].get(j.id, (None, None))
             cfg = lanes[j.lane]
-            if not start or not end or start > now or end > CUTOFF or active[j.lane] >= cfg["slots"]:
+            if not start or not end or start > now or end > j.deadline or active[j.lane] >= cfg["slots"]:
                 continue
             if any(w.startswith(j.lane + ": insufficient") for w in schedule["exceptions"]):
                 problems.append(f"{j.id}: funds reserved for the planned queue exceed verified cap")
@@ -849,6 +1052,9 @@ def tick(root, config, *, dispatch=False):
                 for k, s in states.items()
             },
         )
+        for j in jobs:
+            if j.finish_after:
+                summary["jobs"].setdefault(j.id, {"status": "pending", "lane": j.lane})
         write_json(root / "summary.json", summary)
         return summary
 
@@ -867,7 +1073,7 @@ def main():
     if args.action == "graph":
         print(
             json.dumps(
-                [asdict(j) for j in graph(args.mode, sorting=3 if args.mode == "late" else 5)], indent=2
+                [j.record() for j in graph(args.mode, sorting=3 if args.mode == "late" else 5)], indent=2
             )
         )
         return
@@ -898,7 +1104,7 @@ def main():
         apply_billing(lanes, read_json(args.root / "billing.json", {}))
         mode, jobs, schedule, awaiting = select_queue(args.root, lanes, states, now)
         schedule["exceptions"] += noon_exceptions(args.root, lanes, states, now)
-        output = dict(mode=mode, jobs=[asdict(j) for j in jobs], awaiting_capacity=awaiting, **schedule)
+        output = dict(mode=mode, jobs=[j.record() for j in jobs], awaiting_capacity=awaiting, **schedule)
         print(json.dumps(output, default=str, indent=2))
     elif args.action == "verify":
         for j in graph("upgrade"):

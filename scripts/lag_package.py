@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from urllib.parse import urlsplit
 import zipfile
 
 from maxrl.lag_ops import CAPS
@@ -23,7 +24,22 @@ PACKAGES = {
     "sampling-and-sorting": (["m3", "a2"], "lag-window-sampling"),
     "orchestration-and-analysis": (["a3"], "lag-window-operations"),
 }
-REPOSITORY = "https://github.com/aryehcarmi/offpolicy-maxrl.git"
+ENGINE_COMMIT = "a14171ec59b83a92a8f4a934d971d7fbe94342bc"
+
+
+def repository_url():
+    remote = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=REPO, text=True).strip()
+    if remote.startswith("git@github.com:"):
+        path = remote.removeprefix("git@github.com:")
+    else:
+        parsed = urlsplit(remote)
+        if parsed.scheme not in {"https", "ssh"} or parsed.hostname != "github.com":
+            raise ValueError("Set origin to the GitHub repository before building a publication kit")
+        path = parsed.path.lstrip("/")
+    owner, separator, name = path.partition("/")
+    if not separator or not owner or not name or "/" in name:
+        raise ValueError("Expected a GitHub origin with an owner and repository name")
+    return f"https://github.com/{owner}/{name}"
 
 
 def pack_json(obj):
@@ -124,16 +140,11 @@ def inputs(work, installers):
 def build(work, installers):
     cfg, hub, releases, common = inputs(work, installers)
     hand = work / "handoff"
-    engine = subprocess.check_output(
-        ["git", "rev-parse", "refs/remotes/origin/lag-window-engine"],
-        cwd=REPO,
-        text=True,
-    ).strip()
     # Only explicit experiment source and tests outside the engine commit belong to
     # the publication layer. Common runtime dependencies are supplied separately.
     versioned = set(
         subprocess.check_output(
-            ["git", "ls-tree", "-r", "--name-only", engine], cwd=REPO, text=True
+            ["git", "ls-tree", "-r", "--name-only", ENGINE_COMMIT], cwd=REPO, text=True
         ).splitlines()
     )
     new = sorted(
@@ -142,6 +153,7 @@ def build(work, installers):
         for p in REPO.glob(prefix + "*")
         if p.is_file() and str(p.relative_to(REPO)) not in versioned
     )
+    repository = repository_url()
     checks = {}
     for name, (lanes, branch) in PACKAGES.items():
         source = io.BytesIO()
@@ -168,10 +180,10 @@ def build(work, installers):
                 for k in lanes
             },
             releases=releases,
-            engine_commit=engine,
+            engine_commit=ENGINE_COMMIT,
             base_commit=cfg["base_commit"],
             branch=branch,
-            repository=REPOSITORY,
+            repository=repository,
             source_zip=source_name,
             invite_filename=name + "-invitation.json",
         )
@@ -181,7 +193,6 @@ def build(work, installers):
             "Place the matching invitation beside run.py if supplied. Follow README.md and run "
             "`python3 run.py start` now (Windows PowerShell with Ubuntu in WSL2: `.\\run.cmd start`). "
             "Have the recipient sign in to their own accounts and confirm available credits. "
-            "The deadline to start is Monday, December 7, 2026 at noon Eastern. "
             "Use the supplied implementation and follow the experiment specification. "
             "Publish only the assigned source package when authorized.\n"
         )

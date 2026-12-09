@@ -10,6 +10,7 @@ import shlex
 import subprocess
 import tarfile
 import tempfile
+from functools import partial
 from pathlib import Path
 
 from .lag_ops_worker import payload_hash, validate_request
@@ -289,7 +290,8 @@ def verify_recovery(cfg, request, bucket, prefix, get):
 
 
 def status(cfg, request):
-    items = handles(cfg, request)
+    monitor_cfg = {**cfg, "profile": cfg["monitor_profile"]} if cfg.get("monitor_profile") else cfg
+    items = handles(monitor_cfg, request)
     result = {}
     if items:
         result.update(
@@ -303,19 +305,19 @@ def status(cfg, request):
         base = s3.path.lstrip("/").rstrip("/")
         with tempfile.TemporaryDirectory() as temp:
 
-            def get(relative):
+            def get(read_cfg, relative):
                 key = f"{base}/{relative}"
                 desc = aws(
-                    cfg, "s3api", "list-objects-v2", "--bucket", s3.netloc, "--prefix", key, "--max-keys", "1"
+                    read_cfg, "s3api", "list-objects-v2", "--bucket", s3.netloc, "--prefix", key, "--max-keys", "1"
                 )
                 if not any(x["Key"] == key for x in desc.get("Contents", [])):
                     return None
                 path = Path(temp) / "response"
-                aws(cfg, "s3api", "get-object", "--bucket", s3.netloc, "--key", key, str(path))
+                aws(read_cfg, "s3api", "get-object", "--bucket", s3.netloc, "--key", key, str(path))
                 return json.loads(path.read_text())
 
             for name in ("started", "status", "receipt"):
-                rec = get(f"control/{request['job']}/{request['attempt']}/{name}.json")
+                rec = get(monitor_cfg, f"control/{request['job']}/{request['attempt']}/{name}.json")
                 if rec is not None:
                     result[name] = rec
             if result.get("alive") is False and "receipt" not in result:
@@ -329,7 +331,9 @@ def status(cfg, request):
                 }:
                     result["infrastructure_failure"] = True
                     if request["attempt"] == 1:
-                        result["verified_checkpoint"] = verify_recovery(cfg, request, s3.netloc, base, get)
+                        result["verified_checkpoint"] = verify_recovery(
+                            cfg, request, s3.netloc, base, partial(get, cfg)
+                        )
         return result
     ctl = Path(cfg["controller_root"]) / "control" / request["job"] / str(request["attempt"])
     for name in ("started", "status", "receipt"):

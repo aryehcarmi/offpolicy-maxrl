@@ -1,0 +1,3 @@
+split,n,mean_pp,lower95_pp,upper95_pp,point_estimate_within_one_pp,interval_entirely_within_one_pp
+validation,5,0.17578125,-0.950009731521545,1.301572231521545,True,False
+test,5,0.2392578125,-0.5083388415149681,0.9868544665149681,True,True

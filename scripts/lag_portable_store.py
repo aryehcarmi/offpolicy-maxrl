@@ -220,11 +220,13 @@ class Store:
             raise FileExistsError(f"Immutable exchange object conflicts: {key}")
         return True
 
-    def _put_cloud(self, key, path, expected, immutable):
+    def _put_cloud(self, key, path, expected, immutable, *, match_etag=None):
         if immutable and self._existing(key, expected):
             return
         full = self.prefix + "/" + key
         cond = ("--if-none-match", "*") if immutable else ()
+        if match_etag is not None:
+            cond = ("--if-match", match_etag)
         encoded = base64.b64encode(bytes.fromhex(expected)).decode()
         try:
             if path.stat().st_size <= 5 * (1 << 30):
@@ -343,6 +345,28 @@ class Store:
             path = Path(tmp) / "payload.json"
             path.write_bytes(canonical(value))
             return self.put_file(key, path, immutable=immutable)
+
+    def replace_json(self, key, previous, value):
+        """Replace the expected mailbox revision without racing another publisher."""
+        key = relative(key)
+        if self.bucket:
+            head = self._head(key)
+            digest = base64.b64encode(hashlib.sha256(canonical(previous)).digest()).decode()
+            if head is None or head.get("ChecksumSHA256") != digest:
+                raise FileExistsError(f"Exchange object changed before replacement: {key}")
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "payload.json"
+                path.write_bytes(canonical(value))
+                self._put_cloud(key, path, file_digest(path), False, match_etag=head["ETag"])
+        else:
+            import fcntl
+
+            path = self._path(key)
+            with (path.parent / ".exchange-compare.lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                if path.read_bytes() != canonical(previous):
+                    raise FileExistsError(f"Exchange object changed before replacement: {key}")
+                self.write_json(key, value, immutable=False)
 
     def put_tree(self, key, directory):
         key = relative(key)

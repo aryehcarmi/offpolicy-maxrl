@@ -146,6 +146,42 @@ def test_staggered_early_admission_then_complete_capacity_freeze(tmp_path, stage
     assert len(submitted) == len(set(submitted))
 
 
+def test_early_empty_assignment_admits_only_verified_protected_lane_once(tmp_path, staged_controller):
+    cfg, when, register, submitted = staged_controller
+    for lane in ops.PARTICIPANT_LANES:
+        register(lane, "unavailable")
+    ops.tick(tmp_path, cfg, dispatch=True)
+    frozen = ops.read_json(tmp_path / "selected.json")
+    assert frozen["mode"] == "late" and not any(j["lane"] == "m3" for j in frozen["jobs"])
+    when[0] = ops.NOON - timedelta(minutes=5)
+    register("m3")
+    when[0] = ops.NOON + timedelta(minutes=1)  # The hub can poll after verification.
+    preview = ops.tick(tmp_path, cfg)
+    assert "sort-calibrate" in preview["ready"] and not (tmp_path / "capacity-additions").exists()
+    cfg["lanes"]["m3"]["credit_cap_usd"] = 1
+    ops.tick(tmp_path, cfg, dispatch=True)
+    assert not (tmp_path / "capacity-additions").exists()
+    cfg["lanes"]["m3"]["credit_cap_usd"] = 300
+    ops.tick(tmp_path, cfg, dispatch=True)
+    assert "sort-calibrate" in submitted and ops.read_json(tmp_path / "selected.json") == frozen
+    combined = ops.effective_selection(tmp_path, frozen)["jobs"]
+    assert combined[:len(frozen["jobs"])] == frozen["jobs"]
+    extra = combined[len(frozen["jobs"]):]
+    assert len(extra) == 28 and all(j["lane"] == "m3" and j["priority"] < 8 for j in extra)
+    assert {j["seed"] for j in extra if j["id"].startswith("sort-20")} == {201, 202, 203}
+    addition = tmp_path / "capacity-additions/m3.json"
+    original = addition.read_bytes()
+    when[0] += timedelta(minutes=1)
+    register("a2")  # First verified after noon, even though its assignment was empty.
+    register("m3", "unavailable")
+    ops.tick(tmp_path, cfg, dispatch=True)
+    assert not (tmp_path / "capacity-additions/a2.json").exists()
+    assert addition.read_bytes() == original and submitted.count("sort-calibrate") == 1
+    different = {**frozen, "at": when[0].isoformat()}
+    with pytest.raises(ValueError, match="conflicts with original"):
+        ops.effective_selection(tmp_path, different)
+
+
 def test_exact_noon_freezes_without_missing_lane_and_keeps_existing_work(tmp_path, staged_controller):
     cfg, when, register, submitted = staged_controller
     register("a2")
@@ -179,6 +215,65 @@ def test_exact_noon_freezes_without_missing_lane_and_keeps_existing_work(tmp_pat
     assert any("a3: missed noon start" in w and "after" in w for w in replay["exceptions"])
     assert ops.read_json(tmp_path / "selected.json") == frozen
     assert len(submitted) == len(set(submitted)) and "cd-101-F32" not in submitted
+
+
+def test_aws_backfill_keeps_bindings_and_reserves_the_original_queue(tmp_path, staged_controller):
+    from dataclasses import asdict, replace
+
+    cfg, when, register, submitted = staged_controller
+    canonical = {j.id: j for j in ops.graph("late")}
+    older = ["smoke", "cd-103-Fork", "cd-105-Fork", "cd-105-C"]
+    frozen = {"mode": "late", "at": when[0].isoformat(), "jobs": [asdict(canonical[i]) for i in older]}
+    write_json(tmp_path / "selected.json", frozen)
+    backfill = {"selection_sha256": payload_hash(frozen), "from_lane": "a2", "to_lane": "a1",
+                "jobs": list(ops.AWS_BACKFILL_JOBS)}
+    write_json(tmp_path / "aws-backfill.json", backfill)
+    cfg["lanes"]["a1"]["slots"] = 2
+    when[0] += timedelta(minutes=5)
+    register("a2")
+    fork = "cd-103-Fork"
+    first, second = ops.AWS_BACKFILL_JOBS
+    rows = ops.effective_selection(tmp_path, ops.read_json(tmp_path / "selected.json"))["jobs"]
+    assert [r["id"] for r in rows] == [*older, first, second]
+    for job in (first, second):
+        actual = next(r for r in rows if r["id"] == job)
+        assert payload_hash(actual) == payload_hash(asdict(replace(canonical[job], lane="a1")))
+        old_gift = tmp_path / "ready/a2" / (job + ".json")
+        gift = tmp_path / "ready/a1" / (job + ".json")
+        cfg["bindings"][job]["requires_transfer"] = [str(old_gift)]
+        write_json(old_gift, {})
+        assert ops.lookup_manifest(cfg, ops.Job(**actual)) is None
+        write_json(gift, {})
+        assert payload_hash(ops.lookup_manifest(cfg, ops.Job(**actual))["manifest"]) == cfg["bindings"][job]["sha256"]
+    # Spare capacity cannot jump an original job whose input is still transferring.
+    missing = tmp_path / "ready/a1/cd-105-C.json"
+    cfg["bindings"]["cd-105-C"]["requires_transfer"] = [str(missing)]
+    ops.tick(tmp_path, cfg, dispatch=True)
+    assert submitted == []
+    assert not (tmp_path / "capacity-additions/a2.json").exists()
+    write_json(missing, {})
+    ops.tick(tmp_path, cfg, dispatch=True)
+    assert submitted == ["cd-105-C", first]
+    assert ops.read_json(tmp_path / "state.json")[first]["lane"] == "a1"
+    # Never consume carried-over budget reserved for earlier work.
+    jobs = [ops.Job(**r) for r in rows]
+    states = {j: {"status": "complete"} for j in ("smoke", fork, "cd-105-Fork")}
+    cfg["lanes"]["a1"]["credit_cap_usd"] = 8
+    schedule = ops.forecast(jobs, cfg["lanes"], states, when[0])
+    assert schedule["spans"]["cd-105-C"][0] == when[0]
+    assert schedule["spans"][first] == schedule["spans"][second] == (None, None)
+    assert not any(issue.startswith("a1: insufficient") for issue in schedule["exceptions"])
+    # With one original waiting on a transfer from another lane, forecast reserves
+    # its place even when a ready backfill could occupy an idle slot.
+    cfg["lanes"]["a1"]["credit_cap_usd"] = ops.CAPS["a1"]
+    states.pop("cd-105-Fork")
+    schedule = ops.forecast(jobs, cfg["lanes"], states, when[0])
+    assert schedule["spans"][first][0] >= schedule["spans"]["cd-105-C"][0] > when[0]
+    with pytest.raises(ValueError, match="already assigned"):
+        ops.select_queue(tmp_path, cfg["lanes"], {first: {"lane": "a2"}}, when[0])
+    write_json(tmp_path / "aws-backfill.json", {**backfill, "jobs": [first, "cd-103-F160"]})
+    with pytest.raises(ValueError, match="conflicts"):
+        ops.effective_selection(tmp_path, frozen)
 
 
 def test_unavailable_earlier_seed_cannot_displace_other_protected_work():
@@ -548,6 +643,65 @@ def test_timer_dispatches_before_background_relay(monkeypatch, tmp_path):
     monkeypatch.setattr(timer.subprocess, "run", lambda argv, **kw: events.append(argv))
     timer.supervise(tmp_path)
     assert events == ["tick", ["launchctl", "kickstart", "gui/test/relay"]]
+
+
+@pytest.mark.parametrize("monitor_profile", [None, "monitor"])
+def test_aws_status_routes_operational_reads_and_recovery(monkeypatch, monitor_profile):
+    from pathlib import Path
+    from maxrl import lag_ops_aws as cloud
+
+    cfg = {"profile": "owner", "s3_workspace": "s3://study/prefix"}
+    if monitor_profile:
+        cfg["monitor_profile"] = monitor_profile
+    calls = []
+
+    def aws(reader, service, operation, *args):
+        profile = reader["profile"]
+        if service == "ec2":
+            assert operation == "describe-instances" and profile == (monitor_profile or "owner")
+            return {"Reservations": [{"Instances": [{
+                "InstanceId": "i-1", "State": {"Name": "terminated"},
+                "StateReason": {"Code": "Server.InternalError"},
+            }]}]}
+        assert service == "s3api"
+        flag = "--prefix" if operation == "list-objects-v2" else "--key"
+        key = args[args.index(flag) + 1]
+        calls.append((operation, key))
+        assert profile == ((monitor_profile or "owner") if "/control/" in key else "owner")
+        if operation == "list-objects-v2":
+            return {"Contents": [] if key.endswith("/receipt.json") else [{"Key": key}]}
+        assert operation == "get-object"
+        Path(args[-1]).write_text("{}")
+        return {}
+
+    def recovery(reader, request, bucket, prefix, get):
+        assert reader["profile"] == "owner"
+        assert get("jobs/cd-101-C/resume.json") == {}
+        return "verified"
+
+    monkeypatch.setattr(cloud, "aws", aws)
+    monkeypatch.setattr(cloud, "verify_recovery", recovery)
+    result = cloud.status(cfg, {"job": "cd-101-C", "attempt": 1})
+    assert result == {"handle": "i-1", "alive": False, "started": {}, "status": {},
+                      "infrastructure_failure": True, "verified_checkpoint": "verified"}
+    assert ("get-object", "prefix/jobs/cd-101-C/resume.json") in calls
+    assert cfg["profile"] == "owner"
+
+
+def test_aws_status_propagates_monitor_permission_errors(monkeypatch):
+    import subprocess
+    from maxrl import lag_ops_aws as cloud
+
+    calls = []
+
+    def denied(reader, *args):
+        calls.append(reader["profile"])
+        raise subprocess.CalledProcessError(1, args, stderr="AccessDenied")
+
+    monkeypatch.setattr(cloud, "aws", denied)
+    with pytest.raises(subprocess.CalledProcessError):
+        cloud.status({"profile": "owner", "monitor_profile": "monitor"}, {"job": "cd-101-C", "attempt": 1})
+    assert calls == ["monitor"]
 
 
 def test_aws_recovery_checks_bound_manifest_and_full_object_checksums(monkeypatch):

@@ -362,6 +362,129 @@ def test_missing_recipient_has_zero_slots_and_excluded_lane_can_exit(tmp_path, m
     assert ctrl.run_lane(tmp_path / "recipient", "a3", {"provider": "aws"}, store, None, {}, ops.NOON)
 
 
+def test_pre_noon_capacity_addition_replaces_only_the_empty_allocation(tmp_path, monkeypatch):
+    lane = "m3"
+    root = tmp_path / "hub"
+    recipient = tmp_path / "kit"
+    desc = {"root": str(tmp_path / "mail")}
+    store = ctrl.store_for(desc)
+    cfg = {"base_commit": BASE, "lanes": {lane: config(lane, desc)}, "bindings": {}}
+    original = {"mode": "late", "jobs": [], "at": (ops.NOON - timedelta(hours=1)).isoformat()}
+    write_json(root / "selected.json", original)
+    assert ctrl.publish_plans(root, cfg, {}, [], {"spans": {}}) == []
+    empty = store.read_json("control/plan.json")
+
+    job = next(j for j in ops.graph("late") if j.id == "sort-calibrate")
+    manifest = dict(task=job.task, arm=job.arm, seed=job.seed, base_commit=BASE, inputs={})
+    manifest_path = root / "calibrate.json"
+    write_json(manifest_path, manifest)
+    cfg["bindings"][job.id] = {"path": str(manifest_path), "sha256": payload_hash(manifest)}
+    cfg["lanes"][lane]["slots"] = 1
+    verified = ops.NOON - timedelta(minutes=15)
+    spans = {"spans": {job.id: (verified, verified + timedelta(hours=2))}}
+    states = {"smoke": {"status": "complete"}}
+    assert ctrl.publish_plans(root, cfg, states, [job], spans)
+    assert store.read_json("control/plan.json") == empty
+    write_json(root / "capacity-additions" / (lane + ".json"), {
+        "lane": lane, "selection_sha256": payload_hash(original),
+        "verified_at": verified.isoformat(), "jobs": [asdict(job)],
+    })
+    assert ctrl.publish_plans(root, cfg, states, [job], spans) == []
+    assert store.read_json(f"control/plan-history/{payload_hash(empty)}.json") == empty
+    plan = store.read_json("control/plan.json")
+    assert plan["order"] == [job.id] and plan["slots"] == 1
+    assert ctrl.publish_plans(root, cfg, states, [job], spans) == []
+    assert ctrl.publish_plans(root, cfg, {}, [], {"spans": {}})
+    assert store.read_json("control/plan.json") == plan
+
+    launches = []
+    def submit(action, native, req):
+        if action == "submit":
+            launches.append(ops.read_json(req)["job"])
+        return {"handle": "modal-worker"}
+
+    monkeypatch.setattr(ops, "adapter", submit)
+    monkeypatch.setattr(ctrl, "trigger_transfer", lambda *a: None)
+    write_json(ctrl.install_receipt(recipient, lane, job.id), {})
+    native = {**cfg["lanes"][lane], "provider": "modal"}
+    state = {}
+    for _ in range(2):
+        ctrl.run_lane(recipient, lane, native, store, checked(lane), state, verified)
+    assert launches == [job.id]
+
+
+def test_late_aws_capacity_releases_only_approved_funded_pairs(tmp_path, monkeypatch):
+    root = tmp_path / "hub"
+    lane = "a3"
+    mail = {"root": str(tmp_path / "exchange")}
+    cfg = {"base_commit": BASE, "lanes": {lane: config(lane, mail)}, "bindings": {}}
+    store = ctrl.store_for(mail)
+    clock = ops.NOON + timedelta(hours=2)
+    monkeypatch.setattr(ctrl, "now_utc", lambda: clock)
+    first, second = ops.LATE_A3_PAIRS
+    ordered = list(first + second)
+    jobs = ops.graph("late")
+    original = [j for j in jobs if j.id in ("smoke", "cd-101-Fork", "cd-102-Fork")]
+    states = {j.id: {"status": "complete", "lane": j.lane} for j in original}
+    frozen = {"mode": "late", "jobs": [asdict(j) for j in original], "at": ops.NOON.isoformat()}
+    write_json(root / "selected.json", frozen)
+    assert ctrl.publish_plans(root, cfg, states, original, {"spans": {}}) == []
+    empty = store.read_json("control/plan.json")
+    for j in jobs:
+        if j.id in ordered:
+            data = dict(task=j.task, arm=j.arm, seed=j.seed, base_commit=BASE, inputs={})
+            path = root / (j.id + ".json")
+            write_json(path, data)
+            cfg["bindings"][j.id] = {"path": str(path), "sha256": payload_hash(data)}
+
+    def selection(dispatch=False):
+        return ops.select_queue(root, cfg["lanes"], states, clock, dispatch=dispatch)[1:3]
+
+    receipt = ctrl.registration(lane, cfg["lanes"][lane], {
+        **checked(lane), "slots": 2, "verified_at": clock.isoformat(),
+    })
+    receipt["seen_at"] = clock.isoformat()
+    approval = {
+        "lane": lane, "jobs": ordered, "selection_sha256": payload_hash(frozen),
+        "account_fingerprint": receipt["account_fingerprint"],
+    }
+    path = root / "late-admission/a3.json"
+    store.write_json("control/registration.json", receipt, immutable=False)
+    assert ctrl.sync_hub(root, cfg, states) == []
+    assert [j.id for j in selection()[0]] == [j.id for j in original]
+    write_json(path, {**approval, "account_fingerprint": "different-account"})
+    assert [j.id for j in selection()[0]] == [j.id for j in original]
+    write_json(path, approval)
+    write_json(root / "noon/a3.json", {**receipt, "verified_at": (clock - timedelta(hours=1)).isoformat()})
+    assert [j.id for j in selection()[0]] == [j.id for j in original]
+    assert ctrl.sync_hub(root, cfg, states) == []
+    cfg["lanes"][lane]["credit_cap_usd"] = 16
+    assert [j.id for j in selection()[0] if j.lane == lane] == list(first)
+    assert ctrl.sync_hub(root, cfg, states) == []
+    planned, schedule = selection(dispatch=True)
+    assert [j.id for j in planned if j.lane == lane] == ordered
+    assert payload_hash(ops.read_json(root / "selected.json")) == payload_hash(frozen)
+    assert any("first verified after" in m for m in ops.noon_exceptions(root, cfg["lanes"], states, clock))
+    # A registration that changed after the scheduler's read cannot authorize publication.
+    store.write_json("control/registration.json", {**receipt, "slots": 0, "status": "unavailable"}, immutable=False)
+    assert ctrl.publish_plans(root, cfg, states, planned, schedule)
+    assert store.read_json("control/plan.json") == empty
+    store.write_json("control/registration.json", {**receipt, "credit_cap_usd": 12}, immutable=False)
+    assert ctrl.publish_plans(root, cfg, states, planned, schedule)
+    assert store.read_json("control/plan.json") == empty
+    store.write_json("control/registration.json", receipt, immutable=False)
+    beyond_cutoff = dict(schedule, spans={**schedule["spans"], ordered[-1]: (clock, ops.CUTOFF + timedelta(seconds=1))})
+    assert ctrl.publish_plans(root, cfg, states, planned, beyond_cutoff)
+    assert store.read_json("control/plan.json") == empty
+    assert ctrl.publish_plans(root, cfg, states, planned, schedule) == []
+    sent = store.read_json("control/plan.json")
+    assert sent["order"] == ordered and sent["slots"] == 2
+    assert sent["verified_dependencies"] == ["cd-101-Fork", "cd-102-Fork"]
+    assert store.read_json(f"control/plan-history/{payload_hash(empty)}.json") == empty
+    assert ctrl.publish_plans(root, cfg, states, planned, schedule) == []
+    assert store.read_json("control/plan.json") == sent
+
+
 def test_hub_tick_publishes_queue_without_invoking_remote_worker_accounts(tmp_path, monkeypatch):
     from maxrl import lag_ops_billing
 

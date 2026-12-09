@@ -17,14 +17,22 @@ from .lag_ops_worker import write_json
 METHODS = ("fresh", "count", "snis", "uncorrected")
 # Student t quantiles for two-sided 95% intervals with 1 to 4 degrees of freedom.
 T975 = {1: 12.706204736, 2: 4.302652730, 3: 3.182446305, 4: 2.776445105}
-STYLE = {
+METHOD_STYLES = {
     "C": ("#1663a1", "s", "-"),
-    "M-match": ("#7030a0", "o", "-"),
-    "S-match": ("#d17914", "^", "--"),
+    "Fresh": ("#19745b", "o", "-"),
+    "SNIS": ("#ab5a12", "^", "-"),
+    "Uncorrected": ("#79529b", "D", "-"),
+    "M-match": ("#B84689", "d", "-"),
+    "S-match": ("#d17914", ">", "--"),
     "M-raw": ("#a98cc2", "x", ":"),
-    "Oracle-match": ("#593484", "d", "-"),
-    "Oracle-shuffle": ("#d17914", "^", "--"),
+    "Oracle-match": ("#573495", "+", "--"),
+    "Oracle-shuffle": ("#52616C", "v", "-."),
+    "R2": ("#76548C", "h", "-"),
+    "Capped Count": ("#b63e38", "P", "-"),
 }
+# The main Countdown comparison contains only these arms.
+STYLE = {arm: METHOD_STYLES[arm] for arm in
+         ("C", "M-match", "S-match", "M-raw", "Oracle-match", "Oracle-shuffle")}
 BUDGETS = (4096, 8192, 10240, 20480, 30720, 40960)
 
 

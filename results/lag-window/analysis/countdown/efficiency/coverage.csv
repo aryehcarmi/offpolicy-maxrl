@@ -1,0 +1,16 @@
+seed,arm,target_step,available_validation_steps,equal_budget_endpoint_available
+101,C,32,0 8 16 24 32,True
+102,C,32,0 8 16 24 32,True
+103,C,32,0 8 16 24 32,True
+104,C,32,0 8 16 24 32,True
+105,C,32,0 8 16 24 32,True
+101,F32,32,0 8 16 24 32,True
+102,F32,32,0 8 16 24 32,True
+103,F32,32,0 8 16 24 32,True
+104,F32,32,0 8 16 24 32,True
+105,F32,32,0 8 16 24 32,True
+101,R2,64,0 16 32 48 64,True
+102,R2,64,0 16 32 48 64,True
+103,R2,64,0 16 32 48 64,True
+104,R2,64,0 16 32 48 64,True
+105,R2,64,0 16 32 48 64,True

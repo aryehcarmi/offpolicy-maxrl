@@ -78,10 +78,43 @@ def test_paths_and_immutable_remote_copy(tmp_path):
         disk.upload("ready/x.json", source, digest)
 
 
+def test_aws_backfill_stages_the_assigned_pair_and_collects_from_actual_worker(tmp_path, monkeypatch):
+    from dataclasses import asdict
+    from maxrl import lag_ops as ops
+
+    root = tmp_path / "controller"
+    selected = {"mode": "late", "jobs": [asdict(j) for j in ops.graph("late") if j.lane != "a2"]}
+    pair = ["cd-103-F32", "cd-103-R2"]
+    put(root / "selected.json", selected)
+    put(root / "aws-backfill.json", {
+        "from_lane": "a2", "to_lane": "a1", "jobs": pair, "selection_sha256": ops.payload_hash(selected),
+    })
+    put(tmp_path / "inventory/sources.json", {})
+    cfg = {"workspace": str(tmp_path),
+           "sources": {str(i): "m2" for i in range(101, 106)},
+           "lanes": {key: {"kind": "disk", "root": str(tmp_path / key)} for key in ("a1", "a2")}}
+    runner = relay.Relay(root, cfg)
+    runner.states[pair[0]] = {"status": "running", "lane": "a1"}
+    def missing(endpoint, key):
+        assert endpoint is runner.targets["a1"]
+        raise FileNotFoundError(key)
+    monkeypatch.setattr(runner, "collect", missing)
+    assert runner.group(103, "continuation") is None
+    delivered = {}
+    monkeypatch.setattr(runner, "group", lambda seed, kind: {} if seed == 103 else None)
+    monkeypatch.setattr(runner, "originals", lambda seed, fork=False: {})
+    monkeypatch.setattr(runner, "deliver", lambda job, lane, files: delivered.update({job: lane}))
+    runner.tick()
+    assert [delivered[key] for key in pair] == ["a1", "a1"]
+    assert delivered["cd-103-F160"] == delivered["cd-103-Refresh-once"] == "a2"
+
+
 def test_final_collection_requires_frozen_terminal_plan(tmp_path):
+    from maxrl.lag_ops_worker import payload_hash
+
     root = tmp_path / "controller"
     job = "cd-101-C"
-    selected = {"mode":"late","jobs":[{"id":job}]}
+    selected = {"mode":"late","jobs":[{"id":job,"lane":"m1"}]}
     done = {job:{"status":"complete","lane":"m1"}}
     assert not relay.can_unseal(root, done)
     put(root/"selected.json", selected)
@@ -91,6 +124,12 @@ def test_final_collection_requires_frozen_terminal_plan(tmp_path):
     assert relay.can_unseal(root,done)
     assert not relay.can_unseal(root,{**done,"cd-102-C":{"status":"running","lane":"m2"}})
     assert not relay.can_unseal(root,{job:{"status":"submitted","lane":"m1"}})
+    put(root / "capacity-additions/m3.json", {
+        "lane": "m3", "selection_sha256": payload_hash(selected),
+        "jobs": [{"id": "sort-calibrate", "lane": "m3"}],
+    })
+    assert not relay.can_unseal(root, done)
+    assert relay.can_unseal(root, {**done, "sort-calibrate": {"status": "complete", "lane": "m3"}})
 
 
 def test_result_sync_excludes_sealed_objects_until_all_jobs_terminal(tmp_path):

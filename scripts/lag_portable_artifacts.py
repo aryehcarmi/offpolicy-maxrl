@@ -453,7 +453,9 @@ def publish_analysis(root):
     historical = REPO / "results/matrix/metrics.csv"
     if sha(historical) != provenance.get("metrics_csv_sha256"):
         raise ValueError("Historical metrics differ from final analysis provenance")
-    plan_sha = _manifest_hash(_json(root / "selected.json"))
+    from maxrl.lag_ops import effective_selection
+
+    plan_sha = _manifest_hash(effective_selection(root, _json(root / "selected.json")))
     cached = workspace / "portable-analysis-release" / plan_sha
     if not cached.exists():
         cached.parent.mkdir(parents=True, exist_ok=True)

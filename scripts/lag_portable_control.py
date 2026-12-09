@@ -267,24 +267,216 @@ def sync_hub(root, config, states):
     return problems
 
 
+SORTING_STAGE = "control/sorting-extension-m3.json"
+SORTING_UNLOCK = "control/sorting-extension-m3-unlock.json"
+SORTING_TIMEOUT = 9240
+
+
+def _replace_sorting_plan(store, previous, updated):
+    send(store, f"control/plan-history/{payload_hash(previous)}.json", previous, immutable=True)
+    try:
+        store.replace_json("control/plan.json", previous, updated)
+    except FileExistsError:
+        if get(store, "control/plan.json") != updated:
+            raise
+
+
+def _check_sorting_capacity(registered, cfg, previous, schedule, now, deadline, optional, states):
+    validate_registration("m3", cfg, registered)
+    seen = datetime.fromisoformat(registered["seen_at"])
+    if (registered["status"] != "verified" or not registered.get("account_fingerprint")
+            or not now - timedelta(minutes=30) <= seen <= now or now >= deadline
+            or any(registered[k] != cfg[k] for k in
+                   ("slots", "credit_cap_usd", "external_commitment_usd", "hourly_usd"))
+            or any(registered[k] != previous[k] for k in
+                   ("slots", "credit_cap_usd", "external_commitment_usd"))
+            or any(req["hourly_usd"] != registered["hourly_usd"] for req in previous["requests"].values())):
+        raise ValueError("Sorting extension requires current verified m3 capacity, price and credit")
+    # The other lanes and already occupied m3 slots do not constrain a queued
+    # release. Start a separate exact-duration suffix forecast at the last
+    # protected finish, carrying forward its remaining cost reservation.
+    spans = schedule["spans"]
+    ends = [spans.get(name, (None, None))[1] for name in previous["order"]]
+    if any(end is None for end in ends):
+        raise ValueError("Missing protected m3 finish in sorting forecast")
+    protected_finish = max(ends)
+    barrier = max(now, protected_finish)
+    forecast_extra = 0.
+    for j in optional:
+        start, end = spans.get(j.id, (None, None))
+        if start is None or end is None or start < protected_finish or end > deadline or end <= start:
+            raise ValueError(f"Missing, overlapping or late sorting forecast for {j.id}")
+        forecast_extra += (end - start).total_seconds() / 3600 * cfg["hourly_usd"]
+    prior_reservation = max(0., schedule["reserved_usd"]["m3"] - forecast_extra)
+    accrued = max(cfg.get("metered_study_usd") or 0., sum(
+        s.get("accounted_usd", 0.) for s in states.values() if s.get("lane") == "m3"))
+    extra_ids = {j.id for j in optional}
+    scoped = [replace(j, hours=SORTING_TIMEOUT / 4320, deps=tuple(d for d in j.deps if d in extra_ids))
+              for j in optional]
+    lane = {**cfg, "profiles": {}, "available_at": barrier.isoformat(), "metered_study_usd": accrued,
+            "external_commitment_usd": cfg["external_commitment_usd"] + prior_reservation}
+    bounds = ops.forecast(scoped, {"m3": lane}, {}, barrier)
+    if bounds["exceptions"] or bounds["finish"] > deadline:
+        raise ValueError("Sorting reservations exceed verified m3 credit or the approved deadline")
+
+
+def publish_sorting_extension(root, config, states, jobs, schedule):
+    """Append the twelve held m3 requests together, then unlock their starts after protected completion."""
+    selected = ops.read_json(root / "selected.json")
+    approval = ops.read_json(root / "sorting-extension-m3.json")
+    if not approval or approval != ops.sorting_extension_receipt(root, selected, approval["prior_plan_sha256"]):
+        raise ValueError("Missing or invalid local two-block sorting release")
+    prefix, extra = approval["prior_order"], approval["jobs"]
+    if [j.id for j in jobs if j.lane == "m3"] != prefix + extra:
+        raise ValueError("Effective sorting allocation differs from the approved prefix and two blocks")
+    cfg = config["lanes"]["m3"]
+    if cfg["provider"] != "exchange":
+        raise ValueError("Sorting extension requires the original recipient exchange")
+    store = store_for(cfg["exchange"])
+    current = get(store, "control/plan.json")
+    prior_sha = approval["prior_plan_sha256"]
+    original = current if payload_hash(current) == prior_sha else get(store, f"control/plan-history/{prior_sha}.json")
+    if (not original or payload_hash(original) != prior_sha or original["order"] != prefix
+            or set(original["requests"]) != set(prefix) or original["lane"] != "m3"
+            or original["selection_sha256"] != payload_hash(selected) or original["code_sha256"] != cfg["code_sha256"]):
+        raise ValueError("Private plan differs from the approved protected m3 plan")
+    optional = ops.sorting_extension_jobs()
+    deadline = datetime.fromisoformat(approval["finish_by"])
+    requests = {}
+    for j in optional:
+        binding = ops.lookup_manifest(config, j, check_transfer=False)
+        if not binding:
+            raise ValueError(f"Missing original sorting manifest for {j.id}")
+        req = dict(job=j.id, attempt=1, code_sha256=original["code_sha256"],
+                   hourly_usd=original["requests"][prefix[0]]["hourly_usd"], timeout_seconds=SORTING_TIMEOUT,
+                   finish_by=approval["finish_by"], **binding)
+        safe_request("m3", req)
+        requests[j.id] = req
+    stage = get(store, SORTING_STAGE)
+    # Bind to the recipient registration even if its account later changes.
+    current_is_original = current == original
+    reg = None
+    if current_is_original or stage is None:
+        reg = get(store, "control/registration.json") or {}
+        fingerprint = reg.get("account_fingerprint")
+    else:
+        fingerprint = stage["account_fingerprint"]
+    expected = dict(approval=approval, requests=requests, account_fingerprint=fingerprint,
+                    slots=original["slots"], credit_cap_usd=original["credit_cap_usd"],
+                    external_commitment_usd=original["external_commitment_usd"],
+                    code_sha256=original["code_sha256"])
+    if stage is not None and expected != stage:
+        raise ValueError("Existing staged sorting requests conflict with the approved release")
+    hold_starts = {**original["scheduled_starts"], **dict.fromkeys(extra, approval["finish_by"])}
+    held = {**original, "order":prefix + extra, "requests":{**original["requests"], **requests},
+            "scheduled_starts":hold_starts, "sorting_extension":{"stage_sha256":payload_hash(expected),
+            "after_complete":prefix, "finish_by":approval["finish_by"]}}
+    unlock = get(store, SORTING_UNLOCK)
+    released = None
+    if unlock is not None:
+        if (current_is_original or unlock.get("held_plan_sha256") != payload_hash(held)
+                or datetime.fromisoformat(unlock["released_at"]) >= deadline):
+            raise ValueError("Existing optional sorting unlock belongs to a different plan")
+        released = {**held, "scheduled_starts":{**original["scheduled_starts"], **dict.fromkeys(extra, unlock["released_at"])}}
+        if current == released:
+            return "active"
+    if not current_is_original and (stage is None or current != held):
+        raise ValueError("Cannot overwrite changed m3 plan")
+    if current_is_original:
+        now = now_utc()
+        _check_sorting_capacity(reg, cfg, original, schedule, now, deadline, optional, states)
+        if (get(store, "control/terminal.json") is not None
+                or any(k.split("/")[-1].split(".")[0] in extra for k in store.list_keys("control/requests/"))):
+            raise ValueError("Cannot append sorting blocks after terminal release or explicit optional dispatch")
+        send(store, SORTING_STAGE, expected, immutable=True)
+        _replace_sorting_plan(store, original, held)
+    if not all(states.get(k, {}).get("status") == "complete" and states[k].get("lane") == "m3" for k in prefix):
+        return "held"
+    # The shipped recipient publishes "complete" only once its ordinary artifacts
+    # are exported. Recheck all protected results directly before releasing either block.
+    progress = get(store, "control/lane-status.json") or {}
+    for name in prefix:
+        public = progress.get("jobs", {}).get(name, {})
+        if public.get("state", {}).get("status") != "complete":
+            return "held"
+        req = public["request"]
+        if (req != {**original["requests"][name], "attempt":req["attempt"]} or req["attempt"] not in (1, 2)
+                or public["state"].get("attempt") != req["attempt"]):
+            raise ValueError(f"Protected completion for {name} differs from its original request")
+    now = now_utc()
+    reg = get(store, "control/registration.json") or {}
+    _check_sorting_capacity(reg, cfg, original, schedule, now, deadline, optional, states)
+    if reg["account_fingerprint"] != fingerprint or get(store, "control/terminal.json") is not None:
+        raise ValueError("Cannot unlock sorting for a changed or terminal recipient")
+    if unlock is None:
+        unlock = {"held_plan_sha256":payload_hash(held), "released_at":now.isoformat()}
+        send(store, SORTING_UNLOCK, unlock, immutable=True)
+        released = {**held, "scheduled_starts":{**original["scheduled_starts"], **dict.fromkeys(extra, unlock["released_at"])}}
+    _replace_sorting_plan(store, held, released)
+    return "released"
+
+
 def publish_plans(root, config, states, jobs, schedule):
-    """Publish the allocation once. The recipient can execute every selected job while offline from the hub."""
+    """Publish each lane's authorized jobs, preserving every nonempty allocation."""
     issues = []
     selected = ops.read_json(root / "selected.json")
     if not selected:
         return issues
+    selection_sha = payload_hash(selected)
     for lane, cfg in remote_lanes(config).items():
         assigned = [j for j in jobs if j.lane == lane]
         if assigned and not cfg.get("slots"):
             continue
         try:
+            if lane == "m3" and (root / "sorting-extension-m3.json").is_file():
+                publish_sorting_extension(root, config, states, jobs, schedule)
+                continue
             store = store_for(cfg["exchange"])
             existing = get(store, "control/plan.json")
             ids = [j.id for j in assigned]
+            original_ids = [row["id"] for row in selected["jobs"] if row["lane"] == lane]
+            addition = None
+            late = False
+            if original_ids != ids:
+                addition = ops.read_json(root / "capacity-additions" / (lane + ".json"), {})
+                if (
+                    original_ids or not ids or addition.get("lane") != lane
+                    or addition.get("selection_sha256") != selection_sha
+                    or [r["id"] for r in addition.get("jobs", [])] != ids
+                    or not set(ids).issubset(PREPLAN_JOBS)
+                ):
+                    raise ValueError("Jobs differ from the frozen selection and verified capacity addition")
+                late = datetime.fromisoformat(addition["verified_at"]) > ops.NOON
+                if late and not (
+                    ops.complete_late_a3_pairs(ids)
+                    and ops.late_admission_approved(root, selection_sha, lane, addition.get("account_fingerprint"))
+                ):
+                    raise ValueError("Late AWS assignment lacks approval for these paired jobs")
             if existing:
-                if existing["selection_sha256"] != payload_hash(selected) or list(existing["order"]) != ids:
+                if existing["selection_sha256"] != selection_sha or existing["lane"] != lane:
                     raise ValueError("Different global selection already frozen")
-                continue
+                if existing["order"] == ids:
+                    continue
+                if not addition or existing["order"] != [] or existing["requests"] != {}:
+                    raise ValueError("Cannot replace a previous job allocation")
+            if late:
+                registered = get(store, "control/registration.json") or {}
+                validate_registration(lane, cfg, registered)
+                now = now_utc()
+                verified_at = datetime.fromisoformat(registered["verified_at"])
+                terms = ("slots", "hourly_usd", "credit_cap_usd", "external_commitment_usd")
+                if (
+                    registered["status"] != "verified"
+                    or registered.get("account_fingerprint") != addition["account_fingerprint"]
+                    or not datetime.fromisoformat(addition["verified_at"]) <= verified_at <= now
+                    or now - verified_at > timedelta(minutes=30)
+                    or not now - timedelta(minutes=30) <= datetime.fromisoformat(registered["seen_at"]) <= now
+                    or any(registered[k] != cfg[k] for k in terms)
+                    or any(m.startswith(lane + ": insufficient") for m in schedule["exceptions"])
+                    or any(end is None or end > ops.CUTOFF for _, end in (schedule["spans"][k] for k in ids))
+                    or now >= ops.CUTOFF
+                ):
+                    raise ValueError("Late AWS assignment requires verified capacity, budget and time for each pair")
             released = {}
             for path in store.list_keys("control/requests/"):
                 if path.endswith(".1.json"):
@@ -324,12 +516,12 @@ def publish_plans(root, config, states, jobs, schedule):
             plan = dict(
                 lane=lane,
                 mode=selected["mode"],
-                selection_sha256=payload_hash(selected),
+                selection_sha256=selection_sha,
                 credit_cap_usd=cfg["credit_cap_usd"],
                 external_commitment_usd=cfg["external_commitment_usd"],
                 code_sha256=cfg["code_sha256"],
                 slots=cfg["slots"],
-                frozen_at=selected["at"],
+                frozen_at=addition.get("at", addition["verified_at"]) if addition else selected["at"],
                 finish_by=ops.CUTOFF.isoformat(),
                 order=ids,
                 requests=requests,
@@ -342,7 +534,13 @@ def publish_plans(root, config, states, jobs, schedule):
                     {d for j in assigned for d in j.deps if ops.dependency_ready(d, states)}
                 ),
             )
-            send(store, "control/plan.json", plan, immutable=True)
+            if existing:
+                # Shipped supervisors read the original key. Keep its prior
+                # contents and condition the replacement on that same version.
+                send(store, f"control/plan-history/{payload_hash(existing)}.json", existing, immutable=True)
+                store.replace_json("control/plan.json", existing, plan)
+            else:
+                send(store, "control/plan.json", plan, immutable=True)
         except Exception as exc:
             issues.append(f"{lane}: unable to publish frozen queue ({exc})")
     return issues
