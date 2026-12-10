@@ -1,0 +1,16 @@
+job,seed,arm,tuning_lr,update,status,under_1pct,median_A_count,overlap,outside_A_under_1pct,A_at_or_above_1pct,identical
+sort-201-M-match,201,M-match,,64,observed,45,45,45,0,0,True
+sort-201-Oracle-match,201,Oracle-match,,64,observed,45,45,45,0,0,True
+sort-201-SNIS,201,SNIS,,64,observed,45,45,45,0,0,True
+sort-202-M-match,202,M-match,,64,observed,45,45,45,0,0,True
+sort-202-Oracle-match,202,Oracle-match,,64,observed,45,45,45,0,0,True
+sort-202-SNIS,202,SNIS,,64,observed,45,45,45,0,0,True
+sort-203-M-match,203,M-match,,64,observed,45,45,45,0,0,True
+sort-203-Oracle-match,203,Oracle-match,,64,observed,45,45,45,0,0,True
+sort-203-SNIS,203,SNIS,,64,observed,45,45,45,0,0,True
+sort-204-M-match,204,M-match,,64,observed,45,45,45,0,0,True
+sort-204-Oracle-match,204,Oracle-match,,64,observed,45,45,45,0,0,True
+sort-204-SNIS,204,SNIS,,64,observed,45,45,45,0,0,True
+sort-205-M-match,205,M-match,,64,observed,45,45,45,0,0,True
+sort-205-Oracle-match,205,Oracle-match,,64,observed,45,45,45,0,0,True
+sort-205-SNIS,205,SNIS,,64,observed,45,45,45,0,0,True

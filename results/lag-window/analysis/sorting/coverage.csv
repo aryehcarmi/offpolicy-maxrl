@@ -1,0 +1,44 @@
+job,seed,arm,cohort,validation_exports,training_step_exports,test_status,gpu_hours,estimated_usd
+sort-201-C,201,C,primary,5,64,released,0.4669277393341667,0.5661965767166105
+sort-201-Fresh,201,Fresh,primary,5,64,released,0.4711011477422222,0.5712572517522186
+sort-201-SNIS,201,SNIS,primary,5,64,released,0.46692547268999995,0.5661938281838939
+sort-201-M-match,201,M-match,primary,5,64,released,0.7170643279852779,0.8695122041149479
+sort-201-Oracle-match,201,Oracle-match,primary,5,64,released,0.5044704088777777,0.6117208178051932
+sort-201-Oracle-shuffle,201,Oracle-shuffle,primary,5,64,released,0.5044661075522222,0.6117156020178246
+sort-202-C,202,C,primary,5,64,released,0.4502674840472222,0.5459943511556616
+sort-202-Fresh,202,Fresh,primary,5,64,released,0.45858608176000004,0.5560814827421761
+sort-202-SNIS,202,SNIS,primary,5,64,released,0.4544322268127778,0.5510445182331742
+sort-202-M-match,202,M-match,primary,5,64,released,0.7295835482933334,0.884693010660496
+sort-202-Oracle-match,202,Oracle-match,primary,5,64,released,0.5003100774788889,0.6066759999509006
+sort-202-Oracle-shuffle,202,Oracle-shuffle,primary,5,64,released,0.5003286731244445,0.6066985490307014
+sort-203-C,203,C,primary,5,64,released,0.4669381227086111,0.5662091675964618
+sort-203-Fresh,203,Fresh,primary,5,64,released,0.45859242787111115,0.5560891780365094
+sort-203-SNIS,203,SNIS,primary,5,64,released,0.462772315635,0.5611577099390009
+sort-203-M-match,203,M-match,primary,5,64,released,0.7213132770466666,0.8746644797467878
+sort-203-Oracle-match,203,Oracle-match,primary,5,64,released,0.5128096845205555,0.6218330234496255
+sort-203-Oracle-shuffle,203,Oracle-shuffle,primary,5,64,released,0.5044957610441667,0.6117515598421565
+sort-204-C,204,C,primary,5,64,released,0.47527607543666667,0.576319769074502
+sort-204-Fresh,204,Fresh,primary,5,64,released,0.4877662099344445,0.5914653061665073
+sort-204-SNIS,204,SNIS,primary,5,64,released,0.4629427089991666,0.5613643289323894
+sort-204-M-match,204,M-match,primary,5,64,released,0.6962237726902778,0.8442409467642308
+sort-204-Oracle-match,204,Oracle-match,primary,5,64,released,0.4961051195541667,0.6015770679713824
+sort-204-Oracle-shuffle,204,Oracle-shuffle,primary,5,64,released,0.4919966879538889,0.5965951838128857
+sort-205-C,205,C,primary,5,64,released,0.4585843233197222,0.5560793504574951
+sort-205-Fresh,205,Fresh,primary,5,64,released,0.46274147215166667,0.561120309131111
+sort-205-SNIS,205,SNIS,primary,5,64,released,0.47526240245305557,0.5763031892145751
+sort-205-M-match,205,M-match,primary,5,64,released,0.692070491296111,0.8392046777456641
+sort-205-Oracle-match,205,Oracle-match,primary,5,64,released,0.5295030033608333,0.6420753418753464
+sort-205-Oracle-shuffle,205,Oracle-shuffle,primary,5,64,released,0.5211390794005555,0.6319332476811135
+sort-201-Fresh-1e-6,201,Fresh-1e-6,"added Dec 7, exploratory",5,64,released,0.4877579389633333,0.5914552767869379
+sort-202-Fresh-1e-6,202,Fresh-1e-6,"added Dec 7, exploratory",5,64,released,0.6632245923144445,0.8042261406404954
+sort-203-Fresh-1e-6,203,Fresh-1e-6,"added Dec 7, exploratory",5,64,released,0.47537454021638886,0.5764391674663931
+sort-tune-C-1e-04,17,C,"tuning seed, validation",4,32,"validation only, by design",0.25429047096583335,0.3083526250931695
+sort-tune-C-1e-05,17,C,"tuning seed, validation",4,32,"validation only, by design",0.2418172980272222,0.2932276555878096
+sort-tune-C-1e-06,17,C,"tuning seed, validation",4,32,"validation only, by design",0.29665626096805553,0.3597253820498641
+sort-tune-Fresh-1e-04,17,Fresh,"tuning seed, validation",4,32,"validation only, by design",0.2417961437283333,0.2932020038849769
+sort-tune-Fresh-1e-05,17,Fresh,"tuning seed, validation",4,32,"validation only, by design",0.24178007496249998,0.29318251889952746
+sort-tune-Fresh-1e-06,17,Fresh,"tuning seed, validation",4,32,"validation only, by design",0.24176835489638887,0.29316830714736114
+sort-tune-SNIS-1e-04,17,SNIS,"tuning seed, validation",4,32,"validation only, by design",0.25010242605805555,0.30327420183799814
+sort-tune-SNIS-1e-05,17,SNIS,"tuning seed, validation",4,32,"validation only, by design",0.23761647930083332,0.28813374280019044
+sort-tune-SNIS-1e-06,17,SNIS,"tuning seed, validation",4,32,"validation only, by design",0.23765089189916666,0.28817547151692946
+sort-calibrate,62352,Calibrate,calibration,0,0,calibration only,0.008344361685555555,0.010118372979904665

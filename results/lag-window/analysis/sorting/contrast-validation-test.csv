@@ -1,0 +1,4 @@
+left,right,metric,validation_difference_pp,test_difference_pp,direction_changed,validation_seed_t95_contains_zero,test_seed_t95_contains_zero,zero_inclusion_changed
+Oracle-match,C,pass@1,0.6111755623919609,1.1984818263458894,False,False,False,False
+Oracle-match,Oracle-shuffle,pass@1,0.65927658046468,1.1947651697819912,False,False,False,False
+M-match,C,pass@1,0.6210054272794092,1.2012604298498215,False,False,False,False

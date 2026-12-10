@@ -1,0 +1,11 @@
+seed,panel,update,above_90_percent,median_C,overlap,same_puzzle_ids
+201,validation,64,40,40,40,True
+201,test,64,80,80,80,True
+202,validation,64,40,40,40,True
+202,test,64,80,80,80,True
+203,validation,64,40,40,40,True
+203,test,64,80,80,80,True
+204,validation,64,40,40,40,True
+204,test,64,80,80,80,True
+205,validation,64,40,40,40,True
+205,test,64,80,80,80,True
