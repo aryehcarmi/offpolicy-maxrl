@@ -1,0 +1,83 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.04273661800225576,
+  "finished": 1796885104.525242,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:43:47.591417+00:00",
+    "gpu_seconds": 33.34755754470825,
+    "id": "4-sorting-201-periodic-C-1e-4-16-confirm-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "C",
+      "checkpoint_id": "dec10-sorting/fa40d8afd6b7ebc5ffea3abf2b43b4e2c371a3182847a5c8d37e303b93ec35b5/step-000064",
+      "elapsed_seconds": 26.610084985999997,
+      "evaluation_origin": "retained checkpoint",
+      "frozen_panel_check": null,
+      "generated_responses": 0,
+      "inventory_sha256": "cdec13977b59d8bd2f60399abbdcffb4b460e207e7f2465bac41cbc001704386",
+      "label": "added Dec 10, exploratory",
+      "panel_sha256": "53e9d4ceb90e5f1161961e1bd9c7a7462c31ebbbb160c9c180661c278d0f2fbb",
+      "rate": 0.0001,
+      "seed": 201,
+      "source_job": null,
+      "untouched": {
+        "pass1": 0.34375065773500585,
+        "pass8": 0.3440378560889964
+      },
+      "validation_permutations": {
+        "012": {
+          "pass1": 8.287830492311969e-05,
+          "pass8": 0.0006628311249264786
+        },
+        "021": {
+          "pass1": 0.9998949719641613,
+          "pass8": 1.0
+        },
+        "102": {
+          "pass1": 2.2683778663623535e-05,
+          "pass8": 0.00018145562359792502
+        },
+        "120": {
+          "pass1": 2.2678103748611436e-05,
+          "pass8": 0.00018141022932753286
+        },
+        "201": {
+          "pass1": 0.9998972821879446,
+          "pass8": 1.0
+        },
+        "210": {
+          "pass1": 7.907711385825276e-05,
+          "pass8": 0.0006324378966255682
+        }
+      }
+    },
+    "started": "2026-12-10T06:43:14.374387+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "confirm",
+    "arm": "C",
+    "candidate_set": "periodic",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "candidate for highlighting; run all six permutations and untouched 256 puzzles",
+    "id": "4-sorting-201-periodic-C-1e-4-16-confirm-a1",
+    "kind": "sorting",
+    "parent": "4-sorting-201-periodic-C-1e-4-16-train-a1",
+    "priority": 4,
+    "rate": 0.0001,
+    "refresh": 16,
+    "rule": "C",
+    "seconds": 900,
+    "seed": 201,
+    "step": 64,
+    "task": "sorting",
+    "training_id": "4-sorting-201-periodic-C-1e-4-16-train-a1"
+  },
+  "reserved_usd": 0.43333333333333335,
+  "slot": "4-sorting-201-periodic-C-1e-4-16-confirm",
+  "state": "complete",
+  "submitted": 1796884988.801422,
+  "workspace": "aryehcarmi"
+}

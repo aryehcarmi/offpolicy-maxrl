@@ -1,0 +1,101 @@
+{
+  "attempt": 2,
+  "estimated_usd": 0.35684836540619536,
+  "finished": 1796900197.3443,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T10:56:27.199296+00:00",
+    "gpu_seconds": 903.1954734325409,
+    "id": "5-countdown-105-B-Count-3e-6-0-train-a2",
+    "kind": "replay",
+    "result": {
+      "action": "train",
+      "candidate_set": "B",
+      "checkpoint_id": "dec10-overnight/5-countdown-105-B-Count-3e-6-0-train-a1/step-000032",
+      "checkpoint_manifest_sha256": "4d7eb89c40bccceaf587e35278cca5e71a843ca745a3b4c56bfa770285f03d63",
+      "elapsed_seconds": 895.633393339,
+      "evaluation_responses_total": 1024,
+      "generated_before_interruption": 320,
+      "generated_responses": 704,
+      "generated_tokens": 313234,
+      "id": "5-countdown-105-B-Count-3e-6-0-train-a2",
+      "label": "added Dec 10, exploratory",
+      "new_training_updates": 0,
+      "optimizer_uses": 8192,
+      "original_training_attempt": "5-countdown-105-B-Count-3e-6-0-train-a1",
+      "panel": "validation",
+      "pass1": 0.240234375,
+      "pass8": 0.453125,
+      "rate": 3e-06,
+      "reused_chunks": 5,
+      "rule": "Count",
+      "seed": 105,
+      "status": "complete",
+      "training_id": "5-countdown-105-B-Count-3e-6-0-train-a1",
+      "updates": 32,
+      "validation_sha256": "ef60f7fd6c95c95f5450073da0253bde135119f34621fdcec4a634351630126b"
+    },
+    "started": "2026-12-10T10:41:24.004974+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "Count",
+    "candidate_set": "B",
+    "cohort": "added Dec 10, exploratory",
+    "completed_validation_puzzles": 40,
+    "condition": "parity passed; B bank complete by 03:30 ET",
+    "id": "5-countdown-105-B-Count-3e-6-0-train-a2",
+    "kind": "replay",
+    "original_checkpoint_id": "dec10-overnight/5-countdown-105-B-Count-3e-6-0-train-a1/step-000032",
+    "original_training_attempt": "5-countdown-105-B-Count-3e-6-0-train-a1",
+    "parity_receipt": {
+      "action": "parity",
+      "candidate_set": "A",
+      "elapsed_seconds": 903.381722913,
+      "generated_responses": 0,
+      "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+      "label": "added Dec 10, exploratory",
+      "optimizer_uses": 8192,
+      "parity_checks": {
+        "1": {
+          "expected": 0.0002709996032714844,
+          "observed": 0.0002709996032714844
+        },
+        "32": {
+          "expected": 0.000429817626953125,
+          "observed": 0.000429817626953125
+        }
+      },
+      "rate": 1e-06,
+      "rule": "Count",
+      "seed": 101,
+      "status": "complete",
+      "updates": 32
+    },
+    "priority": 5,
+    "rate": 3e-06,
+    "recorded_checkpoint_manifest_sha256": "4d7eb89c40bccceaf587e35278cca5e71a843ca745a3b4c56bfa770285f03d63",
+    "recovery": "set-b-validation-only",
+    "refresh": 0,
+    "rule": "Count",
+    "seconds": 3600,
+    "seed": 105,
+    "step": 32,
+    "task": "countdown",
+    "validation_draw_files": {
+      "validation/000032-draws/000000.jsonl": "398bdd484495fb24b453af63b4b6769b2a072cd4048d890f2b2598068a5b44e2",
+      "validation/000032-draws/000008.jsonl": "0814e31c13bf19229309af20973a6914902eef1e0d9affc4c101a57f26fd968c",
+      "validation/000032-draws/000016.jsonl": "ccdf10a8f2251088fc42adbe53c600aac01fb47f93751627b1511ff962349ff0",
+      "validation/000032-draws/000024.jsonl": "22e47307728ddb33338200b8284b37e4193638c169e00af58c0651c8f20cfd73",
+      "validation/000032-draws/000032.jsonl": "da4f4df4b52f8350d14186d03df861ffd42d15b46c7f1580816748dc401b678f"
+    }
+  },
+  "reserved_usd": 1.4083333333333334,
+  "slot": "5-countdown-105-B-Count-3e-6-0-train",
+  "state": "complete",
+  "submit_started": 1796899280.5500212,
+  "submitted": 1796899141.756843,
+  "workspace": "acarmi"
+}

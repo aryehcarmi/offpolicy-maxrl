@@ -1,0 +1,14 @@
+{
+  "action": "train",
+  "candidate_set": "A",
+  "elapsed_seconds": 7.311760537999998,
+  "failure": "Candidate-bank metadata missing for set A, seed 101, step 97.",
+  "failure_type": "FileNotFoundError",
+  "generated_responses": 0,
+  "id": "5-countdown-101-A-SNIS-9e-6-0-train-a1",
+  "label": "added Dec 10, exploratory",
+  "rate": 9e-06,
+  "rule": "SNIS",
+  "seed": 101,
+  "status": "failed"
+}

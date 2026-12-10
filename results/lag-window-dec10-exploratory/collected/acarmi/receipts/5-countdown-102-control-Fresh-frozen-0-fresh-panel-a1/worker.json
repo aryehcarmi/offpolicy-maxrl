@@ -1,0 +1,28 @@
+{
+  "exit_code": 0,
+  "finished": "2026-12-10T17:03:20.156843+00:00",
+  "gpu_seconds": 4934.605259180069,
+  "id": "5-countdown-102-control-Fresh-frozen-0-fresh-panel-a1",
+  "kind": "replay",
+  "result": {
+    "action": "fresh-panel",
+    "baseline_arm": "F32",
+    "candidate_set": "control",
+    "checkpoint_id": "lag-window-v1/af1a0e25e02b1dc0c17e4ec02323efa73a556040fd3452aa63c9e1791d40ca0f/step-000032",
+    "elapsed_seconds": 4927.323673152,
+    "generated_responses": 4096,
+    "generated_tokens": 1126264,
+    "id": "5-countdown-102-control-Fresh-frozen-0-fresh-panel-a1",
+    "label": "added Dec 10, exploratory",
+    "panel": "fresh-panel",
+    "panel_sha256": "1a6848f1d7e5f86bba8714e03de3cadcc67f55a6e1366642be8474caadc51722",
+    "pass1": 0.397216796875,
+    "pass8": 0.630401672979798,
+    "rate": 9e-06,
+    "rule": "Fresh",
+    "seed": 102,
+    "status": "complete"
+  },
+  "started": "2026-12-10T15:41:05.597418+00:00",
+  "status": "complete"
+}

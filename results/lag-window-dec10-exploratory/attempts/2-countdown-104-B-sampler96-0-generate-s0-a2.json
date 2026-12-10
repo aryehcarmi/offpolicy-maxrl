@@ -1,0 +1,50 @@
+{
+  "attempt": 2,
+  "estimated_usd": 0.8012157339983517,
+  "finished": 1796901391.3131142,
+  "record": {
+    "extension": "extension-b104-shard0-a2",
+    "finished_unix": 1796901391.3131142,
+    "generated_responses": 1280,
+    "gpu_seconds": 2133.7512633800507,
+    "id": "2-countdown-104-B-sampler96-0-generate-s0-a2",
+    "result": {
+      "generated_responses": 1280,
+      "ready_sha256": "fd728ca7559a79e238308866660f01d9a933601227f0361783debfa353788472",
+      "recovered_steps": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    "started_unix": 1796899257.5618517,
+    "status": "complete"
+  },
+  "request": {
+    "action": "generate",
+    "arm": "sampler96",
+    "candidate_set": "B",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "extension": "post-cutoff recovery",
+    "id": "2-countdown-104-B-sampler96-0-generate-s0-a2",
+    "kind": "banks",
+    "priority": 2,
+    "rate": "",
+    "recovery_of": "2-countdown-104-B-sampler96-0-generate-s0-a1",
+    "refresh": 0,
+    "rule": "sampler96",
+    "seconds": 4500,
+    "seed": 104,
+    "shard": 0,
+    "step": "100-104",
+    "task": "countdown"
+  },
+  "reserved_usd": 1.7333333333333334,
+  "slot": "2-countdown-104-B-sampler96-0-generate-s0",
+  "state": "complete",
+  "submitted": 1796899251.712335,
+  "workspace": "aryehcarmi"
+}

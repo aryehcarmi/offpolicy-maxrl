@@ -1,0 +1,47 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.5743342539866766,
+  "finished": 1796881031.742183,
+  "reason": "Generation interrupted with KeyboardInterrupt; 3 of 8 shard batches saved. No shard completion receipt.",
+  "record": {
+    "evidence": "host/interrupted-call-evidence/2-countdown-104-B-sampler96-0-generate-s0-a1/diagnostic.json",
+    "finished": "2026-12-10T05:37:11.742183+00:00",
+    "gpu_seconds": 1505.4640879631042,
+    "id": "2-countdown-104-B-sampler96-0-generate-s0-a1",
+    "reason": "Generation interrupted with KeyboardInterrupt; 3 of 8 shard batches saved. No shard completion receipt.",
+    "result": {
+      "completed_global_steps": [
+        97,
+        98,
+        99
+      ],
+      "generated_responses": 768,
+      "status": "infrastructure_failure"
+    },
+    "started": "2026-12-10T05:12:06.307211+00:00",
+    "status": "infrastructure_failure"
+  },
+  "request": {
+    "action": "generate",
+    "arm": "sampler96",
+    "candidate_set": "B",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "2-countdown-104-B-sampler96-0-generate-s0-a1",
+    "kind": "banks",
+    "priority": 2,
+    "rate": "",
+    "refresh": 0,
+    "rule": "sampler96",
+    "seconds": 5100,
+    "seed": 104,
+    "shard": 0,
+    "step": "97-104",
+    "task": "countdown"
+  },
+  "reserved_usd": 1.95,
+  "slot": "2-countdown-104-B-sampler96-0-generate-s0",
+  "state": "infrastructure_failure",
+  "submitted": 1796879490.539186,
+  "workspace": "aryehcarmi"
+}

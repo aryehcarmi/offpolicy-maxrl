@@ -1,0 +1,89 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.5328952040076256,
+  "finished": 1796886206.7780201,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T07:02:25.353687+00:00",
+    "gpu_seconds": 1390.7097957134247,
+    "id": "3-sorting-204-fixed-Oracle-own-selected-0-train-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "Oracle-own",
+      "checkpoint": "steps/000064/checkpoint",
+      "checkpoint_hashes": "steps/000064/checkpoint-sha256.json",
+      "checkpoint_id": "dec10-sorting/f1319d5348c87110c953c18ef691906cbe9695ec47ac9146e26fc42ca842d0e4/step-000064",
+      "current_probes": 0,
+      "elapsed_seconds": 1383.0659385640001,
+      "generated_responses": 16384,
+      "generated_tokens": 49152,
+      "label": "added Dec 10, exploratory",
+      "manifest_key": "f1319d5348c87110c953c18ef691906cbe9695ec47ac9146e26fc42ca842d0e4",
+      "old_probes": 0,
+      "optimizer_uses": 16384,
+      "rate": 3e-06,
+      "refresh": 0,
+      "refreshes": 0,
+      "responses": 16384,
+      "seed": 204,
+      "step": 64,
+      "test": {
+        "pass1": 0.3304859475213322,
+        "pass8": 0.6235676540820787
+      },
+      "test_file": "sealed/test.json",
+      "tokens": 49152,
+      "validation": {
+        "pass1": 0.32895420136341325,
+        "pass8": 0.640515102714349
+      },
+      "validation_by_update": {
+        "0": {
+          "pass1": 0.3357324097541917,
+          "pass8": 0.4050105055033
+        },
+        "16": {
+          "pass1": 0.3293096484536552,
+          "pass8": 0.5920659254271627
+        },
+        "32": {
+          "pass1": 0.3222780833290423,
+          "pass8": 0.641000963183906
+        },
+        "48": {
+          "pass1": 0.31940883083042526,
+          "pass8": 0.6301047507103748
+        },
+        "64": {
+          "pass1": 0.32895420136341325,
+          "pass8": 0.640515102714349
+        }
+      }
+    },
+    "started": "2026-12-10T06:39:14.764225+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "Oracle-own",
+    "candidate_set": "fixed",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "multiplier rate selected on seed 17; reuse existing same-rate Fresh where available",
+    "id": "3-sorting-204-fixed-Oracle-own-selected-0-train-a1",
+    "kind": "sorting",
+    "priority": 3,
+    "rate": 3e-06,
+    "refresh": 0,
+    "rule": "Oracle-own",
+    "seconds": 3300,
+    "seed": 204,
+    "step": 64,
+    "task": "sorting"
+  },
+  "reserved_usd": 1.3,
+  "slot": "3-sorting-204-fixed-Oracle-own-selected-0-train",
+  "state": "complete",
+  "submitted": 1796884747.098538,
+  "workspace": "acarmi"
+}

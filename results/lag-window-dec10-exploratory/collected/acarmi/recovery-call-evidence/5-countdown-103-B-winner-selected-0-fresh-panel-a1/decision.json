@@ -1,0 +1,9 @@
+{
+  "evidence": "collected/acarmi/recovery-call-evidence/5-countdown-103-B-winner-selected-0-fresh-panel-a1/decision.json",
+  "finished": "2026-12-10T15:40:58.175935+00:00",
+  "gpu_seconds": 3627.311580657959,
+  "id": "5-countdown-103-B-winner-selected-0-fresh-panel-a1",
+  "reason": "Provider returned its own handle after the original worker exited without a complete endpoint; interruption recorded in the worker log",
+  "started": "2026-12-10T14:40:30.963850+00:00",
+  "status": "infrastructure_failure"
+}

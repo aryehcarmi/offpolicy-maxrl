@@ -1,0 +1,53 @@
+{
+  "attempt": 1,
+  "estimated_usd": 1.829558146721787,
+  "finished": 1796925656.873696,
+  "reason": "Provider returned its own handle after the original worker exited without a complete endpoint; interruption recorded in the worker log",
+  "record": {
+    "evidence": "collected/acarmi/recovery-call-evidence/5-countdown-105-control-Fresh-frozen-0-fresh-panel-a1/decision.json",
+    "finished": "2026-12-10T18:00:19.695811+00:00",
+    "gpu_seconds": 4981.468713998795,
+    "id": "5-countdown-105-control-Fresh-frozen-0-fresh-panel-a1",
+    "reason": "Provider returned its own handle after the original worker exited without a complete endpoint; interruption recorded in the worker log",
+    "result": {
+      "completed_puzzles_reported": 192,
+      "status": "infrastructure_failure"
+    },
+    "started": "2026-12-10T16:37:18.273615+00:00",
+    "status": "infrastructure_failure"
+  },
+  "recovery_scope": "validation-selected Countdown scores",
+  "request": {
+    "action": "fresh-panel",
+    "arm": "Fresh",
+    "baseline_arm": "F32",
+    "candidate_set": "control",
+    "checkpoint_id": "lag-window-v1/c70cba4c6e762ae222cca91f72624c4c8d965637b8ff0a62e0d16347e6b75805/step-000032",
+    "checkpoint_manifest_sha256": "84f7c3a61e527b3bbdb60a01765d9fede1ec6678d7f1f4a2ca9c557a5a62ff4a",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "confirmation required; score shared control once",
+    "id": "5-countdown-105-control-Fresh-frozen-0-fresh-panel-a1",
+    "kind": "replay",
+    "mirrored": false,
+    "priority": 5,
+    "qualified_banks": [
+      "B"
+    ],
+    "rate": 9e-06,
+    "refresh": 0,
+    "rule": "Fresh",
+    "scoring_workspace": "acarmi",
+    "seconds": 9300,
+    "seed": 105,
+    "step": 32,
+    "task": "countdown",
+    "training_workspace": "acarmi"
+  },
+  "reserved_usd": 3.466666666666667,
+  "slot": "5-countdown-105-control-Fresh-frozen-0-fresh-panel",
+  "state": "infrastructure_failure",
+  "submit_started": 1796920629.6409972,
+  "submitted": 1796920628.3667111,
+  "training_workspace": "acarmi",
+  "workspace": "acarmi"
+}

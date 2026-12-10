@@ -1,0 +1,9 @@
+{
+  "evidence": "collected/acarmi/recovery-call-evidence/5-countdown-104-control-Fresh-frozen-0-fresh-panel-a1/decision.json",
+  "finished": "2026-12-10T18:00:18.836330+00:00",
+  "gpu_seconds": 4671.298238039017,
+  "id": "5-countdown-104-control-Fresh-frozen-0-fresh-panel-a1",
+  "reason": "Provider returned its own handle after the original worker exited without a complete endpoint; interruption recorded in the worker log",
+  "started": "2026-12-10T16:42:27.570375+00:00",
+  "status": "infrastructure_failure"
+}

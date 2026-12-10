@@ -1,0 +1,12 @@
+{
+  "checkpoint_manifest_sha256": "4d7eb89c40bccceaf587e35278cca5e71a843ca745a3b4c56bfa770285f03d63",
+  "draws": 1024,
+  "job": "5-countdown-105-B-Count-3e-6-0-train-a2",
+  "new_draws": 704,
+  "original_checkpoint_id": "dec10-overnight/5-countdown-105-B-Count-3e-6-0-train-a1/step-000032",
+  "pass1": 0.240234375,
+  "pass8": 0.453125,
+  "reused_draws": 320,
+  "validation_sha256": "ef60f7fd6c95c95f5450073da0253bde135119f34621fdcec4a634351630126b",
+  "verified": true
+}

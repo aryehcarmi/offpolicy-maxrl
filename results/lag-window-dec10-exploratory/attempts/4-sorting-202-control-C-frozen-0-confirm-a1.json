@@ -1,0 +1,113 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.49374441299173566,
+  "finished": 1796882572.7714071,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:01:32.845911+00:00",
+    "gpu_seconds": 1282.2922205924988,
+    "id": "4-sorting-202-control-C-frozen-0-confirm-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "C",
+      "checkpoint_id": "dec10-sorting/6da59e86c4c0d3ecd3296df9726a9b4963e379d1c30b6e0bd56d8bf1ccc545eb/step-000064",
+      "elapsed_seconds": 1274.71067247,
+      "evaluation_origin": "reconstructed baseline",
+      "frozen_panel_check": {
+        "differences": {
+          "0": {
+            "pass1": 0.0,
+            "pass8": 0.0
+          },
+          "16": {
+            "pass1": 0.0,
+            "pass8": 0.0
+          },
+          "32": {
+            "pass1": 0.0,
+            "pass8": 0.0
+          },
+          "48": {
+            "pass1": 0.0,
+            "pass8": 0.0
+          },
+          "64": {
+            "pass1": 0.0,
+            "pass8": 0.0
+          },
+          "test": {
+            "pass1": 0.0,
+            "pass8": 0.0
+          }
+        },
+        "max_absolute_difference": 0.0,
+        "original_test_sha256": "af2d9b665b74fd95cac1440fe526fc40cc2b1870f72d6deb7a8731aab3c5f841",
+        "status": "matched",
+        "tolerance": 0.0001
+      },
+      "generated_responses": 16384,
+      "inventory_sha256": "7698cdda355ad6d9f6097f017f55602879d20a0f7ea2c085d6e67bfe0585a301",
+      "label": "added Dec 10, exploratory",
+      "panel_sha256": "53e9d4ceb90e5f1161961e1bd9c7a7462c31ebbbb160c9c180661c278d0f2fbb",
+      "rate": 1e-06,
+      "seed": 202,
+      "source_job": "sort-202-C",
+      "untouched": {
+        "pass1": 0.343603465788383,
+        "pass8": 0.3538813541108329
+      },
+      "validation_permutations": {
+        "012": {
+          "pass1": 0.0035386166587375294,
+          "pass8": 0.027743878112605206
+        },
+        "021": {
+          "pass1": 0.9948211091715156,
+          "pass8": 0.9999999999998972
+        },
+        "102": {
+          "pass1": 1.948635967862856e-06,
+          "pass8": 1.5588913875463796e-05
+        },
+        "120": {
+          "pass1": 2.8937767158683503e-06,
+          "pass8": 2.3149755457384768e-05
+        },
+        "201": {
+          "pass1": 0.9961353889317509,
+          "pass8": 1.0
+        },
+        "210": {
+          "pass1": 0.0041766964059011666,
+          "pass8": 0.03281900089301617
+        }
+      }
+    },
+    "started": "2026-12-10T05:40:10.684282+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "confirm",
+    "arm": "C",
+    "baseline_replay": true,
+    "candidate_set": "control",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "shared controls on untouched panel and permutations",
+    "id": "4-sorting-202-control-C-frozen-0-confirm-a1",
+    "kind": "sorting",
+    "priority": 4,
+    "rate": 1e-06,
+    "refresh": 0,
+    "rule": "C",
+    "seconds": 4200,
+    "seed": 202,
+    "step": 64,
+    "task": "sorting"
+  },
+  "reserved_usd": 1.625,
+  "slot": "4-sorting-202-control-C-frozen-0-confirm",
+  "state": "complete",
+  "submitted": 1796881163.391343,
+  "workspace": "aryehcarmi"
+}

@@ -1,0 +1,9 @@
+{
+  "completed_shards": 4,
+  "downloaded_steps": 32,
+  "last_shard_finished": "2026-12-10T06:07:02+00:00",
+  "ready_before_0330": true,
+  "receipt_sha256": "02a5129baa7dbae507e81df5c86cbd4c4f112f5f2f475df51d1ec00f2e119563",
+  "seed": 101,
+  "verified": true
+}

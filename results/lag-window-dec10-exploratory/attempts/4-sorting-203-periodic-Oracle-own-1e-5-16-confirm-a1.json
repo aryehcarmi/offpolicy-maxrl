@@ -1,0 +1,83 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.04378424318631491,
+  "finished": 1796887369.0872462,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T07:21:35.578544+00:00",
+    "gpu_seconds": 36.24867343902588,
+    "id": "4-sorting-203-periodic-Oracle-own-1e-5-16-confirm-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "Oracle-own",
+      "checkpoint_id": "dec10-sorting/59ae201c8a7ca34849acd54164b5ed686c0db9706456136350ec24b55c80cfb0/step-000064",
+      "elapsed_seconds": 26.694867307000003,
+      "evaluation_origin": "retained checkpoint",
+      "frozen_panel_check": null,
+      "generated_responses": 0,
+      "inventory_sha256": "9be2a2557bfb4105f590f85ca64e096cbd2d800cefd94537d9567bb21eb791e0",
+      "label": "added Dec 10, exploratory",
+      "panel_sha256": "53e9d4ceb90e5f1161961e1bd9c7a7462c31ebbbb160c9c180661c278d0f2fbb",
+      "rate": 1e-05,
+      "seed": 203,
+      "source_job": null,
+      "untouched": {
+        "pass1": 0.37111517083613454,
+        "pass8": 0.6889473054618143
+      },
+      "validation_permutations": {
+        "012": {
+          "pass1": 0.4741159589626441,
+          "pass8": 0.9837146703672337
+        },
+        "021": {
+          "pass1": 0.5824865105900088,
+          "pass8": 0.99597400338542
+        },
+        "102": {
+          "pass1": 4.407697203260868e-06,
+          "pass8": 3.5260864246021744e-05
+        },
+        "120": {
+          "pass1": 8.830139093911643e-06,
+          "pass8": 7.063800481497475e-05
+        },
+        "201": {
+          "pass1": 0.6323386320830114,
+          "pass8": 0.9987196473301377
+        },
+        "210": {
+          "pass1": 0.45365199774165454,
+          "pass8": 0.9846826527694669
+        }
+      }
+    },
+    "started": "2026-12-10T07:20:59.374916+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "confirm",
+    "arm": "Oracle-own",
+    "candidate_set": "periodic",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "candidate for highlighting; run all six permutations and untouched 256 puzzles",
+    "id": "4-sorting-203-periodic-Oracle-own-1e-5-16-confirm-a1",
+    "kind": "sorting",
+    "parent": "4-sorting-203-periodic-Oracle-own-1e-5-16-train-a1",
+    "priority": 4,
+    "rate": 1e-05,
+    "refresh": 16,
+    "rule": "Oracle-own",
+    "seconds": 900,
+    "seed": 203,
+    "step": 64,
+    "task": "sorting",
+    "training_id": "4-sorting-203-periodic-Oracle-own-1e-5-16-train-a1"
+  },
+  "reserved_usd": 0.43333333333333335,
+  "slot": "4-sorting-203-periodic-Oracle-own-1e-5-16-confirm",
+  "state": "complete",
+  "submitted": 1796887140.065293,
+  "workspace": "aryehcarmi"
+}

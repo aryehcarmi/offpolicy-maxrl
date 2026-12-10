@@ -1,0 +1,89 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.4912885551717546,
+  "finished": 1796884733.573339,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:38:03.981127+00:00",
+    "gpu_seconds": 1275.4913835525513,
+    "id": "4-sorting-203-periodic-SNIS-1e-4-16-train-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "SNIS",
+      "checkpoint": "steps/000064/checkpoint",
+      "checkpoint_hashes": "steps/000064/checkpoint-sha256.json",
+      "checkpoint_id": "dec10-sorting/413dce23ba0edb9061818b360b5bdf37db6f7f74132b647e7bba81d16bd24420/step-000064",
+      "current_probes": 0,
+      "elapsed_seconds": 1267.664455983,
+      "generated_responses": 16384,
+      "generated_tokens": 49152,
+      "label": "added Dec 10, exploratory",
+      "manifest_key": "413dce23ba0edb9061818b360b5bdf37db6f7f74132b647e7bba81d16bd24420",
+      "old_probes": 0,
+      "optimizer_uses": 16384,
+      "rate": 0.0001,
+      "refresh": 16,
+      "refreshes": 3,
+      "responses": 16384,
+      "seed": 203,
+      "step": 64,
+      "test": {
+        "pass1": 0.31416632097406244,
+        "pass8": 0.6297780120466194
+      },
+      "test_file": "sealed/test.json",
+      "tokens": 49152,
+      "validation": {
+        "pass1": 0.3226786592250269,
+        "pass8": 0.6485854211815794
+      },
+      "validation_by_update": {
+        "0": {
+          "pass1": 0.3357324097541917,
+          "pass8": 0.4050105055033
+        },
+        "16": {
+          "pass1": 0.33362332301688696,
+          "pass8": 0.5339785287551138
+        },
+        "32": {
+          "pass1": 0.32921031375278165,
+          "pass8": 0.6329461766001357
+        },
+        "48": {
+          "pass1": 0.32444505214446806,
+          "pass8": 0.6519020213485636
+        },
+        "64": {
+          "pass1": 0.3226786592250269,
+          "pass8": 0.6485854211815794
+        }
+      }
+    },
+    "started": "2026-12-10T06:16:48.613429+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "SNIS",
+    "candidate_set": "periodic",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "4-sorting-203-periodic-SNIS-1e-4-16-train-a1",
+    "kind": "sorting",
+    "priority": 4,
+    "rate": 0.0001,
+    "refresh": 16,
+    "rule": "SNIS",
+    "seconds": 3300,
+    "seed": 203,
+    "step": 64,
+    "task": "sorting"
+  },
+  "reserved_usd": 1.3,
+  "slot": "4-sorting-203-periodic-SNIS-1e-4-16-train",
+  "state": "complete",
+  "submitted": 1796883383.642111,
+  "workspace": "acarmi"
+}

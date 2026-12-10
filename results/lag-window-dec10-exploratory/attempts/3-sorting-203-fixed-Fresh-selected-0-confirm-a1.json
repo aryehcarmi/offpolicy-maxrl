@@ -1,0 +1,83 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.04344026243024403,
+  "finished": 1796886899.878685,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T07:14:18.243431+00:00",
+    "gpu_seconds": 35.29611134529114,
+    "id": "3-sorting-203-fixed-Fresh-selected-0-confirm-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "Fresh",
+      "checkpoint_id": "dec10-sorting/0d5d5c673fcdba5eafcd4d7746e123596fe2bc03515de6867e25d85c26109b9e/step-000064",
+      "elapsed_seconds": 25.66295925,
+      "evaluation_origin": "retained checkpoint",
+      "frozen_panel_check": null,
+      "generated_responses": 0,
+      "inventory_sha256": "4499250bbdba262bd39e26ec56eb8fbc8c6edbb96ed8136c4871d87a5fd2a57e",
+      "label": "added Dec 10, exploratory",
+      "panel_sha256": "53e9d4ceb90e5f1161961e1bd9c7a7462c31ebbbb160c9c180661c278d0f2fbb",
+      "rate": 3e-06,
+      "seed": 203,
+      "source_job": null,
+      "untouched": {
+        "pass1": 0.3600292162584703,
+        "pass8": 0.6888192464816254
+      },
+      "validation_permutations": {
+        "012": {
+          "pass1": 0.48106025626269455,
+          "pass8": 0.9850182204579893
+        },
+        "021": {
+          "pass1": 0.5332202373747671,
+          "pass8": 0.9889549739094788
+        },
+        "102": {
+          "pass1": 2.1376241953345647e-06,
+          "pass8": 1.710083671617945e-05
+        },
+        "120": {
+          "pass1": 3.6377654392103e-06,
+          "pass8": 2.91016317190339e-05
+        },
+        "201": {
+          "pass1": 0.5637494033044858,
+          "pass8": 0.9965523926408356
+        },
+        "210": {
+          "pass1": 0.5037974290019714,
+          "pass8": 0.9925465397685043
+        }
+      }
+    },
+    "started": "2026-12-10T07:13:42.997095+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "confirm",
+    "arm": "Fresh",
+    "candidate_set": "fixed",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "candidate for highlighting; run all six permutations and untouched 256 puzzles",
+    "id": "3-sorting-203-fixed-Fresh-selected-0-confirm-a1",
+    "kind": "sorting",
+    "parent": "3-sorting-203-fixed-Fresh-selected-0-train-a1",
+    "priority": 3,
+    "rate": 3e-06,
+    "refresh": 0,
+    "rule": "Fresh",
+    "seconds": 900,
+    "seed": 203,
+    "step": 64,
+    "task": "sorting",
+    "training_id": "3-sorting-203-fixed-Fresh-selected-0-train-a1"
+  },
+  "reserved_usd": 0.43333333333333335,
+  "slot": "3-sorting-203-fixed-Fresh-selected-0-confirm",
+  "state": "complete",
+  "submitted": 1796886786.972098,
+  "workspace": "aryehcarmi"
+}

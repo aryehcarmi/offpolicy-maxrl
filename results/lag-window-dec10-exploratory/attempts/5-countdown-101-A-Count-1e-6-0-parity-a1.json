@@ -1,0 +1,61 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.36093607385291,
+  "finished": 1796880473.080776,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T05:26:43.324877+00:00",
+    "gpu_seconds": 914.5152814388275,
+    "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+    "kind": "replay",
+    "result": {
+      "action": "parity",
+      "candidate_set": "A",
+      "elapsed_seconds": 903.381722913,
+      "generated_responses": 0,
+      "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+      "label": "added Dec 10, exploratory",
+      "optimizer_uses": 8192,
+      "parity_checks": {
+        "1": {
+          "expected": 0.0002709996032714844,
+          "observed": 0.0002709996032714844
+        },
+        "32": {
+          "expected": 0.000429817626953125,
+          "observed": 0.000429817626953125
+        }
+      },
+      "rate": 1e-06,
+      "rule": "Count",
+      "seed": 101,
+      "status": "complete",
+      "updates": 32
+    },
+    "started": "2026-12-10T05:11:28.894991+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "parity",
+    "arm": "Count",
+    "candidate_set": "A",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+    "kind": "replay",
+    "priority": 5,
+    "rate": 1e-06,
+    "refresh": 0,
+    "rule": "Count",
+    "seconds": 2400,
+    "seed": 101,
+    "step": 32,
+    "task": "countdown"
+  },
+  "reserved_usd": 0.975,
+  "slot": "5-countdown-101-A-Count-1e-6-0-parity",
+  "state": "complete",
+  "submitted": 1796879484.149081,
+  "workspace": "acarmi"
+}

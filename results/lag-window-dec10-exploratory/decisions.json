@@ -1,0 +1,210 @@
+{
+  "4-sorting-201-control-Fresh-frozen-0-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-201-periodic-Oracle-own-1e-4-8-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-201-periodic-Oracle-own-1e-4-8-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "4-sorting-202-control-Fresh-frozen-0-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-202-periodic-Oracle-own-1e-4-8-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-202-periodic-Oracle-own-1e-4-8-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "4-sorting-203-control-Fresh-frozen-0-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-203-periodic-Oracle-own-1e-4-8-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-203-periodic-Oracle-own-1e-4-8-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "4-sorting-204-control-Fresh-frozen-0-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-204-periodic-Oracle-own-1e-4-8-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-204-periodic-Oracle-own-1e-4-8-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "4-sorting-205-control-Fresh-frozen-0-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-205-periodic-Oracle-own-1e-4-8-confirm": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "4-sorting-205-periodic-Oracle-own-1e-4-8-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-101-A-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-101-A-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-101-B-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-101-B-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-101-control-C-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-101-control-Fresh-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-102-A-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-102-A-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-102-B-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-102-B-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-102-control-C-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-102-control-Fresh-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-103-A-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-103-A-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-103-B-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-103-B-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-103-control-C-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-103-control-Fresh-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-104-A-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-104-A-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-Count-1e-6-0-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-Count-3e-6-0-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-Count-9e-6-0-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-SNIS-3e-6-0-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-SNIS-9e-6-0-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-cap2-3e-6-0-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-cap2-9e-6-0-train": {
+    "reason": "Launch cutoff reached before an available workspace slot, budget, or required inputs.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-104-B-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-104-control-C-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-104-control-Fresh-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-105-A-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-105-A-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-105-B-winner-selected-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-105-B-winner-selected-0-test": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-105-control-C-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  },
+  "5-countdown-105-control-Fresh-frozen-0-fresh-panel": {
+    "reason": "Conditional scoring was not submitted before 04:30 Eastern; consult report/decisions.json for qualifying morning follow-ups.",
+    "status": "skipped"
+  }
+}

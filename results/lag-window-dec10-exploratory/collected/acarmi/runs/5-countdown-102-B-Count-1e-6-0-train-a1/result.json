@@ -1,0 +1,1 @@
+{"action": "train", "candidate_set": "B", "checkpoint_id": "dec10-overnight/5-countdown-102-B-Count-1e-6-0-train-a1/step-000032", "elapsed_seconds": 2497.18807768, "generated_responses": 0, "id": "5-countdown-102-B-Count-1e-6-0-train-a1", "label": "added Dec 10, exploratory", "optimizer_uses": 8192, "rate": 1e-06, "rule": "Count", "seed": 102, "status": "complete", "updates": 32}

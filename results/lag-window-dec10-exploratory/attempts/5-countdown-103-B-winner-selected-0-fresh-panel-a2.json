@@ -1,0 +1,83 @@
+{
+  "attempt": 2,
+  "estimated_usd": 1.8662447430226536,
+  "finished": 1796923656.4720662,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T17:27:18.932254+00:00",
+    "gpu_seconds": 5083.062365293503,
+    "id": "5-countdown-103-B-winner-selected-0-fresh-panel-a2",
+    "kind": "replay",
+    "result": {
+      "action": "fresh-panel",
+      "baseline_arm": null,
+      "candidate_set": "B",
+      "checkpoint_id": "dec10-overnight/5-countdown-103-B-cap2-9e-6-0-train-a1/step-000032",
+      "elapsed_seconds": 5075.399953725,
+      "generated_responses": 4096,
+      "generated_tokens": 1126602,
+      "id": "5-countdown-103-B-winner-selected-0-fresh-panel-a2",
+      "label": "added Dec 10, exploratory",
+      "panel": "fresh-panel",
+      "panel_sha256": "1a6848f1d7e5f86bba8714e03de3cadcc67f55a6e1366642be8474caadc51722",
+      "pass1": 0.348388671875,
+      "pass8": 0.5580553127428127,
+      "rate": 9e-06,
+      "rule": "cap2",
+      "seed": 103,
+      "status": "complete"
+    },
+    "started": "2026-12-10T16:02:35.961719+00:00",
+    "status": "complete"
+  },
+  "recovery_scope": "validation-selected Countdown scores",
+  "request": {
+    "action": "fresh-panel",
+    "arm": "cap2",
+    "candidate_set": "B",
+    "checkpoint_id": "dec10-overnight/5-countdown-103-B-cap2-9e-6-0-train-a1/step-000032",
+    "checkpoint_manifest_sha256": "dfa49a186a75eceb5a08a14f21777053aaf201c523bec10e3b55cb708e88af6a",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "criterion met before launch cutoff",
+    "id": "5-countdown-103-B-winner-selected-0-fresh-panel-a2",
+    "kind": "replay",
+    "mirrored": true,
+    "policy_attempt": "5-countdown-103-B-cap2-9e-6-0-train-a1",
+    "priority": 5,
+    "qualified_banks": [
+      "B"
+    ],
+    "rate": 9e-06,
+    "refresh": 0,
+    "retry_of": "5-countdown-103-B-winner-selected-0-fresh-panel-a1",
+    "rule": "cap2",
+    "scoring_workspace": "acarmi",
+    "seconds": 9300,
+    "seed": 103,
+    "selection": {
+      "bank": "B",
+      "grid_terminal": true,
+      "parents": {
+        "101": "5-countdown-101-B-cap2-9e-6-0-train-a1",
+        "102": "5-countdown-102-B-cap2-9e-6-0-train-a1",
+        "103": "5-countdown-103-B-cap2-9e-6-0-train-a1",
+        "104": "5-countdown-104-B-cap2-9e-6-0-train-a1",
+        "105": "5-countdown-105-B-cap2-9e-6-0-train-a1"
+      },
+      "rate": 9e-06,
+      "rule": "cap2"
+    },
+    "step": 32,
+    "task": "countdown",
+    "training_id": "5-countdown-103-B-cap2-9e-6-0-train-a1",
+    "training_workspace": "aryehcarmi"
+  },
+  "reserved_usd": 3.466666666666667,
+  "slot": "5-countdown-103-B-winner-selected-0-fresh-panel",
+  "state": "complete",
+  "submit_started": 1796918351.030581,
+  "submitted": 1796918348.8862112,
+  "training_workspace": "aryehcarmi",
+  "workspace": "acarmi"
+}

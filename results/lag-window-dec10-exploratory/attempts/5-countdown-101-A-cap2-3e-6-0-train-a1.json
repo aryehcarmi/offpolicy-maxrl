@@ -1,0 +1,75 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.037259150968657596,
+  "finished": 1796890914.426408,
+  "reason": "Candidate-bank metadata missing for set A, seed 101, step 97.",
+  "record": {
+    "exit_code": 1,
+    "finished": "2026-12-10T08:20:27.601307+00:00",
+    "gpu_seconds": 18.179187297821045,
+    "id": "5-countdown-101-A-cap2-3e-6-0-train-a1",
+    "kind": "replay",
+    "result": {
+      "action": "train",
+      "candidate_set": "A",
+      "elapsed_seconds": 8.205245249999999,
+      "failure": "Candidate-bank metadata missing for set A, seed 101, step 97.",
+      "failure_type": "FileNotFoundError",
+      "generated_responses": 0,
+      "id": "5-countdown-101-A-cap2-3e-6-0-train-a1",
+      "label": "added Dec 10, exploratory",
+      "rate": 3e-06,
+      "rule": "cap2",
+      "seed": 101,
+      "status": "failed"
+    },
+    "started": "2026-12-10T08:20:09.575520+00:00",
+    "status": "failed"
+  },
+  "request": {
+    "action": "train",
+    "arm": "cap2",
+    "candidate_set": "A",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "parity passed",
+    "id": "5-countdown-101-A-cap2-3e-6-0-train-a1",
+    "kind": "replay",
+    "parity_receipt": {
+      "action": "parity",
+      "candidate_set": "A",
+      "elapsed_seconds": 903.381722913,
+      "generated_responses": 0,
+      "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+      "label": "added Dec 10, exploratory",
+      "optimizer_uses": 8192,
+      "parity_checks": {
+        "1": {
+          "expected": 0.0002709996032714844,
+          "observed": 0.0002709996032714844
+        },
+        "32": {
+          "expected": 0.000429817626953125,
+          "observed": 0.000429817626953125
+        }
+      },
+      "rate": 1e-06,
+      "rule": "Count",
+      "seed": 101,
+      "status": "complete",
+      "updates": 32
+    },
+    "priority": 5,
+    "rate": 3e-06,
+    "refresh": 0,
+    "rule": "cap2",
+    "seconds": 4500,
+    "seed": 101,
+    "step": 32,
+    "task": "countdown"
+  },
+  "reserved_usd": 1.7333333333333334,
+  "slot": "5-countdown-101-A-cap2-3e-6-0-train",
+  "state": "failed",
+  "submitted": 1796890802.298628,
+  "workspace": "acarmi"
+}

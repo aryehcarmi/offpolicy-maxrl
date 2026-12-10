@@ -1,0 +1,83 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.04383565629190869,
+  "finished": 1796882349.319915,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T05:57:53.938728+00:00",
+    "gpu_seconds": 36.391048192977905,
+    "id": "1-sorting-201-fixed-SNIS-1e-5-0-confirm-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "SNIS",
+      "checkpoint_id": "dec10-sorting/c43decb7b461ad4faa1e8fc1987f0be07c7761c8a6485b563ce636eb34b122de/step-000064",
+      "elapsed_seconds": 26.718049926,
+      "evaluation_origin": "retained checkpoint",
+      "frozen_panel_check": null,
+      "generated_responses": 0,
+      "inventory_sha256": "b36922e91b5fdb043b2bf6ef6e1bac155b8a073ac80c143cac1b05eb60e773a4",
+      "label": "added Dec 10, exploratory",
+      "panel_sha256": "53e9d4ceb90e5f1161961e1bd9c7a7462c31ebbbb160c9c180661c278d0f2fbb",
+      "rate": 1e-05,
+      "seed": 201,
+      "source_job": null,
+      "untouched": {
+        "pass1": 0.36816372052113916,
+        "pass8": 0.6656335396801764
+      },
+      "validation_permutations": {
+        "012": {
+          "pass1": 0.7504812269487502,
+          "pass8": 0.9998169833808923
+        },
+        "021": {
+          "pass1": 0.2622159486148345,
+          "pass8": 0.8621131855182798
+        },
+        "102": {
+          "pass1": 1.6936743931636463e-06,
+          "pass8": 1.3549295497109145e-05
+        },
+        "120": {
+          "pass1": 2.902857502316912e-06,
+          "pass8": 2.322254710815107e-05
+        },
+        "201": {
+          "pass1": 0.36484016325753665,
+          "pass8": 0.9520271676751048
+        },
+        "210": {
+          "pass1": 0.725014571969877,
+          "pass8": 0.999734284510672
+        }
+      }
+    },
+    "started": "2026-12-10T05:57:17.665546+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "confirm",
+    "arm": "SNIS",
+    "candidate_set": "fixed",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "candidate for highlighting; run all six permutations and untouched 256 puzzles",
+    "id": "1-sorting-201-fixed-SNIS-1e-5-0-confirm-a1",
+    "kind": "sorting",
+    "parent": "1-sorting-201-fixed-SNIS-1e-5-0-train-a1",
+    "priority": 1,
+    "rate": 1e-05,
+    "refresh": 0,
+    "rule": "SNIS",
+    "seconds": 900,
+    "seed": 201,
+    "step": 64,
+    "task": "sorting",
+    "training_id": "1-sorting-201-fixed-SNIS-1e-5-0-train-a1"
+  },
+  "reserved_usd": 0.43333333333333335,
+  "slot": "1-sorting-201-fixed-SNIS-1e-5-0-confirm",
+  "state": "complete",
+  "submitted": 1796882105.947989,
+  "workspace": "acarmi"
+}

@@ -1,0 +1,38 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.9542281909187635,
+  "finished": 1796882087.413049,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T05:54:03.341420+00:00",
+    "gpu_seconds": 2557.4780671596527,
+    "id": "2-countdown-101-B-sampler96-0-generate-s1-a1",
+    "kind": "banks",
+    "started": "2026-12-10T05:11:25.891282+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "generate",
+    "arm": "sampler96",
+    "candidate_set": "B",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "2-countdown-101-B-sampler96-0-generate-s1-a1",
+    "kind": "banks",
+    "priority": 2,
+    "rate": "",
+    "refresh": 0,
+    "rule": "sampler96",
+    "seconds": 5100,
+    "seed": 101,
+    "shard": 1,
+    "step": "105-112",
+    "task": "countdown"
+  },
+  "reserved_usd": 1.95,
+  "slot": "2-countdown-101-B-sampler96-0-generate-s1",
+  "state": "complete",
+  "submitted": 1796879482.157847,
+  "workspace": "acarmi"
+}

@@ -1,0 +1,82 @@
+{
+  "attempt": 2,
+  "estimated_usd": 0.8122232219378154,
+  "finished": 1796901695.586772,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T11:19:45.465216+00:00",
+    "gpu_seconds": 2164.23353767395,
+    "id": "5-countdown-102-A-cap2-3e-6-0-train-a2",
+    "kind": "replay",
+    "result": {
+      "action": "train",
+      "candidate_set": "A",
+      "checkpoint_id": "dec10-overnight/5-countdown-102-A-cap2-3e-6-0-train-a2/step-000032",
+      "elapsed_seconds": 2155.684099873,
+      "generated_responses": 1024,
+      "generated_tokens": 274419,
+      "id": "5-countdown-102-A-cap2-3e-6-0-train-a2",
+      "label": "added Dec 10, exploratory",
+      "optimizer_uses": 8192,
+      "panel": "validation",
+      "pass1": 0.240234375,
+      "pass8": 0.484375,
+      "rate": 3e-06,
+      "rule": "cap2",
+      "seed": 102,
+      "status": "complete",
+      "updates": 32
+    },
+    "started": "2026-12-10T10:43:41.260943+00:00",
+    "status": "complete"
+  },
+  "recovery_scope": "authorized Countdown extension",
+  "request": {
+    "action": "train",
+    "arm": "cap2",
+    "candidate_set": "A",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "parity passed",
+    "id": "5-countdown-102-A-cap2-3e-6-0-train-a2",
+    "kind": "replay",
+    "parity_receipt": {
+      "action": "parity",
+      "candidate_set": "A",
+      "elapsed_seconds": 903.381722913,
+      "generated_responses": 0,
+      "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+      "label": "added Dec 10, exploratory",
+      "optimizer_uses": 8192,
+      "parity_checks": {
+        "1": {
+          "expected": 0.0002709996032714844,
+          "observed": 0.0002709996032714844
+        },
+        "32": {
+          "expected": 0.000429817626953125,
+          "observed": 0.000429817626953125
+        }
+      },
+      "rate": 1e-06,
+      "rule": "Count",
+      "seed": 101,
+      "status": "complete",
+      "updates": 32
+    },
+    "priority": 5,
+    "rate": 3e-06,
+    "refresh": 0,
+    "rule": "cap2",
+    "seconds": 3900,
+    "seed": 102,
+    "step": 32,
+    "task": "countdown"
+  },
+  "reserved_usd": 1.5166666666666666,
+  "slot": "5-countdown-102-A-cap2-3e-6-0-train",
+  "state": "complete",
+  "submit_started": 1796899282.796944,
+  "submitted": 1796899281.925972,
+  "workspace": "acarmi"
+}

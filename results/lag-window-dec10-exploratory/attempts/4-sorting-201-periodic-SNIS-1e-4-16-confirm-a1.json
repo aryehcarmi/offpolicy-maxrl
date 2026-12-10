@@ -1,0 +1,83 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.0441398720741272,
+  "finished": 1796885587.091478,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:52:15.600137+00:00",
+    "gpu_seconds": 37.23349189758301,
+    "id": "4-sorting-201-periodic-SNIS-1e-4-16-confirm-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "SNIS",
+      "checkpoint_id": "dec10-sorting/1c6254d4ff68f3cef764b4c2dc2f2e9a22d3c268d9e951d9b40c0ae2b88d13c9/step-000064",
+      "elapsed_seconds": 27.715865319000002,
+      "evaluation_origin": "retained checkpoint",
+      "frozen_panel_check": null,
+      "generated_responses": 0,
+      "inventory_sha256": "576ac7b2fe6d0b59e888e41619d3e07478057536b4423169bebef3f405ad0fb3",
+      "label": "added Dec 10, exploratory",
+      "panel_sha256": "53e9d4ceb90e5f1161961e1bd9c7a7462c31ebbbb160c9c180661c278d0f2fbb",
+      "rate": 0.0001,
+      "seed": 201,
+      "source_job": null,
+      "untouched": {
+        "pass1": 0.35366550225672655,
+        "pass8": 0.6927011126238646
+      },
+      "validation_permutations": {
+        "012": {
+          "pass1": 0.45147682504091774,
+          "pass8": 0.9912564555758656
+        },
+        "021": {
+          "pass1": 0.5682313230062708,
+          "pass8": 0.9986610891897981
+        },
+        "102": {
+          "pass1": 0.0004244762747418931,
+          "pass8": 0.0033904342055764906
+        },
+        "120": {
+          "pass1": 0.0005233548168002315,
+          "pass8": 0.004178468505337447
+        },
+        "201": {
+          "pass1": 0.5811171023178495,
+          "pass8": 0.9989460661293589
+        },
+        "210": {
+          "pass1": 0.4426736010403151,
+          "pass8": 0.9899007433686762
+        }
+      }
+    },
+    "started": "2026-12-10T06:51:38.569022+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "confirm",
+    "arm": "SNIS",
+    "candidate_set": "periodic",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "candidate for highlighting; run all six permutations and untouched 256 puzzles",
+    "id": "4-sorting-201-periodic-SNIS-1e-4-16-confirm-a1",
+    "kind": "sorting",
+    "parent": "4-sorting-201-periodic-SNIS-1e-4-16-train-a1",
+    "priority": 4,
+    "rate": 0.0001,
+    "refresh": 16,
+    "rule": "SNIS",
+    "seconds": 900,
+    "seed": 201,
+    "step": 64,
+    "task": "sorting",
+    "training_id": "4-sorting-201-periodic-SNIS-1e-4-16-train-a1"
+  },
+  "reserved_usd": 0.43333333333333335,
+  "slot": "4-sorting-201-periodic-SNIS-1e-4-16-confirm",
+  "state": "complete",
+  "submitted": 1796885462.418314,
+  "workspace": "aryehcarmi"
+}

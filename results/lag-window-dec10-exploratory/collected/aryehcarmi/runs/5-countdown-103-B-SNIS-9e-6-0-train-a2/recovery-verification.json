@@ -1,0 +1,12 @@
+{
+  "checkpoint_manifest_sha256": "a2a96dcf69a74241c5ddab5b7e75f0d9fe24feb16c037dae0f648fd186be441e",
+  "draws": 1024,
+  "job": "5-countdown-103-B-SNIS-9e-6-0-train-a2",
+  "new_draws": 640,
+  "original_checkpoint_id": "dec10-overnight/5-countdown-103-B-SNIS-9e-6-0-train-a1/step-000032",
+  "pass1": 0.2626953125,
+  "pass8": 0.4375,
+  "reused_draws": 384,
+  "validation_sha256": "93f45c4cded533bc6fb1140194855e59b7032e9f1b083c012ea3e17a6f3cd54b",
+  "verified": true
+}

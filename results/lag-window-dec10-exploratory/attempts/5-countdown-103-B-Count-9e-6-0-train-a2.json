@@ -1,0 +1,103 @@
+{
+  "attempt": 2,
+  "estimated_usd": 0.30456151949697075,
+  "finished": 1796900052.784341,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T10:53:59.848075+00:00",
+    "gpu_seconds": 758.4011309146881,
+    "id": "5-countdown-103-B-Count-9e-6-0-train-a2",
+    "kind": "replay",
+    "result": {
+      "action": "train",
+      "candidate_set": "B",
+      "checkpoint_id": "dec10-overnight/5-countdown-103-B-Count-9e-6-0-train-a1/step-000032",
+      "checkpoint_manifest_sha256": "30a629fefd67ad74fa8a3a734bd8973b8cdaf12c9f55608269ab0193550637bc",
+      "elapsed_seconds": 750.283922631,
+      "evaluation_responses_total": 1024,
+      "generated_before_interruption": 448,
+      "generated_responses": 576,
+      "generated_tokens": 370815,
+      "id": "5-countdown-103-B-Count-9e-6-0-train-a2",
+      "label": "added Dec 10, exploratory",
+      "new_training_updates": 0,
+      "optimizer_uses": 8192,
+      "original_training_attempt": "5-countdown-103-B-Count-9e-6-0-train-a1",
+      "panel": "validation",
+      "pass1": 0.0244140625,
+      "pass8": 0.1171875,
+      "rate": 9e-06,
+      "reused_chunks": 7,
+      "rule": "Count",
+      "seed": 103,
+      "status": "complete",
+      "training_id": "5-countdown-103-B-Count-9e-6-0-train-a1",
+      "updates": 32,
+      "validation_sha256": "ee0e36eae0353d9e833173e41d1d3e8f5a179eadc49a2c6fadac3bbfa7a169f9"
+    },
+    "started": "2026-12-10T10:41:21.448544+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "Count",
+    "candidate_set": "B",
+    "cohort": "added Dec 10, exploratory",
+    "completed_validation_puzzles": 56,
+    "condition": "parity passed; B bank complete by 03:30 ET",
+    "id": "5-countdown-103-B-Count-9e-6-0-train-a2",
+    "kind": "replay",
+    "original_checkpoint_id": "dec10-overnight/5-countdown-103-B-Count-9e-6-0-train-a1/step-000032",
+    "original_training_attempt": "5-countdown-103-B-Count-9e-6-0-train-a1",
+    "parity_receipt": {
+      "action": "parity",
+      "candidate_set": "A",
+      "elapsed_seconds": 903.381722913,
+      "generated_responses": 0,
+      "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+      "label": "added Dec 10, exploratory",
+      "optimizer_uses": 8192,
+      "parity_checks": {
+        "1": {
+          "expected": 0.0002709996032714844,
+          "observed": 0.0002709996032714844
+        },
+        "32": {
+          "expected": 0.000429817626953125,
+          "observed": 0.000429817626953125
+        }
+      },
+      "rate": 1e-06,
+      "rule": "Count",
+      "seed": 101,
+      "status": "complete",
+      "updates": 32
+    },
+    "priority": 5,
+    "rate": 9e-06,
+    "recorded_checkpoint_manifest_sha256": "30a629fefd67ad74fa8a3a734bd8973b8cdaf12c9f55608269ab0193550637bc",
+    "recovery": "set-b-validation-only",
+    "refresh": 0,
+    "rule": "Count",
+    "seconds": 3600,
+    "seed": 103,
+    "step": 32,
+    "task": "countdown",
+    "validation_draw_files": {
+      "validation/000032-draws/000000.jsonl": "02628f3422f16461413355912cc5fdccf5181afacade1a09778c6ecf81b5795a",
+      "validation/000032-draws/000008.jsonl": "045f8abd3fcb6741dea22db88dda8b0e16ddc023dcdd2a4652054459b8226d16",
+      "validation/000032-draws/000016.jsonl": "08f63d2ce9966aa3e64b467dead9fceb4c31862b5a28867b65fed29a2a64503b",
+      "validation/000032-draws/000024.jsonl": "5b8d1839944bbff38e581b349d487df9c4ccc8e60f45125e78b5c94c132a55a0",
+      "validation/000032-draws/000032.jsonl": "3fdb46736d77bede1ba5aba726789052712cecca89af51687602dade8457edf5",
+      "validation/000032-draws/000040.jsonl": "2dc89810860ce47dc6cfb9781e93bca0fa8da8028416a02399d4e4132a66fe1d",
+      "validation/000032-draws/000048.jsonl": "a685499691c1dba01aaa8faca9b069ec2d0de4ff666452f806ed938941eea52e"
+    }
+  },
+  "reserved_usd": 1.4083333333333334,
+  "slot": "5-countdown-103-B-Count-9e-6-0-train",
+  "state": "complete",
+  "submit_started": 1796899278.218245,
+  "submitted": 1796899141.756843,
+  "workspace": "aryehcarmi"
+}

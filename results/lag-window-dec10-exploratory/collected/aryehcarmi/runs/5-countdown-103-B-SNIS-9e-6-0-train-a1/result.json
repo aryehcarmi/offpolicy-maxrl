@@ -1,0 +1,1 @@
+{"action": "train", "candidate_set": "B", "checkpoint_id": "dec10-overnight/5-countdown-103-B-SNIS-9e-6-0-train-a1/step-000032", "elapsed_seconds": 1516.604694826, "generated_responses": 0, "id": "5-countdown-103-B-SNIS-9e-6-0-train-a1", "label": "added Dec 10, exploratory", "optimizer_uses": 8192, "rate": 9e-06, "rule": "SNIS", "seed": 103, "status": "complete", "updates": 32}

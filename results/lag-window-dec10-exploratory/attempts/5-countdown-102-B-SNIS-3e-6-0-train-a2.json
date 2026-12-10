@@ -1,0 +1,102 @@
+{
+  "attempt": 2,
+  "estimated_usd": 0.3288414288891686,
+  "finished": 1796900120.236879,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T10:55:09.294799+00:00",
+    "gpu_seconds": 825.6378030776978,
+    "id": "5-countdown-102-B-SNIS-3e-6-0-train-a2",
+    "kind": "replay",
+    "result": {
+      "action": "train",
+      "candidate_set": "B",
+      "checkpoint_id": "dec10-overnight/5-countdown-102-B-SNIS-3e-6-0-train-a1/step-000032",
+      "checkpoint_manifest_sha256": "d82d06456741d176489b46dc95df8f344033e4ec3860f8586fa05dcac9b386a3",
+      "elapsed_seconds": 818.6627466799999,
+      "evaluation_responses_total": 1024,
+      "generated_before_interruption": 384,
+      "generated_responses": 640,
+      "generated_tokens": 289132,
+      "id": "5-countdown-102-B-SNIS-3e-6-0-train-a2",
+      "label": "added Dec 10, exploratory",
+      "new_training_updates": 0,
+      "optimizer_uses": 8192,
+      "original_training_attempt": "5-countdown-102-B-SNIS-3e-6-0-train-a1",
+      "panel": "validation",
+      "pass1": 0.2431640625,
+      "pass8": 0.4921875,
+      "rate": 3e-06,
+      "reused_chunks": 6,
+      "rule": "SNIS",
+      "seed": 102,
+      "status": "complete",
+      "training_id": "5-countdown-102-B-SNIS-3e-6-0-train-a1",
+      "updates": 32,
+      "validation_sha256": "661519ba06b09829d8d24d29d93f4db07a9d3e128db6664147ab8ce1c986e69c"
+    },
+    "started": "2026-12-10T10:41:23.658394+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "SNIS",
+    "candidate_set": "B",
+    "cohort": "added Dec 10, exploratory",
+    "completed_validation_puzzles": 48,
+    "condition": "parity passed; B bank complete by 03:30 ET",
+    "id": "5-countdown-102-B-SNIS-3e-6-0-train-a2",
+    "kind": "replay",
+    "original_checkpoint_id": "dec10-overnight/5-countdown-102-B-SNIS-3e-6-0-train-a1/step-000032",
+    "original_training_attempt": "5-countdown-102-B-SNIS-3e-6-0-train-a1",
+    "parity_receipt": {
+      "action": "parity",
+      "candidate_set": "A",
+      "elapsed_seconds": 903.381722913,
+      "generated_responses": 0,
+      "id": "5-countdown-101-A-Count-1e-6-0-parity-a1",
+      "label": "added Dec 10, exploratory",
+      "optimizer_uses": 8192,
+      "parity_checks": {
+        "1": {
+          "expected": 0.0002709996032714844,
+          "observed": 0.0002709996032714844
+        },
+        "32": {
+          "expected": 0.000429817626953125,
+          "observed": 0.000429817626953125
+        }
+      },
+      "rate": 1e-06,
+      "rule": "Count",
+      "seed": 101,
+      "status": "complete",
+      "updates": 32
+    },
+    "priority": 5,
+    "rate": 3e-06,
+    "recorded_checkpoint_manifest_sha256": "d82d06456741d176489b46dc95df8f344033e4ec3860f8586fa05dcac9b386a3",
+    "recovery": "set-b-validation-only",
+    "refresh": 0,
+    "rule": "SNIS",
+    "seconds": 3600,
+    "seed": 102,
+    "step": 32,
+    "task": "countdown",
+    "validation_draw_files": {
+      "validation/000032-draws/000000.jsonl": "d8725ad9b102063a900e4362a8fb444c599a569df37586b688e03521792eb2a8",
+      "validation/000032-draws/000008.jsonl": "33d1df20903421a5a33b20671bff820c3fab694522aab0527cddfb0b6fa99894",
+      "validation/000032-draws/000016.jsonl": "2c434f104e32dff57f6c011731c0ef9fcda869535320d49c42b4f3f97cbdf285",
+      "validation/000032-draws/000024.jsonl": "9437cd9661905b01e9426d9ae93f0078ef46a93bd1011f7ea0d5363ca309afc3",
+      "validation/000032-draws/000032.jsonl": "126633c834f64e882d74f69ad56fbfe4db677115f959274a43a60c8c261bcadc",
+      "validation/000032-draws/000040.jsonl": "e68467283e1126de2605e2d21f7d7faf0d9e93a03031d0c2453ebcf7bf107b5a"
+    }
+  },
+  "reserved_usd": 1.4083333333333334,
+  "slot": "5-countdown-102-B-SNIS-3e-6-0-train",
+  "state": "complete",
+  "submit_started": 1796899280.4327831,
+  "submitted": 1796899141.756843,
+  "workspace": "acarmi"
+}

@@ -1,0 +1,89 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.4837614897025956,
+  "finished": 1796880705.4940102,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T05:31:25.368935+00:00",
+    "gpu_seconds": 1254.6472022533417,
+    "id": "1-sorting-202-fixed-SNIS-1e-5-0-train-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "SNIS",
+      "checkpoint": "steps/000064/checkpoint",
+      "checkpoint_hashes": "steps/000064/checkpoint-sha256.json",
+      "checkpoint_id": "dec10-sorting/070a2e5f8eabbafc07ec1fe4e5565c5467d2fa9542f595e8ef95a79eddfb2db7/step-000064",
+      "current_probes": 0,
+      "elapsed_seconds": 1246.7168649500002,
+      "generated_responses": 16384,
+      "generated_tokens": 49152,
+      "label": "added Dec 10, exploratory",
+      "manifest_key": "070a2e5f8eabbafc07ec1fe4e5565c5467d2fa9542f595e8ef95a79eddfb2db7",
+      "old_probes": 0,
+      "optimizer_uses": 16384,
+      "rate": 1e-05,
+      "refresh": 0,
+      "refreshes": 0,
+      "responses": 16384,
+      "seed": 202,
+      "step": 64,
+      "test": {
+        "pass1": 0.3284407664951958,
+        "pass8": 0.6133488960277247
+      },
+      "test_file": "sealed/test.json",
+      "tokens": 49152,
+      "validation": {
+        "pass1": 0.33190283972108775,
+        "pass8": 0.627944727079984
+      },
+      "validation_by_update": {
+        "0": {
+          "pass1": 0.3357324097541917,
+          "pass8": 0.4050105055033
+        },
+        "16": {
+          "pass1": 0.33183279421333484,
+          "pass8": 0.581182503103679
+        },
+        "32": {
+          "pass1": 0.3352567106656066,
+          "pass8": 0.5053465183211083
+        },
+        "48": {
+          "pass1": 0.3359728802103516,
+          "pass8": 0.5269529984550478
+        },
+        "64": {
+          "pass1": 0.33190283972108775,
+          "pass8": 0.627944727079984
+        }
+      }
+    },
+    "started": "2026-12-10T05:10:30.850435+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "SNIS",
+    "candidate_set": "fixed",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "1-sorting-202-fixed-SNIS-1e-5-0-train-a1",
+    "kind": "sorting",
+    "priority": 1,
+    "rate": 1e-05,
+    "refresh": 0,
+    "rule": "SNIS",
+    "seconds": 3300,
+    "seed": 202,
+    "step": 64,
+    "task": "sorting"
+  },
+  "reserved_usd": 1.3,
+  "slot": "1-sorting-202-fixed-SNIS-1e-5-0-train",
+  "state": "complete",
+  "submitted": 1796879425.1336389,
+  "workspace": "aryehcarmi"
+}

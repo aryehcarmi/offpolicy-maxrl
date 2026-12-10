@@ -1,0 +1,476 @@
+{
+  "binding_issues": [],
+  "configurations_tried": 26,
+  "confirmed": [
+    "sorting fixed Oracle-own 3e-06 (pass@8 tracking)",
+    "countdown B cap2 9e-06"
+  ],
+  "countdown_confirm": [
+    "B"
+  ],
+  "countdown_confirmation_details": [
+    {
+      "candidate_set": "B",
+      "config": "countdown B cap2 9e-06",
+      "parents": {
+        "101": {
+          "attempt": "5-countdown-101-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "102": {
+          "attempt": "5-countdown-102-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "103": {
+          "attempt": "5-countdown-103-B-cap2-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "104": {
+          "attempt": "5-countdown-104-B-cap2-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "105": {
+          "attempt": "5-countdown-105-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "rate": 9e-06,
+      "rule": "cap2"
+    }
+  ],
+  "countdown_winners": {
+    "A": {
+      "mean_validation_pass1": 0.2421875,
+      "parents": {
+        "101": {
+          "attempt": "5-countdown-101-A-SNIS-9e-6-0-train-a2",
+          "workspace": "acarmi"
+        },
+        "102": {
+          "attempt": "5-countdown-102-A-SNIS-9e-6-0-train-a2",
+          "workspace": "acarmi"
+        },
+        "103": {
+          "attempt": "5-countdown-103-A-SNIS-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "104": {
+          "attempt": "5-countdown-104-A-SNIS-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "105": {
+          "attempt": "5-countdown-105-A-SNIS-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "rate": 9e-06,
+      "rule": "SNIS",
+      "ties": [
+        {
+          "rate": 9e-06,
+          "rule": "SNIS"
+        }
+      ]
+    },
+    "B": {
+      "mean_validation_pass1": 0.271875,
+      "parents": {
+        "101": {
+          "attempt": "5-countdown-101-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "102": {
+          "attempt": "5-countdown-102-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "103": {
+          "attempt": "5-countdown-103-B-cap2-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "104": {
+          "attempt": "5-countdown-104-B-cap2-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "105": {
+          "attempt": "5-countdown-105-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "rate": 9e-06,
+      "rule": "cap2",
+      "ties": [
+        {
+          "rate": 9e-06,
+          "rule": "cap2"
+        }
+      ]
+    }
+  },
+  "provisional_countdown_rankings": {
+    "A": {
+      "mean_validation_pass1": 0.2421875,
+      "parents": {
+        "101": {
+          "attempt": "5-countdown-101-A-SNIS-9e-6-0-train-a2",
+          "workspace": "acarmi"
+        },
+        "102": {
+          "attempt": "5-countdown-102-A-SNIS-9e-6-0-train-a2",
+          "workspace": "acarmi"
+        },
+        "103": {
+          "attempt": "5-countdown-103-A-SNIS-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "104": {
+          "attempt": "5-countdown-104-A-SNIS-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "105": {
+          "attempt": "5-countdown-105-A-SNIS-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "rate": 9e-06,
+      "rule": "SNIS",
+      "ties": [
+        {
+          "rate": 9e-06,
+          "rule": "SNIS"
+        }
+      ]
+    },
+    "B": {
+      "mean_validation_pass1": 0.271875,
+      "parents": {
+        "101": {
+          "attempt": "5-countdown-101-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "102": {
+          "attempt": "5-countdown-102-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "103": {
+          "attempt": "5-countdown-103-B-cap2-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "104": {
+          "attempt": "5-countdown-104-B-cap2-9e-6-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "105": {
+          "attempt": "5-countdown-105-B-cap2-9e-6-0-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "rate": 9e-06,
+      "rule": "cap2",
+      "ties": [
+        {
+          "rate": 9e-06,
+          "rule": "cap2"
+        }
+      ]
+    }
+  },
+  "sort_confirm": [
+    {
+      "candidate_set": "fixed",
+      "config": "sorting fixed SNIS 1e-04",
+      "parents": {
+        "201": {
+          "attempt": "1-sorting-201-fixed-SNIS-1e-4-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "202": {
+          "attempt": "1-sorting-202-fixed-SNIS-1e-4-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "203": {
+          "attempt": "1-sorting-203-fixed-SNIS-1e-4-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "204": {
+          "attempt": "1-sorting-204-fixed-SNIS-1e-4-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "205": {
+          "attempt": "1-sorting-205-fixed-SNIS-1e-4-0-train-a1",
+          "workspace": "aryehcarmi"
+        }
+      },
+      "priority": 1,
+      "rate": 0.0001,
+      "refresh": 0,
+      "rule": "SNIS",
+      "skill_candidate": true,
+      "tracking": false,
+      "training_slots": [
+        "1-sorting-201-fixed-SNIS-1e-4-0-train",
+        "1-sorting-202-fixed-SNIS-1e-4-0-train",
+        "1-sorting-203-fixed-SNIS-1e-4-0-train",
+        "1-sorting-204-fixed-SNIS-1e-4-0-train",
+        "1-sorting-205-fixed-SNIS-1e-4-0-train"
+      ]
+    },
+    {
+      "candidate_set": "fixed",
+      "config": "sorting fixed SNIS 1e-05",
+      "parents": {
+        "201": {
+          "attempt": "1-sorting-201-fixed-SNIS-1e-5-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "202": {
+          "attempt": "1-sorting-202-fixed-SNIS-1e-5-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "203": {
+          "attempt": "1-sorting-203-fixed-SNIS-1e-5-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "204": {
+          "attempt": "1-sorting-204-fixed-SNIS-1e-5-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "205": {
+          "attempt": "1-sorting-205-fixed-SNIS-1e-5-0-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "priority": 1,
+      "rate": 1e-05,
+      "refresh": 0,
+      "rule": "SNIS",
+      "skill_candidate": true,
+      "tracking": false,
+      "training_slots": [
+        "1-sorting-201-fixed-SNIS-1e-5-0-train",
+        "1-sorting-202-fixed-SNIS-1e-5-0-train",
+        "1-sorting-203-fixed-SNIS-1e-5-0-train",
+        "1-sorting-204-fixed-SNIS-1e-5-0-train",
+        "1-sorting-205-fixed-SNIS-1e-5-0-train"
+      ]
+    },
+    {
+      "candidate_set": "fixed",
+      "config": "sorting fixed Oracle-own 3e-06",
+      "parents": {
+        "201": {
+          "attempt": "3-sorting-201-fixed-Oracle-own-selected-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "202": {
+          "attempt": "3-sorting-202-fixed-Oracle-own-selected-0-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "203": {
+          "attempt": "3-sorting-203-fixed-Oracle-own-selected-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "204": {
+          "attempt": "3-sorting-204-fixed-Oracle-own-selected-0-train-a1",
+          "workspace": "acarmi"
+        },
+        "205": {
+          "attempt": "3-sorting-205-fixed-Oracle-own-selected-0-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "priority": 3,
+      "rate": 3e-06,
+      "refresh": 0,
+      "rule": "Oracle-own",
+      "skill_candidate": true,
+      "tracking": true,
+      "training_slots": [
+        "3-sorting-201-fixed-Oracle-own-selected-0-train",
+        "3-sorting-202-fixed-Oracle-own-selected-0-train",
+        "3-sorting-203-fixed-Oracle-own-selected-0-train",
+        "3-sorting-204-fixed-Oracle-own-selected-0-train",
+        "3-sorting-205-fixed-Oracle-own-selected-0-train"
+      ]
+    },
+    {
+      "candidate_set": "periodic",
+      "config": "sorting periodic C 1e-04 refresh 16",
+      "parents": {
+        "201": {
+          "attempt": "4-sorting-201-periodic-C-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "202": {
+          "attempt": "4-sorting-202-periodic-C-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "203": {
+          "attempt": "4-sorting-203-periodic-C-1e-4-16-train-a1",
+          "workspace": "acarmi"
+        },
+        "204": {
+          "attempt": "4-sorting-204-periodic-C-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "205": {
+          "attempt": "4-sorting-205-periodic-C-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        }
+      },
+      "priority": 4,
+      "rate": 0.0001,
+      "refresh": 16,
+      "rule": "C",
+      "skill_candidate": true,
+      "tracking": false,
+      "training_slots": [
+        "4-sorting-201-periodic-C-1e-4-16-train",
+        "4-sorting-202-periodic-C-1e-4-16-train",
+        "4-sorting-203-periodic-C-1e-4-16-train",
+        "4-sorting-204-periodic-C-1e-4-16-train",
+        "4-sorting-205-periodic-C-1e-4-16-train"
+      ]
+    },
+    {
+      "candidate_set": "periodic",
+      "config": "sorting periodic Oracle-own 1e-04 refresh 16",
+      "parents": {
+        "201": {
+          "attempt": "4-sorting-201-periodic-Oracle-own-1e-4-16-train-a1",
+          "workspace": "acarmi"
+        },
+        "202": {
+          "attempt": "4-sorting-202-periodic-Oracle-own-1e-4-16-train-a1",
+          "workspace": "acarmi"
+        },
+        "203": {
+          "attempt": "4-sorting-203-periodic-Oracle-own-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "204": {
+          "attempt": "4-sorting-204-periodic-Oracle-own-1e-4-16-train-a1",
+          "workspace": "acarmi"
+        },
+        "205": {
+          "attempt": "4-sorting-205-periodic-Oracle-own-1e-4-16-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "priority": 4,
+      "rate": 0.0001,
+      "refresh": 16,
+      "rule": "Oracle-own",
+      "skill_candidate": true,
+      "tracking": false,
+      "training_slots": [
+        "4-sorting-201-periodic-Oracle-own-1e-4-16-train",
+        "4-sorting-202-periodic-Oracle-own-1e-4-16-train",
+        "4-sorting-203-periodic-Oracle-own-1e-4-16-train",
+        "4-sorting-204-periodic-Oracle-own-1e-4-16-train",
+        "4-sorting-205-periodic-Oracle-own-1e-4-16-train"
+      ]
+    },
+    {
+      "candidate_set": "periodic",
+      "config": "sorting periodic Oracle-own 1e-05 refresh 16",
+      "parents": {
+        "201": {
+          "attempt": "4-sorting-201-periodic-Oracle-own-1e-5-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "202": {
+          "attempt": "4-sorting-202-periodic-Oracle-own-1e-5-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "203": {
+          "attempt": "4-sorting-203-periodic-Oracle-own-1e-5-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "204": {
+          "attempt": "4-sorting-204-periodic-Oracle-own-1e-5-16-train-a1",
+          "workspace": "acarmi"
+        },
+        "205": {
+          "attempt": "4-sorting-205-periodic-Oracle-own-1e-5-16-train-a1",
+          "workspace": "aryehcarmi"
+        }
+      },
+      "priority": 4,
+      "rate": 1e-05,
+      "refresh": 16,
+      "rule": "Oracle-own",
+      "skill_candidate": true,
+      "tracking": false,
+      "training_slots": [
+        "4-sorting-201-periodic-Oracle-own-1e-5-16-train",
+        "4-sorting-202-periodic-Oracle-own-1e-5-16-train",
+        "4-sorting-203-periodic-Oracle-own-1e-5-16-train",
+        "4-sorting-204-periodic-Oracle-own-1e-5-16-train",
+        "4-sorting-205-periodic-Oracle-own-1e-5-16-train"
+      ]
+    },
+    {
+      "candidate_set": "periodic",
+      "config": "sorting periodic SNIS 1e-04 refresh 16",
+      "parents": {
+        "201": {
+          "attempt": "4-sorting-201-periodic-SNIS-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "202": {
+          "attempt": "4-sorting-202-periodic-SNIS-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "203": {
+          "attempt": "4-sorting-203-periodic-SNIS-1e-4-16-train-a1",
+          "workspace": "acarmi"
+        },
+        "204": {
+          "attempt": "4-sorting-204-periodic-SNIS-1e-4-16-train-a1",
+          "workspace": "aryehcarmi"
+        },
+        "205": {
+          "attempt": "4-sorting-205-periodic-SNIS-1e-4-16-train-a1",
+          "workspace": "acarmi"
+        }
+      },
+      "priority": 4,
+      "rate": 0.0001,
+      "refresh": 16,
+      "rule": "SNIS",
+      "skill_candidate": true,
+      "tracking": false,
+      "training_slots": [
+        "4-sorting-201-periodic-SNIS-1e-4-16-train",
+        "4-sorting-202-periodic-SNIS-1e-4-16-train",
+        "4-sorting-203-periodic-SNIS-1e-4-16-train",
+        "4-sorting-204-periodic-SNIS-1e-4-16-train",
+        "4-sorting-205-periodic-SNIS-1e-4-16-train"
+      ]
+    }
+  ],
+  "tuning": {
+    "Fresh": {
+      "criterion": "mean pass@8 at updates 16,24,32; ties use smaller rate",
+      "mean_validation_pass8_by_rate": {
+        "1e-04": 0.8952785098659487,
+        "1e-05": 0.6293798087594172,
+        "1e-06": 0.5985916102074393,
+        "3e-05": 0.6356883469252187,
+        "3e-06": 0.6380190733281129
+      },
+      "rate": 0.0001
+    },
+    "Oracle-own": {
+      "criterion": "mean pass@8 at updates 16,24,32; ties use smaller rate",
+      "mean_validation_pass8_by_rate": {
+        "1e-04": 0.5931480901336778,
+        "1e-05": 0.6188519907580894,
+        "1e-06": 0.5828593418160525,
+        "3e-05": 0.5494300332244645,
+        "3e-06": 0.6226655721205848
+      },
+      "rate": 3e-06
+    }
+  }
+}

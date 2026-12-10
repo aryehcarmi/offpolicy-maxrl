@@ -1,0 +1,82 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.29692038777801727,
+  "finished": 1796883019.973676,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:08:45.461621+00:00",
+    "gpu_seconds": 737.241073846817,
+    "id": "3-sorting-17-tune-Oracle-own-1e-5-0-train-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "Oracle-own",
+      "checkpoint": "steps/000032/checkpoint",
+      "checkpoint_hashes": "steps/000032/checkpoint-sha256.json",
+      "checkpoint_id": "dec10-sorting/73f2190b67c5041d9080894a77b7dc08daa9cba4f5675065994a356e94f86d79/step-000032",
+      "current_probes": 0,
+      "elapsed_seconds": 728.86542961,
+      "generated_responses": 8192,
+      "generated_tokens": 24576,
+      "label": "added Dec 10, exploratory",
+      "manifest_key": "73f2190b67c5041d9080894a77b7dc08daa9cba4f5675065994a356e94f86d79",
+      "old_probes": 0,
+      "optimizer_uses": 8192,
+      "rate": 1e-05,
+      "refresh": 0,
+      "refreshes": 0,
+      "responses": 8192,
+      "seed": 17,
+      "step": 32,
+      "test": null,
+      "test_file": null,
+      "tokens": 24576,
+      "validation": {
+        "pass1": 0.3183968466199066,
+        "pass8": 0.6132209524450492
+      },
+      "validation_by_update": {
+        "0": {
+          "pass1": 0.3357324097541917,
+          "pass8": 0.4050105055033
+        },
+        "16": {
+          "pass1": 0.3317358963396847,
+          "pass8": 0.6016704784423794
+        },
+        "24": {
+          "pass1": 0.3269142919181918,
+          "pass8": 0.6416645413868396
+        },
+        "32": {
+          "pass1": 0.3183968466199066,
+          "pass8": 0.6132209524450492
+        }
+      }
+    },
+    "started": "2026-12-10T05:56:28.352721+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "Oracle-own",
+    "candidate_set": "tune",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "3-sorting-17-tune-Oracle-own-1e-5-0-train-a1",
+    "kind": "sorting",
+    "priority": 3,
+    "rate": 1e-05,
+    "refresh": 0,
+    "rule": "Oracle-own",
+    "seconds": 2200,
+    "seed": 17,
+    "step": 32,
+    "task": "sorting"
+  },
+  "reserved_usd": 0.9027777777777778,
+  "slot": "3-sorting-17-tune-Oracle-own-1e-5-0-train",
+  "state": "complete",
+  "submitted": 1796882118.732395,
+  "workspace": "aryehcarmi"
+}

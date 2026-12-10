@@ -1,0 +1,89 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.5003723714550337,
+  "finished": 1796884866.986413,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:40:10.431637+00:00",
+    "gpu_seconds": 1300.646567106247,
+    "id": "4-sorting-205-periodic-C-1e-4-16-train-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "C",
+      "checkpoint": "steps/000064/checkpoint",
+      "checkpoint_hashes": "steps/000064/checkpoint-sha256.json",
+      "checkpoint_id": "dec10-sorting/241d3058489b8ec30c3b05b8635c9e632fe642fbdedad04a347aec31110f24c5/step-000064",
+      "current_probes": 0,
+      "elapsed_seconds": 1283.1393818299998,
+      "generated_responses": 16384,
+      "generated_tokens": 49152,
+      "label": "added Dec 10, exploratory",
+      "manifest_key": "241d3058489b8ec30c3b05b8635c9e632fe642fbdedad04a347aec31110f24c5",
+      "old_probes": 0,
+      "optimizer_uses": 16384,
+      "rate": 0.0001,
+      "refresh": 16,
+      "refreshes": 3,
+      "responses": 16384,
+      "seed": 205,
+      "step": 64,
+      "test": {
+        "pass1": 0.31249743551209824,
+        "pass8": 0.31256816597044573
+      },
+      "test_file": "sealed/test.json",
+      "tokens": 49152,
+      "validation": {
+        "pass1": 0.3124991518941095,
+        "pass8": 0.31257071566243105
+      },
+      "validation_by_update": {
+        "0": {
+          "pass1": 0.3357324097541917,
+          "pass8": 0.4050105055033
+        },
+        "16": {
+          "pass1": 0.312499063820706,
+          "pass8": 0.31258831016826316
+        },
+        "32": {
+          "pass1": 0.31249909355433914,
+          "pass8": 0.3125822654314536
+        },
+        "48": {
+          "pass1": 0.3124990922166918,
+          "pass8": 0.3125763309183823
+        },
+        "64": {
+          "pass1": 0.3124991518941095,
+          "pass8": 0.31257071566243105
+        }
+      }
+    },
+    "started": "2026-12-10T06:18:29.911432+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "C",
+    "candidate_set": "periodic",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "4-sorting-205-periodic-C-1e-4-16-train-a1",
+    "kind": "sorting",
+    "priority": 4,
+    "rate": 0.0001,
+    "refresh": 16,
+    "rule": "C",
+    "seconds": 3300,
+    "seed": 205,
+    "step": 64,
+    "task": "sorting"
+  },
+  "reserved_usd": 1.3,
+  "slot": "4-sorting-205-periodic-C-1e-4-16-train",
+  "state": "complete",
+  "submitted": 1796883501.297046,
+  "workspace": "aryehcarmi"
+}

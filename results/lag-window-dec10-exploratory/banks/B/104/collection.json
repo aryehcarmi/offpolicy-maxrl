@@ -1,0 +1,13 @@
+{
+  "candidate_set": "B",
+  "completed_shards": 4,
+  "downloaded_steps": 32,
+  "generated_this_attempt": 1280,
+  "last_shard_finished": "2026-12-10T11:16:31.313114+00:00",
+  "ready_before_0330": false,
+  "receipt_sha256": "fd728ca7559a79e238308866660f01d9a933601227f0361783debfa353788472",
+  "responses": 8192,
+  "seed": 104,
+  "verified": true,
+  "workspace": "aryehcarmi"
+}

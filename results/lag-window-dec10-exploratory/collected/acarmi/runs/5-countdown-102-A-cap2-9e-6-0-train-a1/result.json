@@ -1,0 +1,14 @@
+{
+  "action": "train",
+  "candidate_set": "A",
+  "elapsed_seconds": 6.3635184350000005,
+  "failure": "Candidate-bank metadata missing for set A, seed 102, step 97.",
+  "failure_type": "FileNotFoundError",
+  "generated_responses": 0,
+  "id": "5-countdown-102-A-cap2-9e-6-0-train-a1",
+  "label": "added Dec 10, exploratory",
+  "rate": 9e-06,
+  "rule": "cap2",
+  "seed": 102,
+  "status": "failed"
+}

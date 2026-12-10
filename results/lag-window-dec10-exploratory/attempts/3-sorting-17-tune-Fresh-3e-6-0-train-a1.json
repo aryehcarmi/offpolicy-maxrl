@@ -1,0 +1,82 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.3024291260242462,
+  "finished": 1796883722.9535518,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:21:08.609089+00:00",
+    "gpu_seconds": 752.4960412979126,
+    "id": "3-sorting-17-tune-Fresh-3e-6-0-train-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "Fresh",
+      "checkpoint": "steps/000032/checkpoint",
+      "checkpoint_hashes": "steps/000032/checkpoint-sha256.json",
+      "checkpoint_id": "dec10-sorting/bd71c94b8c222840b5ef1878668ec9db145effecb0c1c9e0c7e88faa25e062c4/step-000032",
+      "current_probes": 0,
+      "elapsed_seconds": 741.019525351,
+      "generated_responses": 8192,
+      "generated_tokens": 24576,
+      "label": "added Dec 10, exploratory",
+      "manifest_key": "bd71c94b8c222840b5ef1878668ec9db145effecb0c1c9e0c7e88faa25e062c4",
+      "old_probes": 0,
+      "optimizer_uses": 8192,
+      "rate": 3e-06,
+      "refresh": 0,
+      "refreshes": 0,
+      "responses": 8192,
+      "seed": 17,
+      "step": 32,
+      "test": null,
+      "test_file": null,
+      "tokens": 24576,
+      "validation": {
+        "pass1": 0.3212544998069462,
+        "pass8": 0.637673319161483
+      },
+      "validation_by_update": {
+        "0": {
+          "pass1": 0.3357324097541917,
+          "pass8": 0.4050105055033
+        },
+        "16": {
+          "pass1": 0.3240353237317907,
+          "pass8": 0.6367148119840242
+        },
+        "24": {
+          "pass1": 0.3239535473573397,
+          "pass8": 0.6396690888388314
+        },
+        "32": {
+          "pass1": 0.3212544998069462,
+          "pass8": 0.637673319161483
+        }
+      }
+    },
+    "started": "2026-12-10T06:08:36.238803+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "train",
+    "arm": "Fresh",
+    "candidate_set": "tune",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "",
+    "id": "3-sorting-17-tune-Fresh-3e-6-0-train-a1",
+    "kind": "sorting",
+    "priority": 3,
+    "rate": 3e-06,
+    "refresh": 0,
+    "rule": "Fresh",
+    "seconds": 2200,
+    "seed": 17,
+    "step": 32,
+    "task": "sorting"
+  },
+  "reserved_usd": 0.9027777777777778,
+  "slot": "3-sorting-17-tune-Fresh-3e-6-0-train",
+  "state": "complete",
+  "submitted": 1796882907.006769,
+  "workspace": "acarmi"
+}

@@ -1,0 +1,83 @@
+{
+  "attempt": 1,
+  "estimated_usd": 0.04530228550566568,
+  "finished": 1796885102.746495,
+  "reason": "",
+  "record": {
+    "exit_code": 0,
+    "finished": "2026-12-10T06:43:59.615182+00:00",
+    "gpu_seconds": 40.45248293876648,
+    "id": "4-sorting-203-periodic-C-1e-4-16-confirm-a1",
+    "kind": "sorting",
+    "result": {
+      "arm": "C",
+      "checkpoint_id": "dec10-sorting/02d9e46bfe90cb88ac3c0d9618afd3e1d094ba2c779958154d80c493d82bade3/step-000064",
+      "elapsed_seconds": 32.268133705,
+      "evaluation_origin": "retained checkpoint",
+      "frozen_panel_check": null,
+      "generated_responses": 0,
+      "inventory_sha256": "9921a285be950df002729034ecd42e8100070a1f1bcb45c341c79df2c6fffd08",
+      "label": "added Dec 10, exploratory",
+      "panel_sha256": "53e9d4ceb90e5f1161961e1bd9c7a7462c31ebbbb160c9c180661c278d0f2fbb",
+      "rate": 0.0001,
+      "seed": 203,
+      "source_job": null,
+      "untouched": {
+        "pass1": 0.3437452120716901,
+        "pass8": 0.343998625865313
+      },
+      "validation_permutations": {
+        "012": {
+          "pass1": 5.6868816253935345e-05,
+          "pass8": 0.00045483885214510665
+        },
+        "021": {
+          "pass1": 0.999912569044035,
+          "pass8": 1.0
+        },
+        "102": {
+          "pass1": 1.4401464032564967e-05,
+          "pass8": 0.00011520028124488228
+        },
+        "120": {
+          "pass1": 1.5777932055338615e-05,
+          "pass8": 0.0001262062579692221
+        },
+        "201": {
+          "pass1": 0.9998677690353606,
+          "pass8": 1.0
+        },
+        "210": {
+          "pass1": 9.85756775528451e-05,
+          "pass8": 0.0007883067528938808
+        }
+      }
+    },
+    "started": "2026-12-10T06:43:19.286054+00:00",
+    "status": "complete"
+  },
+  "request": {
+    "action": "confirm",
+    "arm": "C",
+    "candidate_set": "periodic",
+    "cohort": "added Dec 10, exploratory",
+    "condition": "candidate for highlighting; run all six permutations and untouched 256 puzzles",
+    "id": "4-sorting-203-periodic-C-1e-4-16-confirm-a1",
+    "kind": "sorting",
+    "parent": "4-sorting-203-periodic-C-1e-4-16-train-a1",
+    "priority": 4,
+    "rate": 0.0001,
+    "refresh": 16,
+    "rule": "C",
+    "seconds": 900,
+    "seed": 203,
+    "step": 64,
+    "task": "sorting",
+    "training_id": "4-sorting-203-periodic-C-1e-4-16-train-a1"
+  },
+  "reserved_usd": 0.43333333333333335,
+  "slot": "4-sorting-203-periodic-C-1e-4-16-confirm",
+  "state": "complete",
+  "submitted": 1796884993.0641081,
+  "workspace": "acarmi"
+}
