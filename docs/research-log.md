@@ -103,6 +103,25 @@ Refresh-once minus Count was +0.18 points on validation (95% paired t interval �
 
 At the same learning rate, the mean realized step length across the first eight updates and five seeds was 0.000227 for Refresh-once and 0.000356 for Count, 36.2% shorter for Refresh-once. [Per-update step lengths](../results/lag-window/refresh-once/step-lengths.csv)
 
+## Three-number sorting validation, 2026-12-09
+
+On this task, the model returns the labels A, B and C in order of their numeric values. We accept either ascending or descending order, so a response solves the puzzle whenever it puts the label of the median value in the middle. Uniform guessing solves one-third of puzzles in one draw. [Task and verifier](https://github.com/aryehcarmi/offpolicy-maxrl/blob/cf8841883ae7c7cf01ba56a097a14f0430ece02e/src/maxrl/lag_sort.py#L43)
+
+All six arms reached update 64 on seeds 201–205. The table averages the final validation scores across the five seeds on the same 128 puzzles. Pass@1 was the selection metric. Pass@8 is the probability of at least one solve in eight independent draws, calculated for each puzzle before averaging.
+
+| Arm | Validation pass@1 | Validation pass@8 |
+|---|---:|---:|
+| Fresh | 37.70% | 87.02% |
+| Count | 31.22% | 32.44% |
+| SNIS | 33.19% | 56.38% |
+| M-match | 31.84% | 63.54% |
+| Oracle-match | 31.83% | 63.53% |
+| Oracle-shuffle | 31.17% | 35.00% |
+
+**Which puzzles did Count solve?** On every seed, exactly 40 of the 128 puzzles had solve probability above 90%. Comparing puzzle IDs showed that these were the same 40 puzzles every time, exactly those with the median value under label C. Always putting C in the middle would solve 40/128 (31.25%) on this panel. That gives a concrete explanation for Count’s 31.22% mean pass@1.
+
+**Why check label permutations?** The two matched-multiplier arms reached about 64% pass@8 while their pass@1 stayed near 32%. A model can raise its chance of solving within eight draws by varying which label it puts in the middle, even if it ignores the numbers. Fresh also varied substantially across seeds. Its pass@1 reached 51.87% on seed 204 and ranged from 33.04% to 34.98% on the other four. To check whether a model follows the values when their labels change, we specified rescoring each final checkpoint on all six label assignments of each validation triple. Across those 768 puzzles, a policy that ignores the numbers has exactly one-third pass@1.
+
 ## Report updates
 
 - **2026-12-01 · Full-model extension (`f740b6f`).** After the first exploratory refit table was read, two paired comparisons were added. Across all parameters on confirmation, the paired differences in scaled batch error were +201.2738 for Count minus Uncorrected (95% interval [+65.14473, +339.6202]) and +132.9626 for assigned minus Uncorrected ([+32.14337, +238.3714]). The extension now reports point estimates for the cosine of the mean update because resampling batches adds noise to that update and tends to lower its cosine with the fixed reference. The two raw-error figures dropped the fitted-scalar subtitle. [Poster numbers](../results/poster/numbers.md#scale-refit-on-each-parameter-set-exploratory) · [Confirmation refit table](../results/mechanism/full-model/extension/confirmation/README.md#scale-refit-on-each-parameter-set-exploratory)
