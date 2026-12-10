@@ -1,0 +1,25 @@
+{
+  "cap_usd": 3,
+  "cohort": "added Dec 10, exploratory, post-cutoff extension",
+  "global_steps": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "gpu": "A10",
+  "id": "extension-b104-shard0-a2",
+  "max_seconds": 4500,
+  "original_job": "2-countdown-104-B-sampler96-0-generate-s0-a1",
+  "original_rows_sha256": {
+    "97": "9f623b007cbb7dac7b164b62414040950da5beef016ab89078acab5c2b798627",
+    "98": "50957877fb51c4ae337d76ad1b4ecdf79ac5f5e0c3a53e30d6d358d15085f269",
+    "99": "b57e182e37a5a90dc366c9c1bdaa837f5913fa9bff00d0c5510b09f3a0f98676"
+  },
+  "reservation_usd": 1.7333333333333334,
+  "responses": 1280,
+  "seed": 104,
+  "workspace": "aryehcarmi",
+  "writable_volume": "dec10-b104-private-recovery-v1"
+}
