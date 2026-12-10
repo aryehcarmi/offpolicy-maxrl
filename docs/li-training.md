@@ -58,10 +58,10 @@ An unsuccessful kernel check never silently switches kernels.
 
 ## Local checks and CPU build
 
-Work on `li-replication`, started at `origin/main` commit
-`997314d180b24fc12c14236e2107175162cb3510`. Only newly added files belong in
-these commits. Do not inspect the `mechanism-study` branch or its files.
-The independent proof uses only `docs/methods.md` and `docs/toy.md`.
+Run the checks below from `main`. The original replication work began on
+`li-replication` at commit `997314d180b24fc12c14236e2107175162cb3510`.
+The launcher and independent multiplier proof were merged into `main`.
+The proof uses [the methods](methods.md) and [the toy model](toy.md).
 
 ```bash
 uv sync --frozen --python 3.12 --extra study --extra test
@@ -88,13 +88,9 @@ build to the first authorized GPU job. After a FA3 build or kernel-check failure
 try only **one** justified fix, then stop if it still fails. A different kernel
 requires user approval. After a non-kernel run failure, retry once and then stop.
 
-Commit and push the tested additions **to `li-replication`**, then report the
-commit, test results, and CPU build/dry-run result. If the push is refused, stop;
-do not start the GPU phase or push to `main`.
-
 ## GPU order and cost gate
 
-After the successful code push, launch these two commands together and record
+After the local tests and CPU preflight pass, launch these two commands together and record
 their exact `ap-...` IDs from the CLI output:
 
 ```bash
@@ -162,12 +158,10 @@ Run the existing summary without importing the training/GPU environment:
 .venv/bin/python scripts/li_replication.py summary --out runs/replication
 ```
 
-Commit the six original evaluator JSON records and summary beneath the new
-`results/replication/` directory, with worker attempt/cost evidence and a report
-of each seed, three-seed mean, sample SD, agreement-band decision, time, cost,
-and every observed deviation. Preserve the existing wrapper's paired comparison
-and t intervals. Use **`git add -f results/replication/`**, because that output
-directory is ignored; do not change `.gitignore`.
+The [replication results](../results/replication/) include the six original evaluator
+records, per-seed accuracies, three-seed means and sample SDs, the paired
+comparison, and the agreement-band decisions. The report also records run times,
+costs and deviations from the protocol.
 
 Beside our seed results, report the authors' own step-40 accuracies from
 `results/deviation_0.6b/steps.csv` at the pinned upstream commit, column `acc_run`:
@@ -181,7 +175,7 @@ The CSV's exact fractions are respectively
 `[0.169921875, 0.251953125, 0.20703125]` and
 `[0.302734375, 0.337890625, 0.322265625]`. The fixed agreement comparison uses
 the published **20.9%/32.0%** rows, not a replacement computed from their rounded
-seed displays. Published figures are reference values until our jobs complete.
+seed displays. The [final report](../results/replication/README.md) compares the six runs with those references.
 
 ## Pre-GPU verification on November 30, 2026
 

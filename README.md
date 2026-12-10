@@ -13,26 +13,36 @@ In the controlled Qwen3-0.6B runs on Countdown, Count divides the importance-wei
 | Genuine-lag screen | At the longest lag, usable puzzles accounted for 0.00% of nonempty target groups on the Fresh trajectory and 25.89% on the Count trajectory. No condition passed both the drift and overlap gates. [Screen results](results/genuine-lag/) |
 | Full-model check | On the registered confirmation batches, Count had 5.078142 times Uncorrected’s raw batch error over all parameters. Count with each puzzle’s own correction had 2.645456 times Uncorrected’s error. [Full-model results](results/mechanism/full-model/) |
 | Full-model extension (64 batches) | On confirmation across all parameters, raw batch error relative to Uncorrected was 5.610597 [5.014179, 6.13603] for Count and 2.986059 [2.686863, 3.240511] for Count with each puzzle’s own correction (95% intervals). In the exploratory comparison with one scale per method fitted on discovery, Count’s scaled batch error minus the error with each puzzle’s own correction was +68.31122 [−4.616721, +139.8047]. The interval includes zero. Uncorrected had the lowest scaled error (8068.955); SNIS equals Uncorrected for every group under induced drift. In the descriptive split added after the results were read, scatter between batches accounted for 97.35% of Count’s raw batch error. [Confirmation results](results/mechanism/full-model/extension/confirmation/README.md) · [Error split](results/mechanism/full-model/extension/split/README.md) |
-| Dec 10 overnight sweep · added Dec 10, exploratory | On untouched puzzles, short-lag capped Count beat tuned Count by 3.84 pass@1 points on Countdown. On sorting, the exact multiplier tracked same-rate Fresh on pass@8. [Results and five-seed comparisons](results/lag-window-dec10-exploratory/) |
+| Frozen lag-window study (December 9) | Across five paired seeds, assigning each puzzle its own multiplier instead of a shuffled one changed held-out pass@8 by +26.9 percentage points on sorting (exact multiplier, 95% paired interval +24.7 to +29.2) and −0.2 points on Countdown (estimated multiplier, −0.9 to +0.4). [Study results](results/lag-window/) · [Paired test comparisons](results/lag-window/paired-test-comparisons.csv) |
+| Sampler age, learning rate, and weight capping · added Dec 10, exploratory | On untouched puzzles, short-lag capped Count beat tuned Count by 3.84 pass@1 points on Countdown. On sorting, the exact multiplier tracked same-rate Fresh on pass@8. [Results and five-seed comparisons](results/lag-window-dec10-exploratory/) |
 
 ## Known limits
 
+### Original Countdown training matrix
+
 - Tuning used one seed per cell. Fresh, SNIS and Uncorrected selected the highest learning rate tried, `9e-6`. [Tuning scores](results/poster/numbers.md#learning-rate-tuning)
 - Count and SNIS each used five training seeds. Fresh and Uncorrected each used three. [Test results by seed](results/poster/numbers.md#individual-training-seeds)
-- All main training runs lasted 128 updates. The stale samplers used a single refresh interval of 64 updates. [Matrix design](docs/matrix.md)
+- The main runs lasted 128 updates. The stale samplers used a single refresh interval of 64 updates. [Matrix design](docs/matrix.md)
 - The share of test responses that reached the 377-token cap without an end-of-sequence token ranged from 34% to 48% across trained methods, averaging over seeds. [Answer breakdown](results/matrix/answer-breakdown.md)
+
+### Other study limits
+
 - The mechanism study and full-model check used induced drift at the untrained model. The genuine-lag column stopped at screening. [Mechanism protocol](docs/mechanism-study.md) · [Genuine-lag protocol](docs/genuine-lag.md)
 - The controlled update uses no baseline or score centering. [Methods](docs/methods.md)
 
 ## Installation
 
-Use Python 3.12.3 and uv from the repository root:
+From a fresh Git clone with full history, use Python 3.12.3 and uv. Prepare the pinned Countdown splits once before running the tests.
 
 ```bash
 uv sync --frozen --all-extras
 source .venv/bin/activate
+uv pip install --python .venv/bin/python 'modal==1.6.4'
+python -m maxrl.data --out data --seed 623
 python -m pytest -q
 ```
+
+The launcher tests import the pinned Modal SDK locally. To include the shipped-recipient compatibility check, set `LAG_SORTING_RECIPIENT_CONTROL` to the path of `project/scripts/lag_portable_control.py` from the original sampling kit before running pytest. Without the kit, that case is skipped.
 
 For the toy experiments and tests without model dependencies:
 
@@ -103,11 +113,7 @@ The latest attempt sets the trial state. **Done** requires a finished record, `o
 
 ### Countdown pilot
 
-Prepare the pinned dataset and grouped split:
-
-```bash
-python -m maxrl.data --out data --seed 623
-```
+Use the pinned seed-623 splits from [Installation](#installation).
 
 Before training, evaluate the initial model with the controlled prompt and verifier:
 
@@ -203,6 +209,7 @@ Groups with no successes contribute zero and remain in the batch average. Ratios
 | [Mechanism study](docs/mechanism-study.md) | No drift, induced drift, controls, fitted scales and the discovery and confirmation panels |
 | [Genuine-lag screen](docs/genuine-lag.md) | Drift and overlap gates for saved training checkpoints |
 | [Registered full-model check](results/mechanism/full-model/confirmation/README.md), [all-batch extension](results/mechanism/full-model/extension/confirmation/README.md) and [error split](results/mechanism/full-model/extension/split/README.md) | Gradient replay, exploratory scale refit and the split between batch scatter and error of the average update |
+| [Frozen lag-window study](results/lag-window/) | Countdown and sorting endpoints, paired comparisons and validation curves |
 | [Training experiments](docs/matrix.md) | Tuning, matched seeds, final evaluation and budget |
 | [Count tuning collapse at 3e-6](results/matrix/count-3e-6-collapse.md) | Update-by-update weights, gradient norms and decoded validation responses for tuning seed 17 |
 | [Replicating Li et al.](docs/replication.md) | Initial 512-completion check on Modal or a Linux GPU host, plus the separate six-run training comparison |

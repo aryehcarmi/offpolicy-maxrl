@@ -1,4 +1,4 @@
-# Overnight comparisons on Countdown and sorting
+# Sampler age, learning rate, and weight capping
 
 **added Dec 10, exploratory** · December 9–10, 2026
 
@@ -6,12 +6,12 @@ On 256 previously untouched Countdown puzzles, short-lag capped Count improved f
 
 ## Design and selection
 
-The sweep tried 26 training configurations, 15 on sorting and 11 on Countdown. The grid below also shows the optional sorting configuration with zero completed seeds. There were 102 completed seed-level training runs. The [run ledger](runs.csv) covers 213 planned slots, including generation, controls and evaluations. Of these, 193 completed and 20 were skipped. The [attempt ledger](report/attempts.csv) records 214 attempts, including 13 infrastructure failures and eight failures to locate the archived answer bank.
+The follow-up experiments tested 26 training configurations, 15 on sorting and 11 on Countdown. The grid below also shows the optional sorting configuration with zero completed seeds. There were 102 completed seed-level training runs. The [run ledger](runs.csv) covers 213 planned slots, including generation, controls and evaluations. Of these, 193 completed and 20 were skipped. The [attempt ledger](report/attempts.csv) records 214 attempts, including 13 infrastructure failures and eight failures to locate the archived answer bank.
 
 - **Countdown.** From the update-96 checkpoint, each training arm ran 32 updates. Set A reused the answers generated at update 64. Set B used answers sampled at update 96. Each bank's highest mean validation pass@1 over seeds 101–105 determined its original-test entry. The prespecified success criterion was a two-sided 95% paired t interval entirely above zero versus tuned Count. Meeting the original-panel criterion qualified the recent-bank winner for confirmation on previously untouched puzzles. For each seed, the three confirmation arms saw the same 256 previously untouched puzzles with 16 draws per puzzle.
 - **Sorting.** Tuning used seed 17. Rates were ranked by mean validation pass@8 at updates 16, 24 and 32, with ties going to the lower rate. Five-seed comparisons used seeds 201–205. The tracking criterion required a pass@8 difference from same-rate Fresh within 10 points in absolute value and an interval above zero versus tuned Count. The separate sorting-skill criterion required a pass@1 gain over Count across all six validation answer relabelings and on the untouched panel. None of the seven configurations checked met that skill criterion.
 
-The [original protocol](protocol.md) records the criteria and original timing. An extension relaxed the training and scoring deadlines. The seed sets, scoring panels and selection rules carried through. Differences reported here use percentage points. Two-sided 95% paired t intervals use the differences for matched training seeds. [Recorded decisions](decisions.json) · [Selection and confirmation outcomes](report/decisions.json)
+The [protocol](protocol.md) gives the selection criteria and original schedule. Its [archived copy](archive/protocol.md) preserves the text recorded before the runs. An extension relaxed the training and scoring deadlines. The seed sets, scoring panels and selection rules carried through. Differences reported here use percentage points. Two-sided 95% paired t intervals use the differences for matched training seeds. [Recorded decisions](decisions.json) · [Selection and confirmation outcomes](report/decisions.json)
 
 ## Countdown configurations · added Dec 10, exploratory
 
@@ -60,20 +60,18 @@ On Countdown the Set B winner capped whole-response importance ratios at 2. It b
 
 On sorting the fixed exact multiplier at 3e-6 tracked same-rate Fresh on untouched pass@8. High-rate SNIS at 1e-4 improved original-test pass@8 versus frozen tuned Count by **26.09 points** with the sampler fixed and by **36.69 points** with refresh every 16 updates. The relabeling checks limit what those gains establish about sorting by numerical value. [By-update validation](report/sorting-validation-by-update.csv) · [Fixed-sampler tests](report/priority-1.csv) · [Refresh comparisons](report/priority-4.csv)
 
-## Rows used in the executive summary
-
-Figure 2 matches the shared report. The experiments text and Table 2 references below follow the December 10 local overnight paper draft. In the shared version used to verify Figure 2, Table 2 gives hours by stage.
+## Figure 2 and follow-up comparisons
 
 - **Figure 2a, sorting validation.** The open symbols show runs at 1e-6 and the filled symbols show runs at 1e-4. Tuned Fresh and all four low-rate curves use the [frozen validation exports](../lag-window/validation-curves.csv). The high-rate Count, SNIS and exact multiplier curves use the [December 10 periodic runs](report/sorting-validation-by-update.csv), with a sampler refresh every 16 updates. Their update-64 means were 31.3%, 70.6% and 72.7% pass@8, respectively. Low-rate Fresh uses three seeds. Each other curve uses five. The low-rate exact multiplier matches Count’s step length with a fixed sampler. The high-rate exact multiplier takes its own step length, so their comparison varies more than the learning rate.
 - **Figure 2b, held-out test.** The table compares each puzzle’s own multiplier with a shuffled assignment across five paired seeds. On sorting, the exact multiplier gained 26.9 pass@8 points (95% paired interval +24.7 to +29.2). On Countdown, the estimated multiplier differed by −0.2 points (−0.9 to +0.4). These rows use the [frozen test endpoints](../lag-window/test-endpoints.csv) and [paired test comparisons](../lag-window/paired-test-comparisons.csv). [Figure 2 PDF](figure/figure-2.pdf)
-- **Sorting follow-up in the experiments section.** The untouched-panel comparison uses fixed-sampler `Oracle-own` and Fresh at 3e-6, with the frozen tuned Count control. The original-test comparisons for the refreshed methods use the periodic training configurations above. [Untouched rows](report/sorting-confirmations-by-seed.csv) · [Refreshed runs](report/priority-4.csv)
-- **Table 2 and the Countdown follow-up.** The three recent-bank rows are Set B Count, SNIS and capped Count at 9e-6. Validation scores come from the [bank comparisons](report/priority-5.csv). Tuned Count and Fresh are the [frozen controls](../lag-window/test-endpoints.csv). The original test used the selected cap and the frozen controls. The [15 untouched-panel endpoints](report/final-confirmation-endpoints.csv) supply all three methods on that panel.
+- **Sorting follow-up.** The untouched-panel comparison uses fixed-sampler `Oracle-own` and Fresh at 3e-6, with the frozen tuned Count control. The original-test comparisons for the refreshed methods use the periodic training configurations above. [Untouched rows](report/sorting-confirmations-by-seed.csv) · [Refreshed runs](report/priority-4.csv)
+- **Countdown follow-up.** The three recent-bank rows are Set B Count, SNIS and capped Count at 9e-6. Validation scores come from the [bank comparisons](report/priority-5.csv). Tuned Count and Fresh are the [frozen controls](../lag-window/test-endpoints.csv). The original test used the selected cap and the frozen controls. The [15 untouched-panel endpoints](report/final-confirmation-endpoints.csv) supply all three methods on that panel. [Paired Countdown comparisons](report/final-confirmation-comparisons.csv)
 
 ## Data and reproduction
 
 The per-run exports retain the evaluator's scores and checkpoint identifiers. The final Countdown tables cover all 15 method–seed pairs. Each row of [confirmation draw outcomes](report/confirmation-draw-outcomes.csv) gives 16 correctness bits in draw order for one seed, method and puzzle. These 61,440 draws reproduce the official per-puzzle pass@1 and pass@8.
 
-From the repository root, run `python tools/dec10_overnight/readout.py --out rebuilt-dec10`. The following tables rebuild byte-for-byte from the committed evidence:
+From the repository root, run `python tools/dec10_followup/readout.py --out rebuilt-dec10`. The following tables rebuild byte-for-byte from the committed evidence:
 
 - `priority-1.csv` through `priority-5.csv`, `seed-level-endpoints.csv` and `attempts.csv`
 - `sorting-validation-by-update.csv` and `sorting-confirmations-by-seed.csv`

@@ -122,7 +122,7 @@ All six arms reached update 64 on seeds 201–205. The table averages the final 
 
 **Why check label permutations?** The two matched-multiplier arms reached about 64% pass@8 while their pass@1 stayed near 32%. A model can raise its chance of solving within eight draws by varying which label it puts in the middle, even if it ignores the numbers. Fresh also varied substantially across seeds. Its pass@1 reached 51.87% on seed 204 and ranged from 33.04% to 34.98% on the other four. To check whether a model follows the values when their labels change, we specified rescoring each final checkpoint on all six label assignments of each validation triple. Across those 768 puzzles, a policy that ignores the numbers has exactly one-third pass@1.
 
-## 2026-12-09 to 2026-12-10 · Exploratory overnight sweep
+## 2026-12-09 to 2026-12-10 · Sampler age, learning rate, and weight capping
 
 *added Dec 10, exploratory*. We tested whether a higher learning rate, a more recent sampler, or a cap on response weights helped when training on stale answers. We tried 26 training configurations. Sorting rates were selected on seed 17 before the five-seed comparisons. On Countdown, we ranked configurations separately for each answer bank by mean validation pass@1 over five seeds and scored each winner on the original test panel. An extension relaxed the training and scoring deadlines and retained the original selection criteria. Of 213 planned slots, 193 completed and 20 were skipped. Across 214 attempts, 13 failed because of infrastructure interruptions and eight because the older answer bank was unavailable at the expected path. [Protocol](../results/lag-window-dec10-exploratory/protocol.md) · [Run ledger](../results/lag-window-dec10-exploratory/runs.csv)
 

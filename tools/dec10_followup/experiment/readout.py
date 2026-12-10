@@ -381,7 +381,7 @@ def summarize(root,out):
                 workspace=a["workspace"],seconds=a.get("record",{}).get("gpu_seconds"),estimated_usd=a.get("estimated_usd"),
                 reason=a.get("reason","")) for a in attempts],["id","slot","state","workspace","seconds","estimated_usd","reason"])
     science_claims=[q["config"] for q in tests if q["tracking_criterion"] or q["countdown_criterion"]]
-    narrative=["# Overnight exploratory sweep", "",
+    narrative=["# Sampler age, learning rate, and weight capping", "",
                "1. Frozen-panel criteria met: "+(", ".join(science_claims) or "none demonstrated with five paired seeds")+".",
                "2. Checks on untouched puzzles and all applicable permutations: "+(", ".join(confirmed) or "no independently confirmed change to the paper established")+".",
                f"3. {len(configs_tried)} distinct training configurations attempted; {len(attempts)} total submitted or reserved attempts, including candidate generation and scoring.",

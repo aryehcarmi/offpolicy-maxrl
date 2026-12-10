@@ -90,7 +90,7 @@ def group_key(row,req):
 
 
 def summarize(root, out, frozen):
-    """Apply the completed sweep's original selection, comparison and confirmation rules."""
+    """Apply the follow-up experiments' original selection, comparison and confirmation rules."""
     planned=read_csv(root/"runs.csv")
     attempts=[load(p) for p in sorted((root/"attempts").glob("*.json"))]
     latest={a["slot"]:a for a in sorted(attempts,key=lambda a:int(a["attempt"]))}
