@@ -1,0 +1,58 @@
+--- a/src/maxrl/schema.py
++++ b/src/maxrl/schema.py
+@@ -67,8 +67,8 @@
+             yield response
+ 
+ 
+-def write_responses(path: Path | str, responses: Iterable[Response]) -> None:
+-    """Stream a complete shard, then atomically publish it without replacing another run."""
++def write_responses(path: Path | str, responses: Iterable[Response], *, exclusive_writer=False) -> None:
++    """Publish a complete shard. A caller with exclusive access can use rename on mounted volumes."""
+     path = Path(path)
+     path.parent.mkdir(parents=True, exist_ok=True)
+     if path.exists():
+@@ -86,6 +86,10 @@
+             if not seen:
+                 raise ValueError("cannot publish an empty shard")
+             stream.close()
+-            os.link(temp_path, path)
++            if exclusive_writer:
++                # The caller holds the run lock or owns a private staging directory.
++                temp_path.rename(path)
++            else:
++                os.link(temp_path, path)
+         finally:
+             temp_path.unlink(missing_ok=True)
+--- a/src/maxrl/evaluate.py
++++ b/src/maxrl/evaluate.py
+@@ -26,8 +26,8 @@
+     ]
+ 
+ 
+-def record_groups(path, groups):
+-    write_responses(path, (row for group in groups for row in group))
++def record_groups(path, groups, *, exclusive_writer=False):
++    write_responses(path, (row for group in groups for row in group), exclusive_writer=exclusive_writer)
+ 
+ 
+ def main():
+--- a/src/maxrl/train.py
++++ b/src/maxrl/train.py
+@@ -153,7 +153,7 @@
+                 )
+                 stats = accuracy(val)
+                 seconds = resources.add("evaluation", started, stats)
+-                record_groups(out / "responses" / f"validation-{step:06d}.jsonl", val)
++                record_groups(out / "responses" / f"validation-{step:06d}.jsonl", val, exclusive_writer=True)
+                 log_event(out, dict(split="validation", step=step, **stats, seconds=seconds))
+                 last_validation = {"step": step, **stats}
+             if step == config.updates:
+@@ -176,7 +176,7 @@
+             stats = accuracy(groups)
+             generation_time = resources.add("training_generation", started, stats)
+             phase = "save_responses"
+-            record_groups(out / "responses" / f"train-{step + 1:06d}.jsonl", groups)
++            record_groups(out / "responses" / f"train-{step + 1:06d}.jsonl", groups, exclusive_writer=True)
+             started = resources.clock()
+             phase = "training_update"
+             update, log_w = update_policy(policy, optimizer, groups, config.method, runtime.score_batch)
